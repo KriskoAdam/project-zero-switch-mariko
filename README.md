@@ -6,7 +6,7 @@
 
 ## Research status
 
-The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware.
+The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
 
 The highest-priority current lead is the relationship between **openWeb** (0100000000001043) and shared **BrowserDll** SystemData (0100000000000803). Public third-party metadata identifies candidate component revisions and WebKit-related paths, but actual executable analysis remains blocked: candidate NCA containers are encrypted and no executable contents were parsed.
 
