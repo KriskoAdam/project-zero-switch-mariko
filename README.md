@@ -4,6 +4,12 @@
 
 > **Status (2026-10-31): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
 
+## Join the Project Zero Discord
+
+Interested in Nintendo Switch Mariko security research? Join the community to discuss findings, share ideas, ask questions, and collaborate with other researchers.
+
+**[Join Project Zero on Discord](https://discord.gg/XEMRZxgcY)**
+
 ## Research status
 
 The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
