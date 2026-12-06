@@ -1,5 +1,7 @@
 # PROJECT ZERO — Software-Only Nintendo Switch Mariko Jailbreak Research
 
+🌐 **[Project website](https://project-zero-research.vercel.app/en)**
+
 **Independent AI-assisted research project** investigating whether a stock Nintendo Switch V2 / Mariko can reach unsigned native code and homebrew without a modchip or hardware modification.
 
 > **Status (2026-10-31): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
