@@ -4,7 +4,7 @@
 
 **Independent AI-assisted research project** investigating whether a stock Nintendo Switch V2 / Mariko can reach unsigned native code and homebrew without a modchip or hardware modification.
 
-> **Status (2026-10-31): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
+> **Status (2026-12-07): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
 
 ## Join the Project Zero Discord
 
@@ -20,7 +20,7 @@ The highest-priority current lead is the relationship between **openWeb** (01000
 
 ## One source of truth
 
-All current findings, evidence boundaries, artifact status, closed leads, blockers, and next priorities are maintained in **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)**. Keep this as the single narrative research report. Preserve source code, tests, raw sanitized captures, and machine-readable datasets as supporting material; do not create another phase report for every task.
+All current findings, evidence boundaries, artifact status, closed leads, blockers, and next priorities are maintained in **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)**. The summary now also includes a separate HOS 23.0.0 vs 23.5.0 BrowserDll/NetFront comparative research update. Those findings are not automatically attributable to the owner-reported HOS 23.0.1 target. Keep this as the single narrative research report. Preserve source code, tests, raw sanitized captures, and machine-readable datasets as supporting material; do not create another phase report for every task.
 
 ## Contributing
 
