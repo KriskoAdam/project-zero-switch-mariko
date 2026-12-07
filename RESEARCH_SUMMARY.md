@@ -1,6 +1,6 @@
 # PROJECT ZERO — Unified Research Summary
 
-**Last consolidated:** 2026-10-31  
+**Last consolidated:** 2026-12-07  
 **Target:** stock original Nintendo Switch V2 / Mariko, user-reported HOS 23.0.1  
 **Goal:** identify and independently validate a software-only route from stock firmware to unsigned native code/homebrew, without a modchip.
 
@@ -252,3 +252,143 @@ This section does **not** establish that:
 - an `fs` exploit or keyless dump route exists on Mariko / HOS 23.0.1.
 
 No console secrets, key files, decrypted Nintendo binaries or proprietary executable artifacts should be committed to this repository.
+
+
+---
+
+## 14. Additional BrowserDll / NetFront Comparative Research (2026-12-07)
+
+**Separate firmware scope:** this research stream examined supplied BrowserDll/NetFront artifacts associated with HOS 23.0.0 and 23.5.0. It is not a direct analysis of the owner-reported HOS 23.0.1 console build described in Sections 1–4. Findings must not be transferred to HOS 23.0.1 or a physical Mariko device without matching-build evidence.
+
+### 14.1 Executive update
+
+The new comparative work expanded analysis into selected core_3 WebCore, peer_wkc, and oss_wkc code paths. The most significant result is a **confirmed conditional null-pointer-use defect in 14 WebCore functions in the examined HOS 23.5.0 artifacts**. Practical exploitability remains unestablished.
+
+Other findings include:
+- a static ABI inconsistency in the certificate blocklist registration path;
+- confirmation of CRL registration APIs and peer-side registry functions, without proof of retail CRL enforcement;
+- encoder state save/restore wrappers added in peer_wkc in HOS 23.5.0;
+- documented read-only segment and dependency-marker changes between the supplied builds;
+- desktop-only proxy TLS and CRL experiments that reproduced the stated synthetic test outcomes.
+
+No working exploit, privilege escalation, sandbox escape, certificate bypass, or software-only jailbreak was demonstrated.
+
+### 14.2 Task 1 — Proxy TLS verification
+
+Static analysis identified the proxy-specific preference setters verifyProxyCert() and setProxyRootCAFile(), CURL proxy verification options, and reuse of an easy handle through request state. In the examined 23.5.0 path, verification defaults to enabled. When verification is disabled, proxy peer/host verification options are set to zero; when enabled with a non-empty CA path, a proxy CAINFO option is set.
+
+A possible state-retention issue remains a hypothesis: the enabled + empty-CA-path case does not demonstrate that a previously configured CAINFO value or option state is cleared on a reused handle. No retail caller of the new setters was found in the inspected applet images.
+
+A desktop fixture using libcurl 8.21.0 / OpenSSL 3.6.3 reproduced 11 controlled loopback cases with the expected proxy/origin distinctions. An earlier libcurl 8.10.1 / OpenSSL 3.5.5 run differed on one recorded origin-CA case; the cause was not established. These are desktop compatibility experiments, not Switch firmware results. A full curl_easy_reset() sequence was documented but not experimentally tested.
+
+**Status:** desktop fixture completed; firmware caller mapping and runtime validation pending.
+
+### 14.3 Task 2 — WebKit DOM / XPath / SVG / CSS
+
+The 23.5.0 core_3/webkit_wkc.nro analysis recovered 56 candidate function identities and FDE-backed code ranges: 4 CSS, 38 XPath, 5 SVG, 5 DOM, 2 serialization, and 2 additional rendering routines. The corresponding 23.0.0 private function mappings could not be reliably assigned, so a complete private-function regression comparison is not available.
+
+The deep audit identified a conditional allocation-failure defect in 14 functions:
+- XPath::evaluatePredicate
+- XPath::FunConcat::evaluate
+- XPath::FunId::evaluate
+- XPath::FunLocalName::evaluate
+- XPath::FunName::evaluate
+- XPath::FunNormalizeSpace::evaluate
+- XPath::FunString::evaluate
+- XPath::FunSubstring::evaluate
+- XPath::FunSubstringAfter::evaluate
+- XPath::FunSubstringBefore::evaluate
+- XPath::FunSum::evaluate
+- XPath::FunTranslate::evaluate
+- XPath::LocationPath::evaluate
+- MarkupAccumulator::serializeNodesWithNamespaces
+
+In each reviewed null-allocation branch, the function calls wkcMemoryNotifyNoMemoryPeer and then continues using the original allocation result without a second null check if the notifier returns.
+
+The examined core_3 peer_wkc notifier has a return path when the force-termination flag is clear and the callback slot is NULL. The callback setter stores a function pointer in a BSS slot; no direct setter caller was found in the inspected WebKit core images. The actual callback state after retail process initialization remains unknown. The examined oss_wkc allocator also has a conditional path returning NULL.
+
+The internal XPath path from LocationPath::evaluate through Step::evaluate to evaluatePredicate was reconstructed. However, the complete JavaScript binding path from document.evaluate() to the affected evaluator was not established. The public XMLSerializer.serializeToString() path into the affected serializer helper also remains incomplete.
+
+**Final classification: CONFIRMED CONDITIONAL DEFECT, PRACTICAL EXPLOITABILITY NOT ESTABLISHED.**
+
+Supported potential impact is a fault/crash of the executing browser thread or process if the required allocation failure occurs and the notifier returns. No page-controlled reliable OOM, retail crash, code execution, privilege escalation, or sandbox escape was demonstrated. No Nintendo-compatible runtime test was performed.
+
+Recursive candidates were also identified in selector, SVG, DOM, and serialization routines. No controllable stack exhaustion or crash was reproduced. No concrete out-of-bounds access, use-after-free, double-free, type confusion, or integer overflow was found in the reviewed ranges.
+
+**Status:** static investigation completed for the documented WC-01 scope; JavaScript reachability and runtime validation pending.
+
+### 14.4 Task 3 — Certificate blocklist
+
+The examined systemWeb path reads /browser/certBlocklistCommon.json, parses records, and calls WKCWebKitSSLRegisterBlackCert. A static ABI inconsistency was identified: the caller passes two pointers in x0/x1, while the corresponding WebKit thunk interprets the low 32 bits of x1 as a signed length and forwards pointer + length to d2i_X509.
+
+This is a strong static indication of a possible registration-path defect, but retail registration failure was not observed. Successful DER parsing leads to a pair being written to a context table at +0x50.
+
+The matcher compares issuer Common Name (NID 13), falls back to Organizational Unit (NID 18), and compares serial length and bytes. It does not compare the full issuer DN or a certificate fingerprint. The candidate certificate is obtained from a verification-object field at +0xb8; whether this is the leaf or an intermediate remains unknown.
+
+A callback address passed to SSL_CTX_set_verify points into the matcher body rather than its entry. The setter stores that address unchanged. This is a static callback-entry anomaly, not a confirmed runtime failure. The earlier DER serial sign-padding mismatch hypothesis was not supported: both examined decoders normalize canonical positive DER sign padding.
+
+The meaning of serial:null as a wildcard was not established. A separate table at context +0x58 has a writer/record layout and cleanup, but its consumer and policy remain unresolved.
+
+**Status:** static investigation complete; import binding, runtime registration result, callback invocation, candidate chain element, and final TLS outcome remain unverified. No certificate bypass or other security impact was demonstrated.
+
+### 14.5 Task 4 — I18N encoding / decoding
+
+HOS 23.5.0 adds encoder state save/restore wrappers to peer_wkc; matching imports are present in webkit_wkc. The wrappers copy 64 bytes of context state. The ICU data package was reported byte-identical across the two examined builds, with 94 entries, one converter alias table, and no standalone .cnv files.
+
+Desktop tests using CPython 3.14.6 and ICU 78.3 covered UTF-8, Shift_JIS, and ISO-2022-JP. The checkpoint tests demonstrated why state restoration matters for stateful Japanese encoding. These tests do not establish firmware behavior or identify retail callers of the new wrappers.
+
+**Status:** static analysis complete; runtime callers and on-device behavior pending.
+
+### 14.6 Task 5 — SSL / CRL registration
+
+Both examined builds contain WKCWebKitSSLRegisterCRL and related peer registration/unregister/delete functions. The peer registry checks initialization state, a non-null pointer, and a minimum input length before storing pointer + length in a linked list.
+
+This establishes registration infrastructure, not successful CRL parsing into X509_CRL, insertion into the OpenSSL X509_STORE, or activation of CRL checks in retail TLS verification. Although X509_VERIFY_PARAM_set_flags is imported, the exact arguments and use of CRL_CHECK / CRL_CHECK_ALL were not established. No retail registration caller was traced.
+
+Binary markers attribute OpenSSL 3.5.7 to the examined HOS 23.0.0 oss_wkc and 3.5.9 to 23.5.0. Upstream 3.5.9 release notes list a fix for excessive allocation in relative CRL Distribution Point processing (CVE-2026-35189). Exact vendor source equivalence and reachability in the supplied firmware were not established; version attribution alone is not evidence of a Nintendo vulnerability.
+
+Desktop OpenSSL 3.6.3 fixtures reproduced expected revocation behavior in direct-issuer and three-certificate-chain tests, including the distinction between leaf-only and full-chain checking. These synthetic desktop results are not firmware evidence.
+
+**Status:** static investigation complete; retail CRL loading, parsing, trust-store insertion, and enforcement remain unverified.
+
+### 14.7 Task 6 — Core_3 read-only data
+
+The supplied comparison reports these read-only segment size changes:
+
+| Module | HOS 23.0.0 | HOS 23.5.0 | Difference |
+|---|---:|---:|---:|
+| peer_wkc | 897,024 B | 679,936 B | −217,088 B |
+| webkit_wkc | 4,812,800 B | 4,820,992 B | +8,192 B |
+| oss_wkc | 1,888,256 B | 1,884,160 B | −4,096 B |
+| cairo_wkc | 102,400 B | 102,400 B | 0 B |
+| libfont | 36,864 B | 36,864 B | 0 B |
+
+All five read-only segment hashes differ. Specific observations include new encoder save/restore definitions in peer_wkc, corresponding imports in WebKit, added CONNECT-UDP / Capsule-Protocol diagnostics in oss_wkc, and dependency markers changing for libcurl (8.20.0 → 8.23.0), nghttp2 (1.68.1 → 1.70.0), OpenSSL (3.5.7 → 3.5.9), and libpng (1.6.57 → 1.6.59). SQLite 3.50.4 remained unchanged; ngtcp2 1.18.0 and nghttp3 1.13.1 markers persisted. zlib attribution remains tentative.
+
+The supplied inventory reports 80 evidence-linked entries and 24 matching SHA-256 values; two section-size script runs produced identical output. Some table-level explanations of the segment differences remain incomplete. Segment changes alone do not establish a security impact.
+
+**Status:** static analysis and inventory verification complete.
+
+### 14.8 Updated status and next validation priorities
+
+| Area | Current status |
+|---|---|
+| Proxy TLS | Desktop fixture complete; firmware runtime validation pending |
+| WebCore / WC-01 | Conditional static defect confirmed; practical exploitability not established |
+| Certificate blocklist | Static investigation complete; runtime validation pending |
+| I18N | Static analysis complete; runtime validation pending |
+| SSL / CRL | Static investigation complete; runtime validation pending |
+| Core_3 read-only data | Static analysis and verification complete |
+
+Next priorities:
+1. complete the JavaScript binding paths for XPath and XMLSerializer;
+2. establish the retail no-memory callback and force-termination state;
+3. validate WC-01 using controlled allocation-failure testing in a Nintendo-compatible environment;
+4. verify the certificate blocklist import ABI, registration result, callback entry, and TLS outcome;
+5. trace CRL registration callers through parsing, trust-store insertion, and verification flags;
+6. identify retail callers and ordering for the I18N encoder state APIs;
+7. keep HOS 23.0.0/23.5.0 comparative findings separate from the owner-reported HOS 23.0.1 target unless matching-build evidence is obtained.
+
+### 14.9 Evidence boundary
+
+The results in this section are limited to the supplied HOS 23.0.0 and 23.5.0 artifacts and the explicitly described desktop fixtures. They do not update the independently documented physical-console observations in Sections 1–4, and they do not prove compatibility with the owner-reported HOS 23.0.1 target. No Nintendo-compatible runtime exploit test or software-only jailbreak demonstration is recorded.
