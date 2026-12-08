@@ -392,3 +392,89 @@ Next priorities:
 ### 14.9 Evidence boundary
 
 The results in this section are limited to the supplied HOS 23.0.0 and 23.5.0 artifacts and the explicitly described desktop fixtures. They do not update the independently documented physical-console observations in Sections 1–4, and they do not prove compatibility with the owner-reported HOS 23.0.1 target. No Nintendo-compatible runtime exploit test or software-only jailbreak demonstration is recorded.
+
+## 15. Discord research packages (2026-12-08)
+
+The source bundle for these updates is archived at reports/raw/discord-reports-2026-12-08.zip; its contents and publication sanitization are described in the adjacent README. It preserves the downloaded report packages and their supporting tables, scripts, and notes. Local absolute paths were normalized in the publication copy. It is an attachment and report bundle, not a Discord conversation export.
+
+### 15.1 Scope and overall verdict
+
+The new comparative tasks below concern supplied artifacts labelled Horizon OS 23.0.0 and 23.5.0, especially BrowserDll, WebKit/NetFront, Peer_WKC, and the systemWeb/openWeb applets. These labels and artifacts are separate from the owner-reported physical-console target HOS 23.0.1. Do not merge the scopes or assume compatibility. The source packages record their own integrity checks; they do not establish authenticity against Nintendo-signed NCAs unless explicitly stated.
+
+**Project verdict remains NO JAILBREAK DEMONSTRATED.** No new task below confirms a Mariko vulnerability, exploitable primitive, privilege escalation, or stock-to-homebrew chain. Static paths, exported APIs, changed bytes, and desktop experiments are not runtime exploit evidence.
+
+### 15.2 B-series reports
+
+#### B1 — Proxy TLS handle reuse
+
+**CONFIRMED, host-only:** A controlled local HTTPS proxy/origin experiment using desktop libcurl 8.21.0 and OpenSSL 3.6.3 passed 15 tests (11 compatibility tests and four handle-reuse tests). In the tested fixture, curl_easy_reset() cleared the tested private option marker while existing connections could be retained; reapplying a valid TLS configuration allowed tunnel reuse. New-connection counts were 1, 0, 0, 1; independent counters recorded two CONNECT requests and four origin GET requests. Certificate and hostname verification remained enabled on both hops.
+
+**NOT TESTED:** Nintendo's libcurl build, Switch runtime, other caches, and the reachability of the tested setters in Nintendo code. This is upstream desktop behavior, not a Switch vulnerability.
+
+#### B2 — WebCore function recovery across versions
+
+**INFERRED, static:** Fourteen counterpart mappings were proposed between HOS 23.0.0 and 23.5.0: thirteen high-confidence mappings (twelve XPath functions plus the serializer) and one medium-confidence mapping for XPath::evaluatePredicate. For the high-confidence group, four-instruction overlap was 0.828–0.971 and sequence similarity 0.898–0.961. Scores support the mapping but are not proof on their own.
+
+The 23.0.0 evaluatePredicate candidate at NRO offset 0x195C024 (canonical ELF VMA 0x195BFA4) remains medium confidence: its body similarity was 0.297 overlap / 0.354 sequence similarity, supported instead by a direct caller at NRO 0x0B632C4, a matching 0x38 allocation, returned-result role, and null-test/notifier path. The 23.5.0 candidate begins at NRO 0x19DBE9C and has a 0x38 allocation at 0x19DBF60. The reported coordinate convention is canonical ELF VMA = NRO file offset − 0x80. The analysis wrapper's synthetic Ghidra base was converted back before recording.
+
+These are static counterpart mappings. They do not prove that a notifier returns, that input reaches a path, or that a mapping is exploitable.
+
+#### B3 — JavaScript API exposure audit
+
+**OBSERVED, static:** In both examined versions, the core_0/cfi_nocfi images contain 82 defined JS-prefixed JavaScriptCore C API functions and core_3/cfi_nncfi contains 102; each version has matching name sets per variant. In core_3, 21 of the 102 corresponding function bodies are byte-identical and 81 differ byte-for-byte. The differing bytes do not establish semantic changes or security fixes.
+
+The scan classified 17 core_3 binding records per version: eleven method records, four interface/constructor records, and two innerHTML attribute records. They point to 19 callback entries when getter and setter callbacks are counted separately. The bounded callback walk decoded 2,330 instructions and 227 direct BL calls per version; no BLR calls were observed in that bounded walk. Two normalized paired instruction streams matched and seventeen differed. These records support static binding descriptors, but a native JSCore export is not itself a JavaScript global, and runtime page exposure was not verified.
+
+#### B4 — WebKit resource exhaustion and recursion audit
+
+**CONFIRMED, static:** A serializeToString binding-to-recursion path was traced in both examined core_3 builds. For 23.0.0 the chain is descriptor 0x201e228 → callback 0xb7bbd0 → wrapper 0x19ce3c0 → helpers 0x593b24/0x593bc4 → recursive body 0x594000 calling 0x593bc4. For 23.5.0 it is descriptor 0x2022228 → callback 0xb7d290 → wrapper 0x19cf3d0 → helpers 0x593e6c/0x593f0c → recursive body 0x594394 calling 0x593f0c. Each active recursive serializer body allocates a 0x90-byte (144-byte) local frame. The path iterates sibling links and recurses on child nodes. The same pattern in both versions is not a new 23.5.0-only change.
+
+**HYPOTHESIS / NOT TESTED:** A sufficiently deep tree could increase stack use linearly if this path is invoked. Maximum accepted depth, retail stack budget, page reachability, any limiting layer, and a crash threshold were not measured. No crash, denial of service, or exploitable vulnerability was demonstrated. Bounded XPath review also found no direct self-call in the examined FunId, LocationPath::evaluate, and evaluatePredicate bodies; that does not exclude recursion through other callees.
+
+#### B5 — BrowserDll network request lifecycle
+
+**OBSERVED, static:** The supplied WebKit variants expose request-policy/request/response callback interfaces and import cURL-style plus wkcNet*/wkcSSL* APIs. Exact-name WebKit network/SSL imports map to Peer_WKC definitions across the four version/core pairs; Peer_WKC declares Nintendo nn::socket imports. Policy callbacks return a value in w0, and selected SSL status getters return stored fields. Core_3 Peer_WKC registration wrappers check initialization and compare input lengths to 0x34 (root CA) and 0x2e (CRL).
+
+**NOT ESTABLISHED:** A complete request-to-DNS-to-TLS verification-to-response call graph, cURL import provider, actual certificate/CRL decision path, callback sequencing, or runtime network behavior. API presence and local guards establish interfaces, not successful TLS verification, a bypass, or a vulnerability.
+
+### 15.3 S-series reports
+
+#### S1 — OpenSSL advisory and compatibility review
+
+**OBSERVED:** The supplied NetFront artifacts contain OpenSSL version identifiers 3.5.7 (HOS 23.0.0) and 3.5.9 (HOS 23.5.0); reported hashes matched the existing inventories. The upstream CVE-2026-35189 advisory describes a low-severity availability issue; 3.5.7 is in the affected range and 3.5.9 is the first fixed 3.5 release. Nintendo's public release notes do not explicitly identify this CVE or an OpenSSL update.
+
+**INFERRED / UNRESOLVED:** The version transition is consistent with the upstream remediation timeline. Nintendo's patch rationale, firmware applicability, vulnerable-code presence, and reachability are not established. A version marker alone is not evidence of a Nintendo vulnerability.
+
+#### S2 — Horizon OS IPC service mapping
+
+**CONFIRMED, static artifact checks:** Four supplied applet/version sets were examined. systemWeb has 44 ACL entries and openWeb 37; each applet's ACL name list is unchanged between 23.0.0 and 23.5.0. All four declare bsd:a, bsdcfg, ldn:m, lp2p:m, nifm:s, nsd:u, sfdnsres, and ssl. systemWeb additionally lists caps:a, caps:ss, friend:m, mnpp:web, news:c, nim:shp, pctl, and ns:sweb; openWeb lists ns:web instead. Program IDs and buildinfo labels matched the package records; each supplied main_text.elf text matched its main.nso text segment. The supplied archive passed CRC and the 20 examined NPDM/ELF/NSO/buildinfo/NRR files matched their archive members byte-for-byte.
+
+Static AArch64 references and wrapper calls show lookup paths for ldn:m, lp2p:m, nifm:s, nsd:u, sfdnsres, ssl, and bsd:a. Both bsd:a references per binary trace through helpers to the generic service-access wrapper. Each supplied modules.nrr contains the corresponding core_3 peer_wkc digest.
+
+**NOT TESTED:** Source authenticity against original signed NCAs, runtime service acquisition, IPC command IDs/arguments/results, socket execution, peer_wkc loading, or exploitability. NRR digest membership is authorization metadata, not runtime load evidence.
+
+#### S3 — System applet trust boundaries
+
+**OBSERVED, documentary:** The report distinguishes SystemApplet and LibraryApplet roles and records the public libnx web-session lifecycle: after a successful start, the caller must wait for session exit before closing it. The report provides a conceptual lifecycle and defensive trust-boundary matrix.
+
+**NOT TESTED:** Horizon OS enforcement of process isolation, authorization, teardown, resource cleanup, or any implementation behavior behind the documented interface. No vulnerability was demonstrated.
+
+#### S4 — Peer_WKC network callback and ownership audit
+
+**CONFIRMED, static metadata:** All four Peer_WKC variants import the same 31 nn::socket names and expose a WKC networking interface. Core_0 decoded size remains 1,064,960 bytes while packed size changes from 586,938 to 586,941; its NetFront build label changes 0.31.2 to 0.31.5. Core_3 decoded size changes from 1,028,096 to 798,720 bytes (−229,376), with packed size 556,320 to 401,810; its build label changes 3.31.11 to 3.31.18. All eight packed/decoded hashes matched the report's manifest, and GNU readelf agreed with the existing parser on symbol names.
+
+Core_3 adds two I18N encoder-state exports. OpenSSL-related identifiers occur in all variants; curl-related diagnostics appear in core_3. The runtime provider and library versions were not identified; no positive libuv or Boost.Asio identification was established.
+
+**NOT TESTED:** Actual callback dispatch/order, buffer ownership and lifetime, cancellation, cleanup, runtime provider, or functional significance of binary differences.
+
+#### S5 — shared memory and cross-process data flow
+
+**CONFIRMED, host-only:** Independent Linux producer/consumer tests reproduced four cases in three consecutive runs: synchronized publication delivered records in order; a writable mapping request through a read-only descriptor failed with EACCES; a 4,085-byte record exceeded the 4,084-byte capacity and was rejected before payload access; reopening an unlinked shared-memory object failed with ENOENT while existing mappings continued to work. Both processes completed successfully.
+
+**NOT TESTED:** Horizon OS permissions, synchronization, cross-process data handling, or cleanup. These Linux results are not Switch runtime evidence.
+
+### 15.4 Cross-task decisions and remaining validation
+
+The static mapping and package-integrity tasks are complete only within each report's declared scope. The following remain open: validate any proposed static path in a matching retail/runtime environment; establish the actual browser binding exposure and depth limits for B3/B4; complete the B5 request and TLS call graph; determine S1 applicability and reachable code; map S2 IPC semantics and verify runtime acquisition; test S3 trust-boundary assumptions; identify S4 callback/resource contracts; and repeat S5 behavior on Horizon OS if authorized hardware and tooling become available.
+
+No host-side, documentary, static-symbol, string, or ACL observation should be promoted to a confirmed Mariko vulnerability without a reproducible target-specific test.

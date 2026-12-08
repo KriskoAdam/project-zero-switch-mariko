@@ -32,7 +32,13 @@
       "kind": "canonical_narrative",
       "scope": "Project-wide; individual sections specify their own firmware and component scope",
       "status": "active",
-      "evidence_classes": ["public_source", "target_artifact_static", "host_experiment", "synthetic", "inference"],
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "host_experiment",
+        "synthetic",
+        "inference"
+      ],
       "notes": "Single narrative source of truth. Read the relevant sections and linked supporting evidence; do not assume every section applies to the owner-reported HOS 23.0.1 target."
     },
     {
@@ -52,7 +58,11 @@
       "kind": "supporting_report",
       "scope": "Comparative BrowserDll static research; HOS 23.0.0 and HOS 23.5.0",
       "status": "active",
-      "evidence_classes": ["target_artifact_static", "public_source", "inference"],
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source",
+        "inference"
+      ],
       "notes": "Dated progress snapshot. It explicitly does not establish a vulnerability or jailbreak and is not automatically applicable to the separate HOS 23.0.1 target.",
       "open_questions": [
         "Trace SSL/CRL registration callers, input provenance, length handling, allocation behavior, list lifecycle, and cleanup.",
@@ -70,7 +80,10 @@
       "kind": "agent_brief",
       "scope": "V2 Mariko / HOS 23.0.1 public-source review",
       "status": "active",
-      "evidence_classes": ["public_source", "inference"],
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
       "notes": "Existing specialist brief; consult the underlying cited sources before reusing conclusions."
     },
     {
@@ -80,7 +93,10 @@
       "kind": "agent_brief",
       "scope": "Browser/WebKit compatibility review",
       "status": "active",
-      "evidence_classes": ["public_source", "inference"],
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
       "notes": "Existing specialist brief; Switch 2 findings must not be treated as V2 Mariko findings."
     },
     {
@@ -90,7 +106,10 @@
       "kind": "agent_brief",
       "scope": "Horizon OS services and public security advisories",
       "status": "active",
-      "evidence_classes": ["public_source", "inference"],
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
       "notes": "Existing specialist brief; verify firmware scope against primary evidence."
     },
     {
@@ -100,7 +119,10 @@
       "kind": "agent_brief",
       "scope": "Host tooling and reverse-engineering workflow",
       "status": "active",
-      "evidence_classes": ["public_source", "host_experiment"],
+      "evidence_classes": [
+        "public_source",
+        "host_experiment"
+      ],
       "notes": "Tool support findings are not evidence about Nintendo firmware."
     },
     {
@@ -110,7 +132,10 @@
       "kind": "agent_brief",
       "scope": "Independent public-source review of Mariko entry-point claims",
       "status": "active",
-      "evidence_classes": ["public_source", "inference"],
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
       "notes": "A bounded negative search is not proof that no vulnerability exists."
     },
     {
@@ -142,20 +167,70 @@
       "status": "active",
       "evidence_classes": [],
       "notes": "The README describes a starter scaffold and states that it is not deployed or connected to Discord. Do not assume production integration."
+    },
+    {
+      "id": "DOC-DISCORD-REPORTS-2026-12-08",
+      "title": "Sanitized Discord Research Report Bundle (2026-12-08)",
+      "path": "reports/raw/discord-reports-2026-12-08/README.md",
+      "kind": "supporting_evidence_bundle",
+      "scope": "Supplied Project Zero report attachments; task-specific scopes and evidence limits are summarized in RESEARCH_SUMMARY.md section 15",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "public_source",
+        "inference"
+      ],
+      "notes": "The adjacent ZIP preserves report files, supporting tables, scripts, and prior downloaded package copies. Local absolute paths were normalized. It is not a Discord conversation export and contains no proprietary firmware binary or credentials. Read source reports before relying on summaries."
     }
   ],
   "research_tracks": [
     {
       "id": "TRACK-BROWSERDLL",
       "title": "BrowserDll / NetFront comparative research",
-      "source_documents": ["DOC-BROWSERDLL-2026-12-04", "DOC-RESEARCH-SUMMARY"],
-      "target_scope": ["HOS 23.0.0", "HOS 23.5.0"],
+      "source_documents": [
+        "DOC-BROWSERDLL-2026-12-04",
+        "DOC-RESEARCH-SUMMARY"
+      ],
+      "target_scope": [
+        "HOS 23.0.0",
+        "HOS 23.5.0"
+      ],
       "status": "active",
-      "evidence_classes": ["target_artifact_static", "public_source", "inference"],
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source",
+        "inference"
+      ],
       "limitations": [
         "Static observations do not establish runtime reachability.",
         "This comparative scope is not automatically attributable to the owner-reported HOS 23.0.1 target.",
         "No confirmed vulnerability or complete exploit chain is established by the progress report."
+      ]
+    },
+    {
+      "id": "TRACK-DISCORD-REPORTS-2026-12-08",
+      "title": "Discord report bundle — B1–B5 and S1–S5",
+      "source_documents": [
+        "DOC-DISCORD-REPORTS-2026-12-08",
+        "DOC-RESEARCH-SUMMARY"
+      ],
+      "target_scope": [
+        "HOS 23.0.0",
+        "HOS 23.5.0",
+        "host-only experiments as labelled in source reports"
+      ],
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "public_source",
+        "inference"
+      ],
+      "limitations": [
+        "Task-specific evidence classes differ; HOS 23.0.0/23.5.0 results are not automatically applicable to the owner-reported HOS 23.0.1 physical-console target.",
+        "Static reports do not establish runtime reachability, exploitability, or a jailbreak.",
+        "The knowledge index is navigation metadata, not evidence."
       ]
     }
   ],
@@ -164,19 +239,37 @@
       "id": "OPEN-MARIKO-ENTRY",
       "question": "Is there a reproducible software-only entry point reachable on stock V2 Mariko for the exact target firmware?",
       "status": "not_tested",
-      "source_documents": ["DOC-RESEARCH-SUMMARY", "DOC-AGENT-BOOT-CHAIN", "DOC-AGENT-AUDITOR"]
+      "source_documents": [
+        "DOC-RESEARCH-SUMMARY",
+        "DOC-AGENT-BOOT-CHAIN",
+        "DOC-AGENT-AUDITOR"
+      ]
     },
     {
       "id": "OPEN-BINARY-AVAILABILITY",
       "question": "Which authorized target artifacts are available to each researcher, and can their provenance and hashes be independently verified?",
       "status": "active",
-      "source_documents": ["DOC-SOURCE-MAP"]
+      "source_documents": [
+        "DOC-SOURCE-MAP"
+      ]
     },
     {
       "id": "OPEN-CROSS-MEMBER-SHARING",
       "question": "What approved storage and access-control mechanism will make authorized artifacts consistently available to team members without publishing restricted binaries?",
       "status": "active",
-      "source_documents": ["DOC-SOURCE-MAP", "DOC-DISCORD-BOT"]
+      "source_documents": [
+        "DOC-SOURCE-MAP",
+        "DOC-DISCORD-BOT"
+      ]
+    },
+    {
+      "id": "OPEN-DEC-2026-RUNTIME-VALIDATION",
+      "question": "Which of the B1–B5 and S1–S5 report findings can be independently validated in the exact target retail firmware/runtime, and what are their real reachability and security impact?",
+      "status": "not_tested",
+      "source_documents": [
+        "DOC-DISCORD-REPORTS-2026-12-08",
+        "DOC-RESEARCH-SUMMARY"
+      ]
     }
   ],
   "maintenance": {
