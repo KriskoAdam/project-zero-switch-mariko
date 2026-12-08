@@ -60,3 +60,7 @@ This first version is a repository-local index. It does not yet provide:
 - automatic report approval or task completion.
 
 Those capabilities require separate implementation and security review.
+
+## Safe index maintenance
+
+Use `python3 scripts/sync_knowledge_index.py` to preview newly added Markdown reports under `reports/`. The command is dry-run by default. After reviewing the candidates, use `python3 scripts/sync_knowledge_index.py --apply` to append unclassified entries. New records remain `not_tested` with no inferred evidence class or firmware scope. Existing records are never rewritten or removed. See [`INDEX_MAINTENANCE.md`](INDEX_MAINTENANCE.md) for details.
