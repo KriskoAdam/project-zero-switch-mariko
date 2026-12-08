@@ -64,3 +64,16 @@ Those capabilities require separate implementation and security review.
 ## Safe index maintenance
 
 Use `python3 scripts/sync_knowledge_index.py` to preview newly added Markdown reports under `reports/`. The command is dry-run by default. After reviewing the candidates, use `python3 scripts/sync_knowledge_index.py --apply` to append unclassified entries. New records remain `not_tested` with no inferred evidence class or firmware scope. Existing records are never rewritten or removed. See [`INDEX_MAINTENANCE.md`](INDEX_MAINTENANCE.md) for details.
+
+## Deterministic knowledge search
+
+Run a lexical search from the repository root:
+
+```sh
+python3 scripts/search_knowledge.py "proxy certificate"
+python3 scripts/search_knowledge.py --track TRACK-BROWSERDLL
+python3 scripts/search_knowledge.py "BrowserDll" --evidence-class target_artifact_static --status active
+python3 scripts/search_knowledge.py "TLS" --json
+```
+
+All query terms must occur in the indexed metadata or source text. Results are ranked by simple occurrence count and include source paths plus up to three matching line pointers. Filters support exact `kind`, `status`, and `evidence-class`, a case-insensitive `scope` substring, and an exact research-track ID. This is deterministic lexical retrieval, not semantic/vector search. It searches only documents already listed in `index.json`; it does not crawl unindexed files or modify the index. Results are navigation pointers, not evidence: open and inspect the source document, verify its scope, and preserve its evidence limitations before using any conclusion.
