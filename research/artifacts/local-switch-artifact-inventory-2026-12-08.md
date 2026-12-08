@@ -17,6 +17,7 @@ The repository is public. Nintendo firmware packages, NCA files, extracted firmw
 | Firmware collection B | NCA files; exact firmware release not verified | 238 | 340,438,016 | Metadata only |
 | Switch firmware package collection | Two ZIP packages labelled 23.0.0 and 23.5.0, two NCA files, and one additional filesystem item | 5 | 765,145,812 | Metadata only |
 | Analysis outputs | Mixed research and extraction outputs; mostly PNG files | 3,557 | 437,987,055 | Metadata only |
+| Local tooling and supporting data | Mixed code and data; contents not reviewed | 1,024 | 13,709,156 | Excluded pending review |
 | SystemWeb/OpenWeb extracted outputs, 23.0.0 | NSO/ELF, NPDM, NRR and build metadata for systemWeb/openWeb | 13 | 57,499,318 | Metadata only |
 | SystemWeb/OpenWeb extracted outputs, 23.5.0 | NSO/ELF, NPDM, NRR and build metadata for systemWeb/openWeb | 15 | 57,621,165 | Metadata only |
 
