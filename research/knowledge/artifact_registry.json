@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-08",
+  "policy": {
+    "metadata_only": true,
+    "public_repository_may_contain_restricted_artifacts": false,
+    "require_authorized_possession": true,
+    "require_exact_sha256_for_verified_bytes": true
+  },
+  "artifacts": []
+}

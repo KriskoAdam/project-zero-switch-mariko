@@ -22,6 +22,10 @@ The highest-priority current lead is the relationship between **openWeb** (01000
 
 All current findings, evidence boundaries, artifact status, closed leads, blockers, and next priorities are maintained in **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)**. The summary now also includes a separate HOS 23.0.0 vs 23.5.0 BrowserDll/NetFront comparative research update. Those findings are not automatically attributable to the owner-reported HOS 23.0.1 target. Keep this as the single narrative research report. Preserve source code, tests, raw sanitized captures, and machine-readable datasets as supporting material; do not create another phase report for every task.
 
+## Shared AI research knowledge
+
+The repository includes a metadata-only knowledge layer for AI-assisted contributors. Start with [AGENTS.md](AGENTS.md), then read [research/knowledge/README.md](research/knowledge/README.md) and [research/knowledge/index.json](research/knowledge/index.json) to locate existing work before starting a new analysis. The index is a navigation aid, not evidence; always inspect the underlying source documents. Authorized artifact metadata belongs in `research/knowledge/artifact_registry.json`. Proprietary firmware, keys, console dumps, and private captures must not be added to the public repository.
+
 ## Contributing
 
 Reverse engineers, Switch homebrew developers, embedded developers, security researchers, and AI-agent builders are welcome. Read [AI_AGENTS.md](AI_AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). Contributions should add reproducible evidence, not speculative report volume.
@@ -33,6 +37,8 @@ Reverse engineers, Switch homebrew developers, embedded developers, security res
 - reports/raw/ and reports/project-zero-local/raw/ — sanitized raw evidence.
 - reports/vulnerabilities.json — machine-readable vulnerability research dataset.
 - research/agents/ — research task briefs and agent work products.
+- research/knowledge/ — knowledge index, metadata-only artifact registry, and usage guide.
+- AGENTS.md — repository-wide AI agent instructions.
 - references/ — third-party source excerpts and notices.
 
 ## Reproduce host-side checks
@@ -42,6 +48,8 @@ Create a virtual environment, install requirements.txt, then run:
 ```sh
 python3 -m unittest discover -s lab/tests -v
 python3 -m unittest discover -s tests/workspace-tests -v
+python3 scripts/validate_knowledge.py
+python3 -m unittest discover -s tests/knowledge -v
 (cd tools/phase14-mtp && python3 -m unittest -v test_validate_phase14.py)
 ```
 

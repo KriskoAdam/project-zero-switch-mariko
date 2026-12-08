@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "system": "PROJECT_ZERO_KNOWLEDGE",
+  "updated": "2026-12-08",
+  "canonical_sources": {
+    "narrative_research_summary": "RESEARCH_SUMMARY.md",
+    "research_protocol": "AI_AGENTS.md",
+    "repository_agent_instructions": "AGENTS.md",
+    "roadmap": "ROADMAP.md"
+  },
+  "evidence_classes": [
+    "physical_device",
+    "target_artifact_static",
+    "public_source",
+    "host_experiment",
+    "synthetic",
+    "inference"
+  ],
+  "status_vocabulary": [
+    "active",
+    "complete_static",
+    "complete_host_phase",
+    "blocked",
+    "not_tested",
+    "closed"
+  ],
+  "documents": [
+    {
+      "id": "DOC-RESEARCH-SUMMARY",
+      "title": "Consolidated Research Summary",
+      "path": "RESEARCH_SUMMARY.md",
+      "kind": "canonical_narrative",
+      "scope": "Project-wide; individual sections specify their own firmware and component scope",
+      "status": "active",
+      "evidence_classes": ["public_source", "target_artifact_static", "host_experiment", "synthetic", "inference"],
+      "notes": "Single narrative source of truth. Read the relevant sections and linked supporting evidence; do not assume every section applies to the owner-reported HOS 23.0.1 target."
+    },
+    {
+      "id": "DOC-ROADMAP",
+      "title": "Research Roadmap",
+      "path": "ROADMAP.md",
+      "kind": "planning",
+      "scope": "Project-wide",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Planning aid, not technical evidence."
+    },
+    {
+      "id": "DOC-BROWSERDLL-2026-12-04",
+      "title": "BrowserDll Research Progress Report",
+      "path": "reports/2026-12-04-browserdll-progress-report.md",
+      "kind": "supporting_report",
+      "scope": "Comparative BrowserDll static research; HOS 23.0.0 and HOS 23.5.0",
+      "status": "active",
+      "evidence_classes": ["target_artifact_static", "public_source", "inference"],
+      "notes": "Dated progress snapshot. It explicitly does not establish a vulnerability or jailbreak and is not automatically applicable to the separate HOS 23.0.1 target.",
+      "open_questions": [
+        "Trace SSL/CRL registration callers, input provenance, length handling, allocation behavior, list lifecycle, and cleanup.",
+        "Trace proxy TLS option state across easy-handle reuse and determine whether relevant setters are reachable in normal runtime.",
+        "Identify the certBlocklistCommon.json consumer and establish null serial matching semantics.",
+        "Complete I18N encoding/decoding caller-contract and input-reachability analysis.",
+        "Identify modified DOM/XPath/SVG/CSS functions and assess input-controlled memory safety.",
+        "Continue function-level comparison of modified NetFront NRO components."
+      ]
+    },
+    {
+      "id": "DOC-AGENT-BOOT-CHAIN",
+      "title": "Mariko Boot Chain Researcher Brief",
+      "path": "research/agents/01-mariko-boot-chain.md",
+      "kind": "agent_brief",
+      "scope": "V2 Mariko / HOS 23.0.1 public-source review",
+      "status": "active",
+      "evidence_classes": ["public_source", "inference"],
+      "notes": "Existing specialist brief; consult the underlying cited sources before reusing conclusions."
+    },
+    {
+      "id": "DOC-AGENT-WEBKIT",
+      "title": "WebKit Vulnerability Researcher Brief",
+      "path": "research/agents/02-webkit.md",
+      "kind": "agent_brief",
+      "scope": "Browser/WebKit compatibility review",
+      "status": "active",
+      "evidence_classes": ["public_source", "inference"],
+      "notes": "Existing specialist brief; Switch 2 findings must not be treated as V2 Mariko findings."
+    },
+    {
+      "id": "DOC-AGENT-HORIZON",
+      "title": "Horizon OS Security Researcher Brief",
+      "path": "research/agents/03-horizon-security.md",
+      "kind": "agent_brief",
+      "scope": "Horizon OS services and public security advisories",
+      "status": "active",
+      "evidence_classes": ["public_source", "inference"],
+      "notes": "Existing specialist brief; verify firmware scope against primary evidence."
+    },
+    {
+      "id": "DOC-AGENT-RE",
+      "title": "Ghidra / Reverse Engineering Researcher Brief",
+      "path": "research/agents/04-ghidra-rea.md",
+      "kind": "agent_brief",
+      "scope": "Host tooling and reverse-engineering workflow",
+      "status": "active",
+      "evidence_classes": ["public_source", "host_experiment"],
+      "notes": "Tool support findings are not evidence about Nintendo firmware."
+    },
+    {
+      "id": "DOC-AGENT-AUDITOR",
+      "title": "Independent Security Auditor Brief",
+      "path": "research/agents/05-independent-auditor.md",
+      "kind": "agent_brief",
+      "scope": "Independent public-source review of Mariko entry-point claims",
+      "status": "active",
+      "evidence_classes": ["public_source", "inference"],
+      "notes": "A bounded negative search is not proof that no vulnerability exists."
+    },
+    {
+      "id": "DOC-VULNERABILITY-DATASET",
+      "title": "Machine-readable Vulnerability Research Dataset",
+      "path": "reports/vulnerabilities.json",
+      "kind": "structured_research_data",
+      "scope": "Project research leads; each record defines its own scope",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Structured dataset. Inspect each record's own provenance and confidence before use."
+    },
+    {
+      "id": "DOC-SOURCE-MAP",
+      "title": "Source Map and Publication Exclusions",
+      "path": "SOURCE_MAP.md",
+      "kind": "provenance_and_exclusions",
+      "scope": "Published repository contents",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Documents intentionally omitted binaries, keys, local tooling, and privacy redactions. Absence from the public tree does not imply absence from a contributor's authorized local workspace."
+    },
+    {
+      "id": "DOC-DISCORD-BOT",
+      "title": "Project Zero AI Project Director",
+      "path": "discord-ai-director/README.md",
+      "kind": "tooling_documentation",
+      "scope": "Discord task coordinator MVP",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "The README describes a starter scaffold and states that it is not deployed or connected to Discord. Do not assume production integration."
+    }
+  ],
+  "research_tracks": [
+    {
+      "id": "TRACK-BROWSERDLL",
+      "title": "BrowserDll / NetFront comparative research",
+      "source_documents": ["DOC-BROWSERDLL-2026-12-04", "DOC-RESEARCH-SUMMARY"],
+      "target_scope": ["HOS 23.0.0", "HOS 23.5.0"],
+      "status": "active",
+      "evidence_classes": ["target_artifact_static", "public_source", "inference"],
+      "limitations": [
+        "Static observations do not establish runtime reachability.",
+        "This comparative scope is not automatically attributable to the owner-reported HOS 23.0.1 target.",
+        "No confirmed vulnerability or complete exploit chain is established by the progress report."
+      ]
+    }
+  ],
+  "global_open_questions": [
+    {
+      "id": "OPEN-MARIKO-ENTRY",
+      "question": "Is there a reproducible software-only entry point reachable on stock V2 Mariko for the exact target firmware?",
+      "status": "not_tested",
+      "source_documents": ["DOC-RESEARCH-SUMMARY", "DOC-AGENT-BOOT-CHAIN", "DOC-AGENT-AUDITOR"]
+    },
+    {
+      "id": "OPEN-BINARY-AVAILABILITY",
+      "question": "Which authorized target artifacts are available to each researcher, and can their provenance and hashes be independently verified?",
+      "status": "active",
+      "source_documents": ["DOC-SOURCE-MAP"]
+    },
+    {
+      "id": "OPEN-CROSS-MEMBER-SHARING",
+      "question": "What approved storage and access-control mechanism will make authorized artifacts consistently available to team members without publishing restricted binaries?",
+      "status": "active",
+      "source_documents": ["DOC-SOURCE-MAP", "DOC-DISCORD-BOT"]
+    }
+  ],
+  "maintenance": {
+    "update_index_with_source_changes": true,
+    "never_treat_index_as_evidence": true,
+    "require_human_review_for_status_changes": true
+  }
+}
