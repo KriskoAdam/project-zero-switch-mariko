@@ -1,0 +1,52 @@
+name: Knowledge System Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+      - feature/project-zero-knowledge-system
+      - feature/knowledge-index-maintenance
+    paths:
+      - "AGENTS.md"
+      - "research/knowledge/**"
+      - "scripts/**knowledge*.py"
+      - "tests/knowledge/**"
+      - ".github/workflows/knowledge-validation.yml"
+  push:
+    branches:
+      - feature/project-zero-knowledge-system
+      - feature/knowledge-index-maintenance
+      - feature/knowledge-search
+    paths:
+      - "AGENTS.md"
+      - "research/knowledge/**"
+      - "scripts/**knowledge*.py"
+      - "tests/knowledge/**"
+      - ".github/workflows/knowledge-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate knowledge index and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate knowledge metadata
+        run: python scripts/validate_knowledge.py
+      - name: Run knowledge tests
+        run: python -m unittest discover -s tests/knowledge -v
+      - name: Check search CLI
+        run: |
+          python scripts/search_knowledge.py --track TRACK-BROWSERDLL
+          python scripts/search_knowledge.py "BrowserDll" --json
