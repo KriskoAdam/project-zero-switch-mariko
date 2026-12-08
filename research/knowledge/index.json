@@ -182,6 +182,16 @@
         "inference"
       ],
       "notes": "The adjacent ZIP preserves report files, supporting tables, scripts, and prior downloaded package copies. Local absolute paths were normalized. It is not a Discord conversation export and contains no proprietary firmware binary or credentials. Read source reports before relying on summaries."
+    },
+    {
+      "id": "DOC-LOCAL-SWITCH-ARTIFACT-INVENTORY",
+      "title": "Local Nintendo Switch Artifact Inventory (metadata only)",
+      "path": "research/artifacts/local-switch-artifact-inventory-2026-12-08.md",
+      "kind": "artifact_inventory",
+      "scope": "Locally observed Switch, firmware, BrowserDll, and analysis-output collections; inventory metadata only",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Filesystem counts and byte totals only; local paths and bytes are omitted. Provenance, authenticity, redistribution authorization, and hashes are unverified. Not technical evidence."
     }
   ],
   "research_tracks": [
@@ -250,7 +260,8 @@
       "question": "Which authorized target artifacts are available to each researcher, and can their provenance and hashes be independently verified?",
       "status": "active",
       "source_documents": [
-        "DOC-SOURCE-MAP"
+        "DOC-SOURCE-MAP",
+        "DOC-LOCAL-SWITCH-ARTIFACT-INVENTORY"
       ]
     },
     {
