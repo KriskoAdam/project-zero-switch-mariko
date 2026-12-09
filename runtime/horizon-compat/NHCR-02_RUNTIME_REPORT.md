@@ -100,3 +100,23 @@ It establishes that this host can execute synthetic AArch64 main and callback co
 - Runtime behavior on a physical Switch or a Switch-compatible system emulator remains NOT TESTED.
 
 This is infrastructure and model evidence only. A conditional static defect is not evidence of exploitability or of a Mariko 23.0.1 finding.
+
+## Q3/Q4 follow-up — unresolved imports and guarded invocation (2026-12-09)
+
+**Labels:** import-name classification is **INFERRED / target_artifact_static**; regeneration and invocation refusal are **OBSERVED / host_experiment**. Retail provider behavior is **NOT TESTED**.
+
+`results/unresolved_import_classification.json` enumerates each unresolved name for both five-module `core_3` WebKit link results. Per build, 123 function imports and 14 ambiguous imports remain; those same 14 are represented as unresolved data, so the unique-name total is 137. The lists are equal across the two builds. Name-family counts per build are 1 Horizon-service-like, 127 system/runtime-like, and 9 other. The classification is intentionally lexical: it does not prove which retail module supplies a symbol, and `horizon_service` is an inferred category rather than an observed IPC call. Regenerate from this directory with:
+
+```sh
+python3 scripts/classify_unresolved_imports.py
+```
+
+`docs/NHCR_IMPORT_STUB_POLICY.md` defines the fail-closed behavior: unresolved functions trap and unresolved/ambiguous data imports keep the module non-executable. No guessed success stubs are installed.
+
+A guarded invocation of the real exported 23.5.0 function `_ZN3WKC34WKCWebKitSSLRegisterBlackCertByDEREPKci` (NRO image offset `0x1a99430`) was attempted with unresolved imports disallowed. The loader refused before guest entry because unresolved imports remained; no target instruction executed. The full machine-readable event trace and exception are in `results/webkit_function_invocation_refusal_23.5.0.json`. This records a policy refusal, not a Nintendo function outcome.
+
+The retail notifier, callback-slot contents and force-termination flag remain **UNKNOWN**. Retail constructor/service initialization, TLS callback execution and any physical-device result remain **NOT TESTED**.
+
+## Q6 controlled target-compatible trace plan
+
+`docs/TLS_CRL_RUNTIME_OBSERVATION_PLAN.md` specifies the evidence and benign local fixtures needed to connect resource read, JSON parsing, registration, X.509 parsing/table insertion, callback entry and final handshake result; it separately specifies CRL creation, store insertion, verification flags and revoked/unrevoked outcomes. This plan has not been executed. The current runtime lacks Horizon boot/process initialization, applet/module lifecycle, service implementations and complete import resolution; `oss_wkc` also has unresolved imports. It cannot safely supply a TLS/CRL enforcement observation, and none is claimed.

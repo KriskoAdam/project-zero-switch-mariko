@@ -1,0 +1,1717 @@
+{
+  "builds": {
+    "23.0.0": {
+      "ambiguous_names_also_recorded_as_unresolved_data": [
+        "ASN1_TYPE_free",
+        "X509_INFO_free",
+        "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info",
+        "_ZSt7nothrow",
+        "_ZTVN3icu13UnicodeStringE",
+        "__cxa_pure_virtual",
+        "gNXLog",
+        "jpeg_resync_to_restart",
+        "stderr",
+        "stdout",
+        "ureldatefmt_format",
+        "ureldatefmt_formatNumeric",
+        "xmlFree",
+        "xmlMalloc"
+      ],
+      "distinct_unresolved_name_count": 137,
+      "source_link_report_sha256": "dd5cf6fef4cdfcc604aea398fc20f79eb26f4eff6586a9156a8d5d7466e7d268",
+      "unresolved_ambiguous_import_count": 14,
+      "unresolved_ambiguous_imports": [
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ASN1_TYPE_free"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "X509_INFO_free"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZSt7nothrow"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "_ZTVN3icu13UnicodeStringE"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_pure_virtual"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "gNXLog"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "jpeg_resync_to_restart"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "stderr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "stdout"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ureldatefmt_format"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ureldatefmt_formatNumeric"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "xmlFree"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "xmlMalloc"
+        }
+      ],
+      "unresolved_data_count": 14,
+      "unresolved_function_count": 123,
+      "unresolved_function_imports": [
+        {
+          "basis": "Nintendo nn::ro namespace; loader-service role inferred from symbol name only",
+          "classification": "horizon_service",
+          "confidence": "inferred",
+          "symbol": "_ZN2nn2ro12ProtectRelroEPKvS2_S2_S2_S2_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__112__next_primeEm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_count14__release_weakEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_count4lockEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_countD2Ev"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__120__libcpp_atomic_waitEPVKvl"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__122__libcpp_verbose_abortEPKcz"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__123__cxx_atomic_notify_allEPVKv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__123__libcpp_atomic_monitorEPVKv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIddEEPdEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIjjEEPjEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIllEEPlEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessImmEEPmEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIssEEPsEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIttEEPtEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16chrono12steady_clock3nowEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZdlPv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZdlPvm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_Znwm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZnwmRKSt9nothrow_t"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_guard_acquire"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_guard_release"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__errno_location"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__nnmusl_fini_dso"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__nnmusl_init_dso"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "abort"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acos"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acosf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acosh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asin"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asinf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asinh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atanh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atexit"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "bsearch"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cbrt"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cbrtf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cos"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cosf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cosh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exit"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "expf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "expm1"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fclose"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fflush"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fgets"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fmod"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fmodf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fopen"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fread"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "free"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fseek"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ftell"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "getenv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "hypot"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "hypotf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ldexp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ldexpf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "llroundf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log10"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log10f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log1p"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "logf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "longjmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lrint"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lround"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lroundf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memchr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memcmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memcpy"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memmem"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memmove"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memset"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "nextafter"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "nextafterf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "pow"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "powf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "printf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "qsort"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "rand"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "remainder"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "remainderf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "setjmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "setvbuf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sin"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sinf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sinh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "snprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sqrt"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sqrtf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "srand"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sscanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strchr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strcmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strcspn"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strlen"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncasecmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncat"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncpy"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strstr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strtol"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strtoll"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tan"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tanh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "vfprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "vsnprintf"
+        }
+      ],
+      "webkit_wkc_nro_sha256": "dc479958895617558fc27893af5498d01719f68f9eda4c0693b3feb25792db9a"
+    },
+    "23.5.0": {
+      "ambiguous_names_also_recorded_as_unresolved_data": [
+        "ASN1_TYPE_free",
+        "X509_INFO_free",
+        "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info",
+        "_ZSt7nothrow",
+        "_ZTVN3icu13UnicodeStringE",
+        "__cxa_pure_virtual",
+        "gNXLog",
+        "jpeg_resync_to_restart",
+        "stderr",
+        "stdout",
+        "ureldatefmt_format",
+        "ureldatefmt_formatNumeric",
+        "xmlFree",
+        "xmlMalloc"
+      ],
+      "distinct_unresolved_name_count": 137,
+      "source_link_report_sha256": "157e5505616396a2f7e412ca35d3d2fc0b3545d35df4e71132011918e21a502d",
+      "unresolved_ambiguous_import_count": 14,
+      "unresolved_ambiguous_imports": [
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ASN1_TYPE_free"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "X509_INFO_free"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZSt7nothrow"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "_ZTVN3icu13UnicodeStringE"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_pure_virtual"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "gNXLog"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "jpeg_resync_to_restart"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "stderr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "stdout"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ureldatefmt_format"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "ureldatefmt_formatNumeric"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "xmlFree"
+        },
+        {
+          "basis": "third-party, project-specific, or otherwise nonstandard symbol name",
+          "classification": "other",
+          "confidence": "inferred",
+          "symbol": "xmlMalloc"
+        }
+      ],
+      "unresolved_data_count": 14,
+      "unresolved_function_count": 123,
+      "unresolved_function_imports": [
+        {
+          "basis": "Nintendo nn::ro namespace; loader-service role inferred from symbol name only",
+          "classification": "horizon_service",
+          "confidence": "inferred",
+          "symbol": "_ZN2nn2ro12ProtectRelroEPKvS2_S2_S2_S2_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__112__next_primeEm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_count14__release_weakEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_count4lockEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__119__shared_weak_countD2Ev"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__120__libcpp_atomic_waitEPVKvl"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__122__libcpp_verbose_abortEPKcz"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__123__cxx_atomic_notify_allEPVKv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__123__libcpp_atomic_monitorEPVKv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIddEEPdEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIjjEEPjEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIllEEPlEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessImmEEPmEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIssEEPsEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16__sortIRNS_6__lessIttEEPtEEvT0_S5_T_"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZNSt3__16chrono12steady_clock3nowEv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZdlPv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZdlPvm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_Znwm"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "_ZnwmRKSt9nothrow_t"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_guard_acquire"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__cxa_guard_release"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__errno_location"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__nnmusl_fini_dso"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "__nnmusl_init_dso"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "abort"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acos"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acosf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "acosh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asin"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asinf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "asinh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atan2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atanh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "atexit"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "bsearch"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cbrt"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cbrtf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cos"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cosf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "cosh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exit"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "exp2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "expf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "expm1"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fclose"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fflush"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fgets"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fmod"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fmodf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fopen"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fread"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "free"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "fseek"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ftell"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "getenv"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "hypot"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "hypotf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ldexp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "ldexpf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "llroundf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log10"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log10f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log1p"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log2"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "log2f"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "logf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "longjmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lrint"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lround"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "lroundf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memchr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memcmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memcpy"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memmem"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memmove"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "memset"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "nextafter"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "nextafterf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "pow"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "powf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "printf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "qsort"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "rand"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "remainder"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "remainderf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "setjmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "setvbuf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sin"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sinf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sinh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "snprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sqrt"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sqrtf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "srand"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "sscanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strchr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strcmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strcspn"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strlen"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncasecmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncat"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncmp"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strncpy"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strstr"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strtol"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "strtoll"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tan"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tanf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "tanh"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "vfprintf"
+        },
+        {
+          "basis": "C/C++ ABI, standard library, or libc-style symbol name",
+          "classification": "system_import",
+          "confidence": "inferred",
+          "symbol": "vsnprintf"
+        }
+      ],
+      "webkit_wkc_nro_sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892"
+    }
+  },
+  "classification_categories": [
+    "horizon_service",
+    "system_import",
+    "other"
+  ],
+  "classification_scope": "symbol-name family only; not provider resolution or retail behavior",
+  "comparison": {
+    "ambiguous_import_sets_equal": true,
+    "classification_is_not_runtime_provider_evidence": true,
+    "unresolved_function_sets_equal": true
+  },
+  "evidence_class": "host_experiment/target_artifact_static",
+  "schema_version": 1
+}

@@ -584,3 +584,70 @@ The detailed synthesis of the supplied team archive and this host runtime work i
 The local 23.0.0 and 23.5.0 `certBlocklistCommon.json` copies hash to `1421c5425272ef959a8b935429ffc7cc5bac43d0f6d1b4d5d703e2a21e4649bc` and `d152b0f8c6d592ba426df078c2b710dc646381bd443a612783422e2c20f3b2af`. Record comparison found 29 earlier records preserved and eight added, all with `serial:null`. The local 23.5.0 `oss_wkc` export `SSL_CTX_set_verify` has a 12-byte body matching the 23.0.0 body. These local file and byte comparisons do not prove package authenticity, runtime registration, wildcard serial behavior, callback invocation, TLS acceptance/rejection, or certificate bypass.
 
 **Consolidated verdict:** no vulnerability, certificate bypass, CRL enforcement result, exploit chain, or software-only Mariko jailbreak is confirmed. HOS 23.0.0/23.5.0 static artifacts, desktop tests, and synthetic host models do not establish behavior on the owner-reported HOS 23.0.1 console.
+
+### 19. Q1–Q12 task outcomes (2026-12-09)
+
+This section records the supplied task list in place. The user clarified: **Q1 intentionally omitted**; this deliverable covers Q2–Q12 only. Unless otherwise marked, static address and artifact statements below are **CONFIRMED / target_artifact_static**; local commands, inventory, and harness refusal are **OBSERVED / host_experiment**. None establishes retail behavior.
+
+#### Q2 — systemWeb address convention
+
+**CONFIRMED / target_artifact_static + OBSERVED / host_experiment:** Rechecked `main_text.elf` for both supplied build-labeled systemWeb artifacts and independently parsed the ELF section table. SHA-256: 23.0.0 `eaf589a19a485f99e92ee204f4d21e0c3ce90ea91380259f4805a2d02bbf6f9f`; 23.5.0 `ee6fd9b8ec05d7ad257c3c085328abf759e10143087c4d331655890811a76208`. In both, `.text` has VMA `0` and file offset `0x40`; therefore a `.text` VMA maps to `main_text.elf` file offset `VA + 0x40`. These are ELF/static addresses, not runtime load addresses. This differs from NRO code mapping (`ELF VA + 0x80`).
+
+The 23.0.0 C4 sequence at VMA `0x1d0adc–0x1d0b14` corresponds to file offsets `0x1d0b1c–0x1d0b54`; bytes and instructions revalidate the service acquisition, result check, wrapper call and second result check described by X3. The 23.5.0 corresponding reviewed sequences are at VMA `0x1d0b8c–0x1d0bc4`, file offsets `0x1d0bcc–0x1d0c04`. The `main_text.elf:0x7f6a08` 23.5.0 function entry includes a 28-byte instrumentation preamble; the stack-frame body starts at VMA `0x7f6a24`. Earlier VMA labels are not file offsets; no additional semantic conclusion is drawn from the offset correction.
+
+#### Q3 — classify unresolved NHCR-02 imports
+
+**OBSERVED / host_experiment:** Both core_3 WebKit link reports list identical per-build sets: 123 unresolved function names plus 14 ambiguous/untyped import names (also recorded as 14 unresolved data entries), 137 distinct names total. The generated `runtime/horizon-compat/results/unresolved_import_classification.json` contains every name and its class. Name-family classification per build: 1 `horizon_service`, 127 `system_import`, 9 `other` among the 137 unique names. These are **INFERRED from symbol names only**; they do not prove provider identity or Horizon service semantics. `runtime/horizon-compat/scripts/classify_unresolved_imports.py` regenerates the JSON from the existing link reports.
+
+#### Q4 — fail-closed stubs and guarded WebKit invocation
+
+**OBSERVED / host_experiment:** `runtime/horizon-compat/docs/NHCR_IMPORT_STUB_POLICY.md` documents trap-only unresolved function imports and unresolved data cells blocking invocation. A guarded attempt to invoke 23.5.0 `_ZN3WKC34WKCWebKitSSLRegisterBlackCertByDEREPKci` (NRO image offset `0x1a99430`, NRO SHA-256 `fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892`) was refused before guest entry because 123 functions and 14 ambiguous/data imports remained. No target instruction executed. The exact trace is `runtime/horizon-compat/results/webkit_function_invocation_refusal_23.5.0.json`. No permissive fake service stubs were used. Retail notifier, callback-slot contents and force-termination state remain **UNKNOWN**; retail constructors/services and TLS/callback execution remain **NOT TESTED**.
+
+#### Q5 — D3 version comparison artifacts
+
+**OBSERVED / host_experiment:** The checked repository and local extracted firmware collections contain both `oss_wkc` artifacts and both `certBlocklistCommon.json` files; the “missing” status in earlier D3 input material does not apply to these separately supplied local files. JSON SHA-256: 23.0.0 `1421c5425272ef959a8b935429ffc7cc5bac43d0f6d1b4d5d703e2a21e4649bc`; 23.5.0 `d152b0f8c6d592ba426df078c2b710dc646381bd443a612783422e2c20f3b2af`. Local record comparison: 29 old records preserved and 8 added, all eight with `serial:null`. `oss_wkc` SHA-256: 23.0.0 `ade3a61de0e54a8aab85e3b0f63968e2d56133b03bfd958d0fd4ad63c1567adf`; 23.5.0 `59ce51187099804d3cfd53809fba4b8595e2f1d701de7eadbd9389f05ca7a9a9`. Revalidated the exported `SSL_CTX_set_verify` `STT_FUNC` mapping: 23.0.0 NRO offset `0x3b2e18` / ELF VMA `0x3b2d98`; 23.5.0 NRO offset `0x3c3154` / ELF VMA `0x3c30d4`. Both contain `01 80 01 b9 02 d8 00 f9 c0 03 5f d6` (12 bytes), corresponding to the same three-instruction store/return body. This confirms the local symbol/body mapping only; it does not prove callback execution. Artifact authenticity against Nintendo-signed NCA/CNMT provenance, caller execution, and runtime matching remain **NOT TESTED**; no wildcard semantics or TLS outcome follows from these static comparisons.
+
+#### Q6 — controlled TLS/CRL observation requirement
+
+**CONFIRMED / planning artifact; runtime NOT TESTED:** `runtime/horizon-compat/docs/TLS_CRL_RUNTIME_OBSERVATION_PLAN.md` specifies a benign target-compatible trace from actual resource open/read and parser output, through registration, X.509 parsing/table insertion, callback entry/registers and chain element, to final handshake result; it also specifies CRL parsing, store insertion, verification flags and fixture cases. The current model lacks Horizon boot/process initialization, applet/module lifecycle, required imports/services and an actual TLS runtime; it cannot produce that observation. No TLS or CRL enforcement result is claimed.
+
+#### Q7 — Issue #1 target identity
+
+**UNKNOWN / physical_device evidence not supplied:** Existing records contain an owner-reported HOS 23.0.1 version and device-reported metadata, but do not independently establish Mariko/T210B01 identity or cryptographically corroborate the installed firmware. USB identity strings are insufficient. Issue #1 remains open pending reliable, non-invasive model/SoC evidence and trustworthy corroboration of firmware version. No console was accessed or changed.
+
+#### Q8 — Issue #4 Phase 12 review
+
+**OBSERVED / physical_device as represented by retained logs (device identity/build not independently attested) and host_experiment:** Independent field-by-field review of the canonical five-row `tools/phase12-web-runtime/results/phase12_web_results.jsonl`:
+
+| Observation | Review status | Result and limit |
+|---|---|---|
+| Switch WifiWebAuthApplet User-Agent | **CONFIRMED** | Present in both Switch-labeled rows; identifies the reported applet UA string, not SoC or exact installed HOS. |
+| Explicit DOM event callback | **CONFIRMED** | `DOM event: success` in all five runs. The first legacy host row also has `eventDispatched:false` in a differently shaped field; that field's relation to the explicit listener check is **UNKNOWN** and is not generalized. |
+| Fetch HTTP / XHR | **CONFIRMED** | Both Switch rows report HTTP 200 from the local test server for each. |
+| WebSocket echo | **CONFIRMED** | Both Switch rows report `echo successful` against the local endpoint. |
+| WebAssembly | **CONFIRMED** | Reported `undefined` in both Switch rows; host rows report `object`. |
+| Worker / MessageChannel / SharedArrayBuffer | **CONFIRMED** | Both Switch rows report Worker and MessageChannel as `function`, SharedArrayBuffer as `undefined`. |
+| Atomics | **CONFIRMED, run-specific** | Reported `undefined` in the later Switch row; do not generalize across a different applet/build. Host row reports `object`. |
+| Passive global bridge-name inventory | **CONFIRMED, narrow observation** | Switch row reports `nx`, `webkit`, `external`, `chrome`, `require`, `process`, `Deno`, and `Components` absent. This only records those named global descriptors in that page context. |
+| Native bridge invocation / values behind uninspected accessors | **NOT TESTED** | Logs report no native bridge invocation; `nxSendMessage` and `webkitMessageHandlers` were not inspectable. No bridge capability conclusion follows. |
+| HTTPS certificate validation / TLS | **NOT TESTED** | Page was HTTP; logs explicitly say external HTTPS was not tested. `isSecureContext:false` is expected for that test setup, not an HTTPS failure result. |
+| Exploit, native-code reachability, sandbox escape | **NOT TESTED** | The benign page does not test these claims. |
+| Console SoC / exact firmware identity | **NOT TESTED** | Logs do not attest Mariko/T210B01 or independently verify HOS 23.0.1. |
+
+Host-only `external` accessor / `chrome` observations in row 4 do not transfer to the applet. Issue #4 review is complete for these bounded observations.
+
+#### Q9 — Issue #3 clean-checkout host tests
+
+**OBSERVED / host_experiment:** From this clean worktree, dependencies were installed only into a project-local `.venv` using the pinned files: `python3 -m venv .venv`; `.venv/bin/python -m pip install -r requirements.txt`; `.venv/bin/python -m pip install -r runtime/horizon-compat/requirements.txt`. Exact successful checks: `.venv/bin/python -m unittest discover -s tests/workspace-tests -v` (33 passed); `.venv/bin/python -m unittest discover -s lab/tests -v` (11 passed); `.venv/bin/python scripts/validate_knowledge.py` (passed); `.venv/bin/python -m unittest discover -s tests/knowledge -v` (9 passed); from `tools/phase14-mtp`, `../../.venv/bin/python -m unittest -v test_validate_phase14.py` (6 passed); from `runtime/horizon-compat`, `make check PYTHON=../../.venv/bin/python` (passed), `make info PYTHON=../../.venv/bin/python` (Unicorn 2.1.4), `make demo PYTHON=../../.venv/bin/python` (synthetic fixture completed with `invalid_memory`) and `make test PYTHON=../../.venv/bin/python` (9 passed). An initial workspace-suite attempt before setup failed on missing `capstone`/`lief`; a separate exploratory raw runtime `unittest discover` from repository root failed because `runtime/horizon-compat/src` was not on `PYTHONPATH`; the documented Makefile command then passed. These are host tests only.
+
+#### Q10 — Issue #2 ns2jb Switch 1 scope
+
+**OBSERVED / public_source; transfer remains HYPOTHESIS:** The reviewed author materials include a statement that the exploit was tested on Switch 1, but do not provide enough matching Switch 1 model/SoC, firmware, SmileBASIC build and full-chain reproduction evidence to independently reproduce that claim. The current public repository's README and implementation scope describe Switch 2. At most, the interpreter bug may be conceptually relevant if the exact vulnerable application/build and chain match; no Switch 1 Mariko or HOS 23.0.1 chain is established. Switch 2 results do not transfer by version-number similarity. Public references: [author's technical write-up](https://pepsipu.com/blog/2026-10-switch2-jailbreak-ns2jb/), [current ns2jb repository](https://github.com/mhzsajan/ns2jb), [analysis notes](https://github.com/mhzsajan/ns2jb/blob/main/docs/ANALYSIS.md), [provenance](https://github.com/mhzsajan/ns2jb/blob/main/docs/PROVENANCE.md). Issue #2 source audit is complete; no Mariko applicability claim is made.
+
+#### Q11 — missing-evidence gaps
+
+**OBSERVED / host_experiment:** `reports/2026-12-09-team/inputs/INPUT_MANIFEST.md` records exact missing companion names and search scope. The requested D2/D3 evidence CSVs, WC-01 harness, D5 evidence outputs, and exact D4 desktop package remain missing in checked scopes. Related older CRL scripts/results are not substituted for D4's separately reported test suite. Claims depending on those absent source artifacts remain source-reported.
+
+#### Q12 — canonical status and lead triage
+
+**CONFIRMED / repository audit:** This `RESEARCH_SUMMARY.md` remains the single source of truth; supporting implementation notes/results are linked from it. Issues #2, #3, and #4 were updated and closed as completed bounded review/reproduction tasks; Issue #1 remains open for missing identity evidence. WC-01 stays **CLOSED — NOT TESTED / BLOCKER**. Certificate-blocklist/TLS and CRL runtime enforcement remain **NOT TESTED** and are deprioritized as vulnerability/execution leads: current evidence shows no path from stock state to native code execution; retain only the bounded behavior questions in Q6. The benign Phase 12 surface observations and S2/IPC metadata likewise provide no demonstrated code-execution route. Switch 2-only ns2jb evidence is deprioritized for Mariko absent matching Switch 1 evidence. No reproducible vulnerability, exploit chain, or software-only jailbreak is confirmed. No HOS 23.0.0/23.5.0 result is transferred to HOS 23.0.1 or a Mariko device.

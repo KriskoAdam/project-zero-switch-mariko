@@ -277,6 +277,81 @@
         "target_artifact_static"
       ],
       "notes": "Nine project tests and local module mapping/linking were reported. The harness does not execute target instructions or establish retail Horizon behavior."
+    },
+    {
+      "id": "DOC-SYSTEMWEB-OFFSET-VERIFY-Q2-2026-12-09",
+      "title": "systemWeb address-convention byte verification",
+      "path": "runtime/horizon-compat/results/systemweb_address_convention_verification.json",
+      "kind": "target_artifact_static evidence record",
+      "scope": "HOS 23.0.0 and 23.5.0 systemWeb main_text.elf",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "Records .text VMA/file-offset conversion and verified byte excerpts. Artifact labels/provenance are not cryptographically authenticated; runtime addresses are unknown."
+    },
+    {
+      "id": "DOC-NHCR-IMPORT-CLASSIFICATION-Q3-2026-12-09",
+      "title": "NHCR unresolved import classification",
+      "path": "runtime/horizon-compat/results/unresolved_import_classification.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.0.0 and 23.5.0 WebKit core_3 module-set link reports",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "inference"
+      ],
+      "notes": "Complete unresolved symbol lists classified lexically; category labels do not establish retail providers."
+    },
+    {
+      "id": "DOC-NHCR-IMPORT-POLICY-Q4-2026-12-09",
+      "title": "NHCR fail-closed unresolved-import policy",
+      "path": "runtime/horizon-compat/docs/NHCR_IMPORT_STUB_POLICY.md",
+      "kind": "methodology",
+      "scope": "Host compatibility runtime; 23.5.0 guarded invocation attempt",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment",
+        "target_artifact_static"
+      ],
+      "notes": "Documents trap-only unresolved function policy, unresolved data gating and explicit retail unknowns."
+    },
+    {
+      "id": "DOC-NHCR-INVOKE-REFUSAL-Q4-2026-12-09",
+      "title": "Guarded WebKit function invocation refusal",
+      "path": "runtime/horizon-compat/results/webkit_function_invocation_refusal_23.5.0.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.5.0-labeled webkit_wkc local NRO",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment",
+        "target_artifact_static"
+      ],
+      "notes": "Invocation was refused before guest entry because imports remained unresolved; no target instruction executed."
+    },
+    {
+      "id": "DOC-TLS-CRL-OBSERVATION-PLAN-Q6-2026-12-09",
+      "title": "Controlled target-compatible TLS and CRL observation plan",
+      "path": "runtime/horizon-compat/docs/TLS_CRL_RUNTIME_OBSERVATION_PLAN.md",
+      "kind": "planning",
+      "scope": "BrowserDll/systemWeb TLS and CRL behavior; comparative build scopes",
+      "status": "not_tested",
+      "evidence_classes": [],
+      "notes": "Protocol specification only. No TLS or CRL runtime outcome has been observed."
+    },
+    {
+      "id": "DOC-Q11-INPUT-MANIFEST-UPDATE-2026-12-09",
+      "title": "Q11 companion-evidence search record",
+      "path": "reports/2026-12-09-team/inputs/INPUT_MANIFEST.md",
+      "kind": "provenance_manifest",
+      "scope": "Named D2/D3/D4/D5 companion artifacts in checked repo and report archives",
+      "status": "active",
+      "evidence_classes": [
+        "host_experiment"
+      ],
+      "notes": "Documents bounded search scope and missing evidence; does not claim global absence."
     }
   ],
   "research_tracks": [
