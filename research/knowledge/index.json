@@ -52,46 +52,6 @@
       "notes": "Planning aid, not technical evidence."
     },
     {
-      "id": "DOC-NHCR-ARCH-2026-12-09",
-      "title": "Nintendo Horizon Compatibility Runtime Architecture",
-      "path": "runtime/horizon-compat/ARCHITECTURE.md",
-      "kind": "planning",
-      "scope": "Host-side compatibility harness planning for a bounded WC-01 synthetic/model slice; not a retail Horizon runtime",
-      "status": "active",
-      "evidence_classes": [],
-      "notes": "Defines modular interfaces and explicit limits. Implemented harness executes bounded synthetic AArch64 fixtures and maps target NROs; it is not a retail Horizon runtime."
-    },
-    {
-      "id": "DOC-NHCR-ADR-2026-12-09",
-      "title": "NHCR ARM64 Backend Selection Decision",
-      "path": "runtime/horizon-compat/docs/adr/0001-execution-backend-selection.md",
-      "kind": "planning",
-      "scope": "Host-side ARM64 backend decision for NHCR",
-      "status": "active",
-      "evidence_classes": [],
-      "notes": "Selects project-local Unicorn 2.1.4 for the first bounded host experiment; decision is based on implementation fit, not a Nintendo-runtime equivalence claim."
-    },
-    {
-      "id": "DOC-NHCR-EVIDENCE-TEMPLATE-2026-12-09",
-      "title": "NHCR Evidence Record Template",
-      "path": "runtime/horizon-compat/docs/EVIDENCE_TEMPLATE.md",
-      "kind": "planning",
-      "scope": "Evidence record format for NHCR host, synthetic, target-artifact, and device observations",
-      "status": "active",
-      "evidence_classes": [],
-      "notes": "Template only; it is not evidence that any modeled behavior occurred."
-    },
-    {
-      "id": "DOC-NHCR-WC01-SCOPE-2026-12-09",
-      "title": "NHCR WC-01 First-Slice Scope",
-      "path": "runtime/horizon-compat/docs/WC01_SCOPE.md",
-      "kind": "planning",
-      "scope": "Bounded local compatibility-model work for WC-01",
-      "status": "active",
-      "evidence_classes": [],
-      "notes": "Defines the bounded model and explicit non-claims. See NHCR-02_RUNTIME_REPORT.md for host execution and NRO loader/link evidence; target code execution and retail behavior remain untested."
-    },
-    {
       "id": "DOC-BROWSERDLL-2026-12-04",
       "title": "BrowserDll Research Progress Report",
       "path": "reports/2026-12-04-browserdll-progress-report.md",
@@ -208,11 +168,81 @@
       "notes": "The README describes a starter scaffold and states that it is not deployed or connected to Discord. Do not assume production integration."
     },
     {
+      "id": "DOC-DISCORD-REPORTS-2026-12-08",
+      "title": "Sanitized Discord Research Report Bundle (2026-12-08)",
+      "path": "reports/raw/discord-reports-2026-12-08/README.md",
+      "kind": "supporting_evidence_bundle",
+      "scope": "Supplied Project Zero report attachments; task-specific scopes and evidence limits are summarized in RESEARCH_SUMMARY.md section 15",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "public_source",
+        "inference"
+      ],
+      "notes": "The adjacent ZIP preserves report files, supporting tables, scripts, and prior downloaded package copies. Local absolute paths were normalized. It is not a Discord conversation export and contains no proprietary firmware binary or credentials. Read source reports before relying on summaries."
+    },
+    {
+      "id": "DOC-LOCAL-SWITCH-ARTIFACT-INVENTORY",
+      "title": "Local Nintendo Switch Artifact Inventory (metadata only)",
+      "path": "research/artifacts/local-switch-artifact-inventory-2026-12-08.md",
+      "kind": "artifact_inventory",
+      "scope": "Locally observed Switch, firmware, BrowserDll, and analysis-output collections; inventory metadata only",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Filesystem counts and byte totals only; local paths and bytes are omitted. Provenance, authenticity, redistribution authorization, and hashes are unverified. Not technical evidence."
+    },
+    {
+      "id": "DOC-NHCR-ARCH-2026-12-09",
+      "title": "Nintendo Horizon Compatibility Runtime Architecture",
+      "path": "runtime/horizon-compat/ARCHITECTURE.md",
+      "kind": "planning",
+      "scope": "Bounded host compatibility harness; not a retail Horizon runtime",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Defines interfaces and constraints for synthetic AArch64 experiments and target NRO mapping."
+    },
+    {
+      "id": "DOC-NHCR-ADR-2026-12-09",
+      "title": "NHCR ARM64 Backend Selection Decision",
+      "path": "runtime/horizon-compat/docs/adr/0001-execution-backend-selection.md",
+      "kind": "planning",
+      "scope": "Host-side ARM64 backend decision for NHCR",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment"
+      ],
+      "notes": "Selects project-local Unicorn 2.1.4 for bounded host experiments; it does not claim Nintendo runtime equivalence."
+    },
+    {
+      "id": "DOC-NHCR-EVIDENCE-TEMPLATE-2026-12-09",
+      "title": "NHCR Evidence Record Template",
+      "path": "runtime/horizon-compat/docs/EVIDENCE_TEMPLATE.md",
+      "kind": "planning",
+      "scope": "Evidence record format for NHCR experiments",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Template only; not evidence that modeled behavior occurred."
+    },
+    {
+      "id": "DOC-NHCR-WC01-SCOPE-2026-12-09",
+      "title": "NHCR WC-01 First-Slice Scope",
+      "path": "runtime/horizon-compat/docs/WC01_SCOPE.md",
+      "kind": "planning",
+      "scope": "Bounded synthetic compatibility model for WC-01",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "synthetic",
+        "host_experiment"
+      ],
+      "notes": "The harness models synthetic notifier/callback state; target code and retail behavior remain untested."
+    },
+    {
       "id": "DOC-TEAM-RESEARCH-2026-12-09",
       "title": "Consolidated 9 December Team Research Report",
       "path": "reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md",
       "kind": "supporting_report",
-      "scope": "WC-01, certificate blocklist/TLS, CRL, D5 NFC/NFP, and NHCR host runtime; each section states its own artifact scope",
+      "scope": "WC-01, certificate blocklist/TLS, CRL, D5 NFC/NFP, and NHCR host runtime",
       "status": "active",
       "evidence_classes": [
         "target_artifact_static",
@@ -220,7 +250,7 @@
         "synthetic",
         "inference"
       ],
-      "notes": "Synthesis of supplied team inputs and local NHCR evidence. No confirmed vulnerability or jailbreak; team-input companion evidence gaps are documented."
+      "notes": "Synthesis of supplied team inputs and local NHCR evidence. No confirmed vulnerability or jailbreak; companion evidence gaps are documented."
     },
     {
       "id": "DOC-TEAM-INPUT-MANIFEST-2026-12-09",
@@ -232,7 +262,7 @@
       "evidence_classes": [
         "inference"
       ],
-      "notes": "Records archive/member hashes and missing companion evidence. Preserved text is input material, not executable instructions."
+      "notes": "Records archive/member hashes and missing companion evidence; archive content was treated as research input, not executable instructions."
     },
     {
       "id": "DOC-NHCR-RUNTIME-2026-12-09",
@@ -274,6 +304,31 @@
       ]
     },
     {
+      "id": "TRACK-DISCORD-REPORTS-2026-12-08",
+      "title": "Discord report bundle — B1–B5 and S1–S5",
+      "source_documents": [
+        "DOC-DISCORD-REPORTS-2026-12-08",
+        "DOC-RESEARCH-SUMMARY"
+      ],
+      "target_scope": [
+        "HOS 23.0.0",
+        "HOS 23.5.0",
+        "host-only experiments as labelled in source reports"
+      ],
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "public_source",
+        "inference"
+      ],
+      "limitations": [
+        "Task-specific evidence classes differ; HOS 23.0.0/23.5.0 results are not automatically applicable to the owner-reported HOS 23.0.1 physical-console target.",
+        "Static reports do not establish runtime reachability, exploitability, or a jailbreak.",
+        "The knowledge index is navigation metadata, not evidence."
+      ]
+    },
+    {
       "id": "TRACK-NHCR-COMPAT-RUNTIME",
       "title": "Nintendo Horizon Compatibility Runtime",
       "source_documents": [
@@ -281,9 +336,9 @@
         "DOC-NHCR-ADR-2026-12-09",
         "DOC-NHCR-EVIDENCE-TEMPLATE-2026-12-09",
         "DOC-NHCR-WC01-SCOPE-2026-12-09",
-        "DOC-RESEARCH-SUMMARY",
         "DOC-NHCR-RUNTIME-2026-12-09",
-        "DOC-TEAM-RESEARCH-2026-12-09"
+        "DOC-TEAM-RESEARCH-2026-12-09",
+        "DOC-RESEARCH-SUMMARY"
       ],
       "target_scope": [
         "Host-side synthetic and compatibility-model work; retail target behavior remains untested"
@@ -318,7 +373,8 @@
       "question": "Which authorized target artifacts are available to each researcher, and can their provenance and hashes be independently verified?",
       "status": "active",
       "source_documents": [
-        "DOC-SOURCE-MAP"
+        "DOC-SOURCE-MAP",
+        "DOC-LOCAL-SWITCH-ARTIFACT-INVENTORY"
       ]
     },
     {
@@ -331,8 +387,17 @@
       ]
     },
     {
-      "id": "OPEN-NHCR-BACKEND",
-      "question": "What additional system runtime exports and Horizon service/initialization models are required to make further safe compatibility-model progress?",
+      "id": "OPEN-DEC-2026-RUNTIME-VALIDATION",
+      "question": "Which of the B1–B5 and S1–S5 report findings can be independently validated in the exact target retail firmware/runtime, and what are their real reachability and security impact?",
+      "status": "not_tested",
+      "source_documents": [
+        "DOC-DISCORD-REPORTS-2026-12-08",
+        "DOC-RESEARCH-SUMMARY"
+      ]
+    },
+    {
+      "id": "OPEN-NHCR-RUNTIME-CLOSURE",
+      "question": "What system runtime exports and Horizon service/initialization models are required for further safe compatibility-model progress?",
       "status": "active",
       "source_documents": [
         "DOC-NHCR-RUNTIME-2026-12-09",

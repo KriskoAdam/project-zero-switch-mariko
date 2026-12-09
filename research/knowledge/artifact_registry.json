@@ -7,5 +7,132 @@
     "require_authorized_possession": true,
     "require_exact_sha256_for_verified_bytes": true
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "LOCAL-SWITCH-BROWSERDLL-23.0.0",
+      "title": "Locally observed BrowserDll 23.0.0 extracted collection",
+      "artifact_type": "extracted_firmware_collection",
+      "target_scope": "Folder label HOS 23.0.0; provenance not independently verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Redistribution authorization and authenticity not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 1581,
+        "total_bytes": 41973848
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-BROWSERDLL-23.5.0",
+      "title": "Locally observed BrowserDll 23.5.0 extracted collection",
+      "artifact_type": "extracted_firmware_collection",
+      "target_scope": "Folder label HOS 23.5.0; provenance not independently verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Redistribution authorization and authenticity not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 1577,
+        "total_bytes": 41856459
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-BROWSERDLL-NCA-CANDIDATES",
+      "title": "Locally observed BrowserDll candidate NCA collection",
+      "artifact_type": "firmware_nca_collection",
+      "target_scope": "Nintendo Switch; exact component and release not verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Candidate identity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 2,
+        "total_bytes": 84241920
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-FIRMWARE-COLLECTION-A",
+      "title": "Locally observed firmware NCA collection A",
+      "artifact_type": "firmware_nca_collection",
+      "target_scope": "Nintendo Switch; exact firmware release not verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Authenticity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 238,
+        "total_bytes": 340384768
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-FIRMWARE-COLLECTION-B",
+      "title": "Locally observed firmware NCA collection B",
+      "artifact_type": "firmware_nca_collection",
+      "target_scope": "Nintendo Switch; exact firmware release not verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Authenticity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 238,
+        "total_bytes": 340438016
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-FIRMWARE-23.0.0-23.5.0-PACKAGES",
+      "title": "Locally observed firmware package collection labelled 23.0.0 and 23.5.0",
+      "artifact_type": "firmware_package_collection",
+      "target_scope": "Nintendo Switch; labels only, package provenance not independently verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Package authenticity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 5,
+        "total_bytes": 765145812
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-ANALYSIS-OUTPUTS",
+      "title": "Locally observed Switch analysis and extraction outputs",
+      "artifact_type": "analysis_output_collection",
+      "target_scope": "Nintendo Switch / BrowserDll; individual output scope varies and is not reviewed here",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Individual output contents and redistribution authorization not reviewed.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 3557,
+        "total_bytes": 437987055
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-SYSTEMWEB-OPENWEB-23.0.0",
+      "title": "Locally observed SystemWeb/OpenWeb extracted outputs labelled 23.0.0",
+      "artifact_type": "extracted_firmware_collection",
+      "target_scope": "Folder label 23.0.0; provenance not independently verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Authenticity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 13,
+        "total_bytes": 57499318
+      }
+    },
+    {
+      "id": "LOCAL-SWITCH-SYSTEMWEB-OPENWEB-23.5.0",
+      "title": "Locally observed SystemWeb/OpenWeb extracted outputs labelled 23.5.0",
+      "artifact_type": "extracted_firmware_collection",
+      "target_scope": "Folder label 23.5.0; provenance not independently verified",
+      "availability": "not_in_public_repository",
+      "provenance": "Observed in local filesystem inventory on 2026-12-08; no absolute path published. Authenticity and redistribution authorization not verified.",
+      "sha256": null,
+      "sha256_status": "not_calculated",
+      "inventory": {
+        "file_count": 15,
+        "total_bytes": 57621165
+      }
+    }
+  ]
 }

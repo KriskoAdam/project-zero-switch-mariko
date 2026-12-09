@@ -4,7 +4,7 @@
 
 **Independent AI-assisted research project** investigating whether a stock Nintendo Switch V2 / Mariko can reach unsigned native code and homebrew without a modchip or hardware modification.
 
-> **Status (2026-12-09): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
+> **Status (2026-12-09): no reproducible vulnerability or software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
 
 ## Join the Project Zero Discord
 
@@ -16,11 +16,11 @@ Interested in Nintendo Switch Mariko security research? Join the community to di
 
 The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
 
-The latest comparative work statically analyzed locally available HOS 23.0.0 and 23.5.0-labeled BrowserDll, systemWeb, and NetFront artifacts, and built a bounded host-side AArch64 compatibility harness. The source containers' authenticity/provenance and retail runtime behavior remain unverified; the harness does not boot Horizon or execute target firmware code. No conclusion from those builds is automatically applicable to the owner-reported HOS 23.0.1 console.
+The project now has static analysis of supplied BrowserDll and openWeb artifacts labeled HOS 23.0.0 and 23.5.0, plus bounded openWeb/system reviews for HOS 23.0.1. The strongest lead is a conditional allocation-failure null-use pattern in 23.5.0 WebCore; reachability and runtime impact are not established. Certificate/CRL enforcement and applet IPC paths also remain partly unresolved. A bounded host-side AArch64 compatibility harness maps and links selected NRO modules but does not execute target instructions or boot Horizon. See the [consolidated report](FINAL_RESEARCH_REPORT.md) and [9 December team synthesis](reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md) for scope, confidence, and limitations.
 
 ## One source of truth
 
-All current findings, evidence boundaries, artifact status, closed leads, blockers, and next priorities are maintained in **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)**. The summary now also includes a separate HOS 23.0.0 vs 23.5.0 BrowserDll/NetFront comparative research update. Those findings are not automatically attributable to the owner-reported HOS 23.0.1 target. Keep this as the single narrative research report. Preserve source code, tests, raw sanitized captures, and machine-readable datasets as supporting material; do not create another phase report for every task.
+All current findings, evidence boundaries, artifact status, closed leads, blockers, and priorities are maintained in **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)**. The detailed cross-report synthesis is **[FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md)**. BrowserDll findings labeled HOS 23.0.0/23.5.0 are not automatically attributable to the owner-reported HOS 23.0.1 target. Preserve source code, tests, raw captures and machine-readable datasets as supporting evidence; avoid duplicate reports for each experiment.
 
 ## Shared AI research knowledge
 
@@ -32,10 +32,11 @@ Reverse engineers, Switch homebrew developers, embedded developers, security res
 
 ## Repository map
 
-- RESEARCH_SUMMARY.md — sole consolidated narrative research report.
+- RESEARCH_SUMMARY.md — project source-of-truth summary.
 - reports/2026-12-09-team/ — dated synthesis, preserved team inputs, and source/archive manifest.
+- runtime/horizon-compat/ — NHCR-02 bounded synthetic AArch64 compatibility runtime, tests, and host-only result artifacts.
+- FINAL_RESEARCH_REPORT.md — consolidated detailed findings from the 9 December 2026 research package.
 - lab/, scripts/, tools/, tests/ — code, experiments, parsers, diagnostics and tests.
-- runtime/horizon-compat/ — NHCR-02 bounded synthetic AArch64 compatibility runtime, Unicorn backend, WC-01-shaped model, run traces, and evidence limits.
 - reports/raw/ and reports/project-zero-local/raw/ — sanitized raw evidence.
 - reports/vulnerabilities.json — machine-readable vulnerability research dataset.
 - research/agents/ — research task briefs and agent work products.
