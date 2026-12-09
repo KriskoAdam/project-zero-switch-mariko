@@ -487,3 +487,86 @@ Core_3 adds two I18N encoder-state exports. OpenSSL-related identifiers occur in
 The static mapping and package-integrity tasks are complete only within each report's declared scope. The following remain open: validate any proposed static path in a matching retail/runtime environment; establish the actual browser binding exposure and depth limits for B3/B4; complete the B5 request and TLS call graph; determine S1 applicability and reachable code; map S2 IPC semantics and verify runtime acquisition; test S3 trust-boundary assumptions; identify S4 callback/resource contracts; and repeat S5 behavior on Horizon OS if authorized hardware and tooling become available.
 
 No host-side, documentary, static-symbol, string, or ACL observation should be promoted to a confirmed Mariko vulnerability without a reproducible target-specific test.
+
+## 16. Additions from FINAL_RESEARCH_REPORT.md (2026-12-09) — items missing from this summary
+
+**Source:** user-provided team report package `reports 9:12.zip` (SHA-256 `18b0beaab1e3f3cb2195ee7e2b57aa333d6265251bb271f8415c654131a5fe15`), consolidated in `FINAL_RESEARCH_REPORT.md` (2026-12-09). This section adds only facts that were absent from this summary, or not stated with the same specificity. Items already covered in Sections 8, 9, 14 and 15 are not repeated here.
+
+> **Verdict unchanged: NO REPRODUCIBLE VULNERABILITY OR JAILBREAK DEMONSTRATED.** No reproducible vulnerability, exploit chain, or software-only jailbreak is confirmed. Nothing in this section upgrades a static finding to a vulnerability, and no HOS 23.0.0/23.5.0 finding is transferred to the owner-reported HOS 23.0.1 target.
+
+**Scope note:** unless stated otherwise, the findings below concern supplied artifacts labelled HOS 23.0.0 and 23.5.0. The one 23.0.1-specific identity statement is the byte-identical openWeb Program NCA in the bounded 23.0.1 audit below; it does not make every 23.0.0 BrowserDll result a verified 23.0.1 result.
+
+### 16.1 Source package and C1 — artifact provenance and build match
+
+- **CONFIRMED, static:** the source package is `reports 9:12.zip`, SHA-256 `18b0beaab1e3f3cb2195ee7e2b57aa333d6265251bb271f8415`. It contains the narrative reports C1, C2, C3, C4, X2, X3, X4, the final CRL analysis, the bounded 23.0.1 Mariko system audit, the overlooked attack-surface audit, and the targeted SVC audit, plus CSV/JSON datasets and Python analysis scripts. The scripts were treated as research artifacts and were **not executed** for the consolidation. No key material is included.
+- **CONFIRMED, static:** each BrowserDll archive labelled 23.0.0 and 23.5.0 contains **1,574 entries** and passes ZIP CRC checks. Selected compressed WebKit/peer artifacts match earlier records; independent LZ4 decoding reproduces the recorded NRO hashes.
+- **CONFIRMED, static:** internal build labels are **23.0.0 revision 55481, NX64 Release, NetFront 0.31.2 / 3.31.11** and **23.5.0 revision 56238, NX64 Release, NetFront 0.31.5 / 3.31.18**. BrowserDll and OpenWeb `buildinfo.dat` fields match within each release label. This supports internal release-label consistency only; it does not prove Nintendo signature authenticity, cryptographic mapping to a signed NCA/CNMT, or installation on the physical console.
+- Supporting repository artifacts for the underlying detail are `x3.md`, `X4.md`, `MARIKO_SECURITY_AUDIT_23_0_1.md`, `OVERLOOKED_ATTACK_SURFACE_AUDIT.md`, and `codex-audit-report.md`. Raw research outputs and input artifacts remain separate from the consolidated narrative.
+
+### 16.2 C2 — XMLSerializer reachability and bounded stack arithmetic
+
+- **CONFIRMED, static:** the per-level local frame of the recursive serializer body is **144 bytes**. Supplied NPDMs declare a **64 KiB initial main-thread stack**. Calculated frame-only contributions are **9,216 bytes at 64 nested levels** and **18,432 bytes at 128 levels**. This arithmetic does not establish available stack at entry, whether the method runs on that thread, a maximum accepted depth, or an observed crash. Do not treat the estimate as a safe/unsafe measured threshold.
+- **NOT TESTED:** the core_0 equivalent `serializeToString` binding was **not found by the scoped descriptor scan**; that is not proof no alternate binding exists.
+
+### 16.3 C3 — WC-01 XPath and serializer allocation failure
+
+- **CONFIRMED, static:** in peer core_3 23.5.0, the no-memory notifier at NRO **`0xc2bc`** can return when the force-termination flag is clear and the callback slot is null; if a configured callback returns, the caller also resumes. The callback slot starts zero in BSS, but its final retail value is unknown. Recovered force-flag set/clear callsites **do not establish the flag's value at any affected allocation**.
+- **Classification unchanged:** confirmed conditional static defect in 23.5.0 core_3 (14 functions, Section 14.3); page-facing reachability to each affected allocation, actual notifier/callback/termination state, and runtime outcome remain **NOT TESTED**. No crash, persistent denial of service, code execution, or Mariko 23.0.1 finding is claimed.
+
+### 16.4 C4 — Certificate blocklist registration and callback
+
+- **CONFIRMED, static:** in 23.5.0, the systemWeb registration worker is at `main_text.elf:0x7f6a08`. It supplies issuer and serial values to `WKCWebKitSSLRegisterBlackCert`, whose thunk is WebKit NRO **`0x1a99404`** / ELF VMA **`0x1a99384`**; the thunk rearranges arguments (`x2=x1`, `x1=x0`) and tail-calls the internal string registration routine at NRO **`0x193ee84`** / ELF VMA **`0x193ee04`** with a context in `x0`.
+- **CONFIRMED, static (23.5.0 `serial:null`):** the worker's tag-1 branch at `main_text.elf:0x7f6b6c` supplies an empty NUL-terminated string pointer (**`0x920775`**). The internal routine checks `strlen(serial)` and rejects length below one **before** serial allocation/insertion. Thus, if the branch represents JSON null as inferred and is reached, it does **not** register an issuer-wide wildcard through this string API. Parser tag semantics and retail execution remain unverified.
+- **CONFIRMED, static (23.0.0):** the observed JSON worker passes issuer/serial-like pointers, but the import thunk at NRO **`0x1a972d8`** moves the second argument into `w2` and routes to a DER-oriented target at ELF VMA **`0x193e4c4`**, which uses `d2i_X509` pointer-plus-length handling. This is an apparent static ABI mismatch. The callsite checks a result and has an error path. Its actual runtime result and table state are **NOT TESTED**; do not infer the effective blocklist behavior from 23.5.0.
+- **CONFIRMED, static:** the separate ByDER registration API calls `d2i_X509`; in 23.5.0 the JSON string registration path does not.
+- **CONFIRMED, static:** in both versions, `SSL_CTX_set_verify` receives a callback address inside the apparent certificate checker body — 23.0.0 **`0x1940010`**, 23.5.0 **`0x1940ffc`** — at the instruction calling `X509_get_issuer_name`, rather than the visible routine entry. This is a confirmed address relationship in disassembly; the callback ABI and runtime consequence are unknown.
+
+### 16.5 CRL registration, trust store, and enforcement
+
+- **CONFIRMED, static:** `WKCWebKitSSLRegisterCRL(const char*, int)` wrappers resolve through `DT_JMPREL` to `wkcSSLRegisterCRLPeer` in both builds. Peer NRO export **`0xd594`** rejects null/uninitialized registry states and lengths under **`0x2e` (46)**, then uses the shared registration helper. Unregister (**`0xd5ec`**) removes a matching list node and frees its owned allocation; delete-all (**`0xd6b0`**) frees the list. These establish API/storage behavior, not parsing or TLS use.
+- **CONFIRMED, static:** the observed `X509_VERIFY_PARAM_set_flags` callsites form a mask from preference bytes shifted into bits 24 and 25 (23.0.0 ELF VMA **`0x193c0c4–0x193c0e0`**; 23.5.0 **`0x193d054–0x193d070`**). That explicit mask does not include `0x4` (`CRL_CHECK`) or `0x8` (`CRL_CHECK_ALL`). No other setter of these flags was found in the examined WebKit images. Final runtime flags, defaults, and other mutation are unknown.
+- **CONFIRMED, static:** trust-store setup adds root certificates with `X509_STORE_add_cert`. The visible `cacerts.pem` loop processes certificate fields and does **not** visibly add CRL fields or call a CRL-store insertion routine.
+- **CONFIRMED, static (negative result):** conventional CRL decode/store APIs were **not present** in the examined WebKit dynamic imports. Internal, indirect, or `oss_wkc`-local behavior is not excluded by that absence.
+- **NOT TESTED:** no retail `systemWeb`/`openWeb` caller of public CRL registration was identified. A `wkcOsslCRLIsRegistPeer` callsite has suspicious static register state after a cURL option call (23.0.0 ELF **`0x193bd3c`**; 23.5.0 **`0x193cccc`**); the exact executed arguments and branch are untested.
+
+### 16.6 X2 — Network and TLS call graph
+
+- **CONFIRMED, static:** direct WebKit calls to selected network/TLS imports were counted: **270 for each core_0 build; 368 for 23.0.0 core_3 and 373 for 23.5.0 core_3**. These are callsites, not executed requests.
+- **CONFIRMED, static:** `wkcNetPrefetchDNSPeer` is a single `ret` in the supplied peer artifacts. `peer_wkc::wkcNetGetAddrInfo` and `wkcNetGetHostByNamePeer` directly call `nn::socket` imports, but a full BrowserDll resolver path is not established.
+
+### 16.7 X3 — systemWeb/openWeb IPC semantics
+
+- **CONFIRMED, static:** targeted AArch64 string references locate `fsp-srv`, `ldr:ro`, `nifm:s`, and **`set:sys`** in all four applet text wrappers. These references alone do not prove service acquisition.
+- **CONFIRMED, static:** the strongest local call path is systemWeb 23.0.0 at **`0x1d0adc–0x1d0b14`**: it loads `fsp-srv`, passes an output slot/service name to helper **`0x62a120`**, checks the acquisition result, then reaches a generic IPC marshalling wrapper at **`0x628960`** and checks its result. The report partially identifies **command 7** and an output object, but does not recover the complete request frame/semantics. Similar full frames were not decoded for openWeb or 23.5.0.
+- **NOT TESTED:** no physical-console IPC was sent; runtime acquisition is not tested.
+
+### 16.8 X4 — Peer_WKC callback and buffer lifecycle
+
+- **CONFIRMED, static:** the core_0 file callback setter/getter at NRO **`0xfcf0` / `0xfd10`** copies **`0x100` bytes** into static storage. The core_3 setter/getter at **`0xad10` / `0xad28`** copies **`0x138` bytes**. The table source is copied; pointer fields inside it are **not deep-copied**.
+- **CONFIRMED, static:** network setters store callback pointers in global slots (core_0 **`0x13910` / `0x13920`**; core_3 **`0xf208` / `0xf218`**). Invocation callers, registration timing, locking, clearing, and provider lifetime were not recovered. No evidence shows web content controls these callback pointers.
+- **CONFIRMED, static:** core_3 file wrappers visibly return **`-1`** for missing callback slots; checked core_0 stubs branch through slots without an equivalent visible guard. Core_0 file finalization traverses a **1,024-entry** file-record region; core_3 file finalization stubs return. Core_3 network finalization closes/resets **32 descriptor entries**. These are limited cleanup observations, not proof all provider resources are released.
+- **CONFIRMED, static:** core_0 text/writable data are identical except metadata; core_3 raw differences do not establish semantics.
+
+### 16.9 Bounded HOS 23.0.1 system audit
+
+- **CONFIRMED, static:** the 23.0.1 openWeb Program NCA is reported **byte-identical to the analyzed 23.0.0 Program NCA**; 23.5.0 is a distinct build. Static calls to SVC **`0x48` / `0x49`** (Map/UnmapPhysicalMemoryUnsafe) and transfer-memory SVCs are present. Reviewed routines use internal helper-provided addresses, size classes, result checks, and cleanup. The direct cross-process SVC hypothesis is **not supported by the reviewed allowlist**. Page/input reachability, kernel behavior, arguments/results, and physical-device policy are **NOT TESTED**. Capability presence is not a defect.
+- **CONFIRMED, static (NFC/NFP):** a record builder at NSO offset **`0x5d980`** allocates **`0x7e` bytes** and writes fixed fields through offset **`0x76`**, ending at the allocation boundary. The arithmetic observed is **not an overflow**. The source object producer, its bounds, attacker-controlled provenance, and malformed tag flow are unresolved; runtime is **NOT TESTED**.
+- **CONFIRMED, static (Bluetooth Manager):** the reviewed BTM Program NCA is **byte-identical across the supplied 23.0.0, 23.0.1, and 23.5.0 collections**. BLE and IPC handlers are identified, but no concrete attacker-controlled parser-to-unsafe-sink path or memory defect was confirmed; runtime is **NOT TESTED**.
+- **CONFIRMED, static (NIM/update metadata):** a `.cnmt`-related parser path and a loop bounded by **`0x3f`** were found. A bounded index check alone is not a flaw. Retail caller/payload provenance and unsafe sink are unresolved; runtime is **NOT TESTED**.
+- **NOT TESTED:** the available extracted collection did not include comparable `fs` Program NCA, KIP, kernel image, or Package2 artifacts. This area was **not audited; it is not a negative security finding**.
+
+### 16.10 Reproduction and test boundaries
+
+- **CONFIRMED, static:** the C2 package describes a script that verifies hashes/CRC and recomputes the stack arithmetic; its report distinguishes those static checks from runtime depth measurement.
+- **CONFIRMED, static:** C3 reports **five local static-evidence tests passed**; they test report/disassembly evidence, not Nintendo execution.
+- **CONFIRMED, static:** X4 reports **22 static assertions passed**; they validate recorded symbol/disassembly evidence (symbol/offset/table-size statements) only — no firmware emulator, callback-lifetime harness, or retail behavior was tested.
+- Other test results are report-specific and were **not rerun** in the consolidation. Host OpenSSL, synthetic fixtures, and static scripts do not substitute for Nintendo runtime behavior.
+- **NOT TESTED:** no physical-console OOM, unreviewed IPC command, external endpoint attack, or firmware execution was performed as part of this consolidation.
+
+### 16.11 Next-evidence refinements (additions to Section 9)
+
+The following refine, but do not replace, the priorities in Section 9:
+
+1. For the certificate callback, run a benign, controlled certificate hierarchy and record **which chain elements reach the checker** and the final TLS result, after resolving the actual callback entry address/register contract.
+2. For WC-01, use **only a controlled allocator-failure harness. Do not test by inducing uncontrolled OOM on a physical console.**
+3. Complete applet-specific IPC request frames for `fsp-srv`/`ldr:ro` and identify the **origin/bounds of values reaching memory-mapping and filesystem paths**.
