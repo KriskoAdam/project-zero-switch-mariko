@@ -4,7 +4,7 @@ The goal is a reproducible software-only path from a stock Nintendo Switch V2 / 
 
 ## Current position
 
-The project has not demonstrated a software-only jailbreak, a stock entry point, or a vulnerability on Mariko / HOS 23.0.1. The exact silicon identity of the test console remains unverified. The highest-priority lead is static/runtime research around openWeb and shared BrowserDll, but actual executable analysis is blocked by encrypted candidate NCA containers and the absence of parsed executable contents.
+The project has not demonstrated a software-only jailbreak, a stock entry point, or a vulnerability on Mariko / HOS 23.0.1. The exact silicon identity of the test console remains unverified. Comparative static analysis now covers local HOS 23.0.0/23.5.0-labeled openWeb, systemWeb, BrowserDll, and NetFront artifacts; a host-side compatibility harness maps and links selected NRO modules but does not execute target instructions. Signed-container provenance and retail runtime behavior remain open evidence gaps.
 
 See **[RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md)** for the single consolidated record of all findings, evidence, limitations, closed leads, and priorities.
 

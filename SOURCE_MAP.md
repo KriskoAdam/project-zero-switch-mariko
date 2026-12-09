@@ -9,3 +9,5 @@ The local Ghidra installation (third-party software distribution), virtual envir
 USB serial fields, private network addresses, local account names, and private absolute home paths were redacted in the publication copy. Raw evidence here means retained protocol/application logs and descriptors after those privacy redactions; no copyrighted firmware or console dump is included.
 
 The local archive has no standalone Phase 1 or Phase 2 report files. Phase history below distinguishes archived material from missing phase-specific artifacts rather than reconstructing absent reports.
+
+The 2026-12-09 team consolidation is published under `reports/2026-12-09-team/`, with contributor inputs preserved and hashed in `inputs/INPUT_MANIFEST.md`. The bounded NHCR host compatibility harness and sanitized test outputs are under `runtime/horizon-compat/`. Neither location contains Nintendo firmware binaries, keys, or decrypted proprietary payloads. Runtime reports use logical paths/placeholders instead of contributor-specific absolute paths.

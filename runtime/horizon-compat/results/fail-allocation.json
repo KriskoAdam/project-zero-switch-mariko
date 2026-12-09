@@ -1,0 +1,262 @@
+{
+  "allocation_succeeded": false,
+  "environment": {
+    "backend": "Unicorn 2.1.4",
+    "compatibility_label": "COMPATIBILITY-MODEL",
+    "evidence_class": "synthetic",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7"
+  },
+  "final_registers": {
+    "nzcv": 1073741824,
+    "sp": 0,
+    "x0": 64,
+    "x1": 0,
+    "x10": 0,
+    "x11": 0,
+    "x12": 0,
+    "x13": 0,
+    "x14": 0,
+    "x15": 0,
+    "x16": 0,
+    "x17": 0,
+    "x18": 0,
+    "x19": 0,
+    "x2": 0,
+    "x20": 268436224,
+    "x21": 64,
+    "x22": 0,
+    "x23": 0,
+    "x24": 0,
+    "x25": 0,
+    "x26": 0,
+    "x27": 0,
+    "x28": 0,
+    "x29": 0,
+    "x3": 0,
+    "x30": 268436224,
+    "x4": 0,
+    "x5": 0,
+    "x6": 0,
+    "x7": 0,
+    "x8": 0,
+    "x9": 0
+  },
+  "instructions_executed": 18,
+  "no_memory_callback_invoked": true,
+  "stop_reason": "invalid_memory",
+  "trace": {
+    "events": [
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "callback_registered",
+        "payload": {
+          "address": 268435712,
+          "callback_id": "no_memory",
+          "execution": "guest_aarch64"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 1
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "run_start",
+        "payload": {
+          "fail_allocation_ordinal": 1,
+          "fixture": "synthetic-wc01-alloc-notify-v1",
+          "start": 268435456
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 2
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_enter",
+        "payload": {
+          "address": 268435584,
+          "args": {
+            "x0": 64,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0,
+            "x4": 0,
+            "x5": 0,
+            "x6": 0,
+            "x7": 0
+          },
+          "module": "wkc_model",
+          "symbol": "allocate"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 3
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "allocation_failed",
+        "payload": {
+          "ordinal": 1,
+          "size": 64,
+          "tag": "wc01-synthetic"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 4
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_return",
+        "payload": {
+          "detail": null,
+          "module": "wkc_model",
+          "registers": {
+            "x0": 0
+          },
+          "symbol": "allocate"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 5
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_enter",
+        "payload": {
+          "address": 268435588,
+          "args": {
+            "x0": 64,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0,
+            "x4": 0,
+            "x5": 0,
+            "x6": 0,
+            "x7": 0
+          },
+          "module": "wkc_model",
+          "symbol": "notify_no_memory"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 6
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "no_memory_notifier",
+        "payload": {
+          "callback_registered": true,
+          "force_terminate": false,
+          "requested_size": 64,
+          "source": "synthetic guest branch"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 7
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "callback_scheduled",
+        "payload": {
+          "arguments": [
+            64
+          ],
+          "callback_id": "no_memory",
+          "queue_depth": 1
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 8
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_return",
+        "payload": {
+          "detail": "dispatch registered synthetic AArch64 callback",
+          "module": "wkc_model",
+          "registers": {
+            "x0": 0
+          },
+          "symbol": "notify_no_memory"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 9
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "callback_enter",
+        "payload": {
+          "address": 268435712,
+          "arguments": [
+            64
+          ],
+          "callback_id": "no_memory",
+          "execution": "guest_aarch64"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 10
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_enter",
+        "payload": {
+          "address": 268435592,
+          "args": {
+            "x0": 64,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0,
+            "x4": 0,
+            "x5": 0,
+            "x6": 0,
+            "x7": 0
+          },
+          "module": "wkc_model",
+          "symbol": "callback_marker"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 11
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "callback_guest_marker",
+        "payload": {
+          "argument": 64
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 12
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "import_return",
+        "payload": {
+          "detail": null,
+          "module": "wkc_model",
+          "registers": {
+            "x0": 64
+          },
+          "symbol": "callback_marker"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 13
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "callback_return",
+        "payload": {
+          "callback_id": "no_memory",
+          "execution": "guest_aarch64",
+          "return_value": 64
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 14
+      },
+      {
+        "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+        "kind": "run_stop",
+        "payload": {
+          "final_pc": 268435496,
+          "instructions": 18,
+          "reason": "invalid_memory"
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 15
+      }
+    ],
+    "evidence_label": "synthetic/COMPATIBILITY-MODEL",
+    "run_id": "nhcr-demo-001"
+  }
+}

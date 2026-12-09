@@ -21,7 +21,7 @@ This file replaces the repository's many overlapping narrative phase reports. It
 | Area | What is established | What is not established | Current decision |
 |---|---|---|---|
 | Boot chain / Mariko | Public technical documentation describes Mariko BootROM differences and mitigation of the original Fusée Gelée route. | No new stock software entry point or boot-chain bypass on this console. | No software-only boot path demonstrated. |
-| Wi-Fi Web Auth / browser | A benign local page ran in a physical stock applet session; ordinary DOM/network APIs were observed. Public metadata identifies openWeb and BrowserDll candidate components. | No browser RCE, sandbox escape, native bridge, exact target binary analysis, or Mariko-specific vulnerability. | Best current software-surface research lead, blocked by executable artifacts. |
+| Wi-Fi Web Auth / browser | A benign local page ran in a physical stock applet session; ordinary DOM/network APIs were observed. Comparative static analysis covers local HOS 23.0.0/23.5.0-labeled applet and BrowserDll artifacts. | No browser RCE, sandbox escape, native bridge, matching HOS 23.0.1 binary analysis, or Mariko-specific vulnerability. | Continue only with authenticated provenance and runtime reachability evidence. |
 | USB / MTP | Physical USB enumeration and standard read-only MTP metadata operations were observed. | No system-file access, writable storage, arbitrary command interface, exploit primitive, or homebrew path. | Closed/deprioritized absent new evidence. |
 | libnx / homebrew ABI | A host-side callback-capacity hypothesis was checked against a public library contract and closed within the tested scope. | No stock HOS bug; it requires homebrew already running. | Not a first-entry candidate. |
 | Differential/model lab | The framework detected intentionally injected defects in synthetic models and minimized their traces. | These are not Horizon OS defects and provide no Mariko evidence. | Tooling validation only. |
@@ -79,7 +79,7 @@ The parsed openWeb NPDM text lists svcMapPhysicalMemoryUnsafe and svcUnmapPhysic
 
 ### 4.3 User-provided candidate NCA containers
 
-The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provided folder /Users/adamkrisko/Downloads/Firmware.23.0.1/. Four candidate files matched public content-ID filenames and expected sizes:
+The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provided folder <local HOS 23.0.1 firmware inventory directory>. Four candidate files matched public content-ID filenames and expected sizes:
 
 | Candidate | Size | Local SHA-256 |
 |---|---:|---|
@@ -256,7 +256,7 @@ No console secrets, key files, decrypted Nintendo binaries or proprietary execut
 
 ---
 
-## 14. Additional BrowserDll / NetFront Comparative Research (2026-12-07)
+## 14. Additional BrowserDll / NetFront Comparative Research (updated 2026-12-09)
 
 **Separate firmware scope:** this research stream examined supplied BrowserDll/NetFront artifacts associated with HOS 23.0.0 and 23.5.0. It is not a direct analysis of the owner-reported HOS 23.0.1 console build described in Sections 1–4. Findings must not be transferred to HOS 23.0.1 or a physical Mariko device without matching-build evidence.
 
@@ -307,7 +307,7 @@ In each reviewed null-allocation branch, the function calls wkcMemoryNotifyNoMem
 
 The examined core_3 peer_wkc notifier has a return path when the force-termination flag is clear and the callback slot is NULL. The callback setter stores a function pointer in a BSS slot; no direct setter caller was found in the inspected WebKit core images. The actual callback state after retail process initialization remains unknown. The examined oss_wkc allocator also has a conditional path returning NULL.
 
-The internal XPath path from LocationPath::evaluate through Step::evaluate to evaluatePredicate was reconstructed. However, the complete JavaScript binding path from document.evaluate() to the affected evaluator was not established. The public XMLSerializer.serializeToString() path into the affected serializer helper also remains incomplete.
+The internal XPath path from LocationPath::evaluate through Step::evaluate to evaluatePredicate was reconstructed. The 9 December follow-up statically traces XPathEvaluator.evaluate and XPathExpression.evaluate metadata/callbacks through parsing and virtual dispatch to the location-path evaluator. The neighboring Document.evaluate descriptor association remains inferred, and none of these registrations or page calls was observed at runtime. The same follow-up statically traces XMLSerializer.serializeToString metadata/callbacks to the recursive serializer helper; retail registration and page invocation remain untested. The exact compressed-NRO-to-signed-NCA provenance was not verified in that review.
 
 **Final classification: CONFIRMED CONDITIONAL DEFECT, PRACTICAL EXPLOITABILITY NOT ESTABLISHED.**
 
@@ -319,15 +319,15 @@ Recursive candidates were also identified in selector, SVG, DOM, and serializati
 
 ### 14.4 Task 3 — Certificate blocklist
 
-The examined systemWeb path reads /browser/certBlocklistCommon.json, parses records, and calls WKCWebKitSSLRegisterBlackCert. A static ABI inconsistency was identified: the caller passes two pointers in x0/x1, while the corresponding WebKit thunk interprets the low 32 bits of x1 as a signed length and forwards pointer + length to d2i_X509.
+Static call-site evidence in both examined systemWeb builds traces a loader referencing /browser/certBlocklistCommon.json through command-7-associated helpers, JSON property access, and calls to a WebKit black-certificate registration thunk. The exact command-7 IPC meaning, concrete filesystem open/read API, complete ownership/cleanup, and live import resolution remain unresolved. The caller passes two data pointers in x0/x1; the corresponding WebKit thunk is reported to move the low 32 bits of x1 into an integer-length register and forward the issuer pointer plus this derived length to d2i_X509. This is a static argument/ABI inconsistency; the runtime parse result and registration effect were not observed.
 
 This is a strong static indication of a possible registration-path defect, but retail registration failure was not observed. Successful DER parsing leads to a pair being written to a context table at +0x50.
 
 The matcher compares issuer Common Name (NID 13), falls back to Organizational Unit (NID 18), and compares serial length and bytes. It does not compare the full issuer DN or a certificate fingerprint. The candidate certificate is obtained from a verification-object field at +0xb8; whether this is the leaf or an intermediate remains unknown.
 
-A callback address passed to SSL_CTX_set_verify points into the matcher body rather than its entry. The setter stores that address unchanged. This is a static callback-entry anomaly, not a confirmed runtime failure. The earlier DER serial sign-padding mismatch hypothesis was not supported: both examined decoders normalize canonical positive DER sign padding.
+A callback address passed to SSL_CTX_set_verify points into the apparent scanner body rather than its entry. The 23.0.0 setter stores the callback address unchanged. A 9 December local check found the 23.5.0 core_3 oss_wkc NRO and verified that its exported SSL_CTX_set_verify body has the same 12 bytes as the 23.0.0 setter; this closes the artifact-availability gap in one supplied report, but does not show that the callback is invoked. The earlier DER serial sign-padding mismatch hypothesis was not supported: both examined decoders normalize canonical positive DER sign padding.
 
-The meaning of serial:null as a wildcard was not established. A separate table at context +0x58 has a writer/record layout and cleanup, but its consumer and policy remain unresolved.
+The 23.0.0 local JSON has 29 records (26 string serials, 3 null serials). The 23.5.0 local JSON has 37 records (26 strings, 11 nulls); structural comparison found the 29 earlier records preserved and eight added null-serial records. This is a local byte comparison, not authenticated package provenance or proof of retail loading. The reported systemWeb null branch supplies a pointer to an empty string, not a null pointer, to the thunk. The meaning of serial:null as a wildcard is therefore not established. A separate table at context +0x58 has a writer/record layout and cleanup, but its consumer and policy remain unresolved.
 
 **Status:** static investigation complete; import binding, runtime registration result, callback invocation, candidate chain element, and final TLS outcome remain unverified. No certificate bypass or other security impact was demonstrated.
 
@@ -347,7 +347,7 @@ This establishes registration infrastructure, not successful CRL parsing into X5
 
 Binary markers attribute OpenSSL 3.5.7 to the examined HOS 23.0.0 oss_wkc and 3.5.9 to 23.5.0. Upstream 3.5.9 release notes list a fix for excessive allocation in relative CRL Distribution Point processing (CVE-2026-35189). Exact vendor source equivalence and reachability in the supplied firmware were not established; version attribution alone is not evidence of a Nintendo vulnerability.
 
-Desktop OpenSSL 3.6.3 fixtures reproduced expected revocation behavior in direct-issuer and three-certificate-chain tests, including the distinction between leaf-only and full-chain checking. These synthetic desktop results are not firmware evidence.
+Earlier project evidence describes desktop OpenSSL 3.6.3 fixtures for direct-issuer and three-certificate-chain behavior; those results are not firmware evidence. The D4 status note supplied on 9 December additionally reports 25 desktop tests and fixed-time current/expired/wrong-issuer checks, but the note does not include their source, fixtures, logs, or result matrix. Those specific counts/outcomes were not independently reproduced in this consolidation.
 
 **Status:** static investigation complete; retail CRL loading, parsing, trust-store insertion, and enforcement remain unverified.
 
@@ -367,7 +367,7 @@ All five read-only segment hashes differ. Specific observations include new enco
 
 The supplied inventory reports 80 evidence-linked entries and 24 matching SHA-256 values; two section-size script runs produced identical output. Some table-level explanations of the segment differences remain incomplete. Segment changes alone do not establish a security impact.
 
-**Status:** static analysis and inventory verification complete.
+**Status:** static analysis and inventory verification complete. Runtime behavior remains untested. The 9 December consolidation and host-runtime results are summarized in Sections 15–16.
 
 ### 14.8 Updated status and next validation priorities
 
@@ -392,3 +392,27 @@ Next priorities:
 ### 14.9 Evidence boundary
 
 The results in this section are limited to the supplied HOS 23.0.0 and 23.5.0 artifacts and the explicitly described desktop fixtures. They do not update the independently documented physical-console observations in Sections 1–4, and they do not prove compatibility with the owner-reported HOS 23.0.1 target. No Nintendo-compatible runtime exploit test or software-only jailbreak demonstration is recorded.
+
+## 15. Nintendo Horizon Compatibility Runtime (NHCR)
+
+NHCR-01 first established the architecture baseline and dependency-free contract scaffold under `runtime/horizon-compat/`. Its initial backend decision was deferred. That initial state has since been superseded by NHCR-02 below: after the user authorized proceeding independently, Unicorn 2.1.4 was installed only in the project-local `.venv`, and the first bounded execution slice was implemented. The runtime remains a host compatibility harness, not a Horizon OS implementation or authentic retail Switch runtime.
+
+All synthetic execution must be labelled `synthetic` or `host_experiment` and `COMPATIBILITY-MODEL` as applicable. Such results do not prove retail behavior, page reachability, exploitability, or applicability to the owner-reported HOS 23.0.1 console.
+
+### 15.1 NHCR-02 initial executable runtime slice
+
+The backend decision was resolved for the first runtime slice: project-local Unicorn 2.1.4 on macOS arm64. `runtime/horizon-compat/` now executes bounded synthetic AArch64 allocation/notifier/callback code, yields at the notifier import, runs a guest callback and resumes the interrupted guest, and provides an NRO module loader with RELA/RELR relocation plus fail-closed import stubs. The local 23.0.0 and 23.5.0 `core_3/webkit_wkc.nro` images were mapped and relocated; their extracted `.text` ELF dumps were byte-identical at NRO offset `0x80`. A conservative five-module link experiment now resolves 1,104/1,107 WebKit function imports from local NetFront NROs; 123 functions and 14 untyped/ambiguous imports remain unresolved per build. All target module code remains unexecuted. Bounds rejection, fail-closed unknown imports, deterministic traces, and instruction-limit behavior were also observed.
+
+This is `synthetic` / `host_experiment` evidence with the `COMPATIBILITY-MODEL` label. The fixture and modeled notifier path are not Nintendo code. No firmware NCA was decrypted and `prod.keys` was not read; already-extracted NRO files were read only for mapping/link validation and were not executed. Retail callback setup, callback ABI, JavaScript reachability, force termination, physical-console behavior, exploitability, and HOS 23.0.1 applicability remain **NOT TESTED**. See `runtime/horizon-compat/NHCR-02_RUNTIME_REPORT.md` and `runtime/horizon-compat/results/` for the reproduction and traces.
+
+## 16. 9 December 2026 team-report consolidation
+
+The detailed source-by-source synthesis is [reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md](reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md). The source reports and a hash manifest are retained under `reports/2026-12-09-team/inputs/`. They cover the WC-01 reachability follow-up, systemWeb blocklist resource path, certificate ABI/TLS callback, D5 NFC/NFP bounds, and a D4 status note. D4 test source/results were not included with the supplied archive, so its reported 25 desktop test cases are attributed to that note and were not independently reproduced here.
+
+The consolidation independently hashed the local 23.0.0/23.5.0 certBlocklistCommon.json files and found 29 records preserved plus eight added records, all with serial:null. It also found the local HOS 23.5.0 core_3 oss_wkc NRO and compared its exported SSL_CTX_set_verify body with the 23.0.0 body: their 12-byte instruction sequences match. This corrects the bounded artifact-availability statement in the supplied D3 report; it does not establish runtime certificate registration, callback invocation, TLS acceptance/rejection, or wildcard serial semantics.
+
+The current NHCR harness passes nine local tests and links 1,104/1,107 WebKit function imports from the five local core_3 NRO modules. The corrected link leaves 123 function imports and 14 untyped/ambiguous imports unresolved in each build. Target firmware instructions remain unexecuted. The local result corrects an earlier loader count that had treated defined JUMP_SLOT entries as undefined imports.
+
+The D2/WC01 reports provide stronger static paths from XPath evaluator metadata to the conditional evaluatePredicate allocation sink and from XMLSerializer metadata to the recursive serializer helper. Document.evaluate descriptor attribution remains inferred; page invocation, retail notifier state, a target-compatible allocation failure, and exploitability remain untested. D5 reports bounded copy paths in its selected NFC/NFP NSO functions, but does not close physical-tag ingress or prove that the supplied NSO came from the same NCA bytes present in version-labeled folders.
+
+**Consolidated verdict:** no vulnerability, certificate bypass, CRL enforcement result, exploit chain, or software-only Mariko jailbreak is confirmed. HOS 23.0.0/23.5.0 static artifacts, desktop/OpenSSL tests, and synthetic host models do not establish behavior on the owner-reported HOS 23.0.1 console.

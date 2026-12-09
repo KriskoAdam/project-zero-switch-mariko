@@ -4,7 +4,7 @@
 
 **Independent AI-assisted research project** investigating whether a stock Nintendo Switch V2 / Mariko can reach unsigned native code and homebrew without a modchip or hardware modification.
 
-> **Status (2026-12-07): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
+> **Status (2026-12-09): no software-only jailbreak has been demonstrated by this project.** The target console is owner-reported as HOS 23.0.1; its exact Mariko/T210B01 silicon identity has not been independently verified. No vulnerability or complete exploit chain has been confirmed.
 
 ## Join the Project Zero Discord
 
@@ -16,7 +16,7 @@ Interested in Nintendo Switch Mariko security research? Join the community to di
 
 The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
 
-The highest-priority current lead is the relationship between **openWeb** (0100000000001043) and shared **BrowserDll** SystemData (0100000000000803). Public third-party metadata identifies candidate component revisions and WebKit-related paths, but actual executable analysis remains blocked: candidate NCA containers are encrypted and no executable contents were parsed.
+The latest comparative work statically analyzed locally available HOS 23.0.0 and 23.5.0-labeled BrowserDll, systemWeb, and NetFront artifacts, and built a bounded host-side AArch64 compatibility harness. The source containers' authenticity/provenance and retail runtime behavior remain unverified; the harness does not boot Horizon or execute target firmware code. No conclusion from those builds is automatically applicable to the owner-reported HOS 23.0.1 console.
 
 ## One source of truth
 
@@ -33,7 +33,9 @@ Reverse engineers, Switch homebrew developers, embedded developers, security res
 ## Repository map
 
 - RESEARCH_SUMMARY.md — sole consolidated narrative research report.
+- reports/2026-12-09-team/ — dated synthesis, preserved team inputs, and source/archive manifest.
 - lab/, scripts/, tools/, tests/ — code, experiments, parsers, diagnostics and tests.
+- runtime/horizon-compat/ — NHCR-02 bounded synthetic AArch64 compatibility runtime, Unicorn backend, WC-01-shaped model, run traces, and evidence limits.
 - reports/raw/ and reports/project-zero-local/raw/ — sanitized raw evidence.
 - reports/vulnerabilities.json — machine-readable vulnerability research dataset.
 - research/agents/ — research task briefs and agent work products.
