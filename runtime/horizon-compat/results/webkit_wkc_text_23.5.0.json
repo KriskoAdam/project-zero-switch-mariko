@@ -1,0 +1,13 @@
+{
+  "address_translation": "ELF .text offset + 0x80 = NRO image offset",
+  "byte_identical": true,
+  "elf_path": "core_3_23.5.0_webkit_wkc.elf",
+  "elf_sha256": "e1fb4201118d05c0bdfae65ae7847e4d7f4b2b275940821f80fc321a957aa3af",
+  "elf_text_sha256": "dc894f04713a7ec36fa7d15dc59d42139408896ed92ba4ead8b160d19bb1d122",
+  "elf_type": 1,
+  "nro_path": "webkit_wkc.nro",
+  "nro_sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892",
+  "nro_text_file_offset": "0x80",
+  "nro_text_sha256": "dc894f04713a7ec36fa7d15dc59d42139408896ed92ba4ead8b160d19bb1d122",
+  "text_size": 27934592
+}

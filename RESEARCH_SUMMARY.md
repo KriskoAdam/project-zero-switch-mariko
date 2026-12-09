@@ -84,7 +84,7 @@ The parsed openWeb NPDM text lists svcMapPhysicalMemoryUnsafe and svcUnmapPhysic
 **Historical status:** This subsection records the earlier Phase 26 inspection attempt. Later work recovered and analyzed separate supplied BrowserDll/openWeb artifact collections labeled 23.0.0 and 23.5.0; see [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md). The older Phase 26 failure below is not the current artifact status for those later collections.
 
 
-The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provided folder /Users/adamkrisko/Downloads/Firmware.23.0.1/. Four candidate files matched public content-ID filenames and expected sizes:
+The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provided folder <local HOS 23.0.1 firmware inventory directory>. Four candidate files matched public content-ID filenames and expected sizes:
 
 | Candidate | Size | Local SHA-256 |
 |---|---:|---|
@@ -570,3 +570,17 @@ The following refine, but do not replace, the priorities in Section 9:
 1. For the certificate callback, run a benign, controlled certificate hierarchy and record **which chain elements reach the checker** and the final TLS result, after resolving the actual callback entry address/register contract.
 2. For WC-01, use **only a controlled allocator-failure harness. Do not test by inducing uncontrolled OOM on a physical console.**
 3. Complete applet-specific IPC request frames for `fsp-srv`/`ldr:ro` and identify the **origin/bounds of values reaching memory-mapping and filesystem paths**.
+
+### 17. NHCR-02 host compatibility runtime (2026-12-09)
+
+The local runtime at `runtime/horizon-compat/` uses Unicorn 2.1.4 to execute bounded **synthetic AArch64 fixtures** and map/relocate the supplied HOS 23.0.0- and 23.5.0-labeled core_3 NRO sets. Nine project tests pass. A conservative five-module linker resolves 1,104 / 1,107 WebKit function imports respectively; 123 functions and 14 untyped/ambiguous imports remain unresolved per build. All target modules remain `execution_ready=false`; no target instruction, Horizon service, callback path, TLS path, or physical console was executed.
+
+The local extracted `webkit_wkc.nro` text bytes matched their paired ELF `.text` dumps. These checks support mapping and loader behavior only. They do not authenticate signed-container provenance or establish retail module loading. The authored WC-01 fixture models allocator failure, notifier, callback and continuation states; it is not Nintendo code. No firmware NCA was decrypted and `prod.keys` was not read. See [`NHCR-02_RUNTIME_REPORT.md`](runtime/horizon-compat/NHCR-02_RUNTIME_REPORT.md) and its result files.
+
+### 18. 9 December team-report consolidation and local consistency checks
+
+The detailed synthesis of the supplied team archive and this host runtime work is in [reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md](reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md); retained text inputs and archive/member hashes are in its `inputs/` directory. Missing companion fixtures and evidence files are listed in `INPUT_MANIFEST.md`. D4 desktop test outcomes are source-reported only because the archive did not include their test program, fixtures, logs, or matrices.
+
+The local 23.0.0 and 23.5.0 `certBlocklistCommon.json` copies hash to `1421c5425272ef959a8b935429ffc7cc5bac43d0f6d1b4d5d703e2a21e4649bc` and `d152b0f8c6d592ba426df078c2b710dc646381bd443a612783422e2c20f3b2af`. Record comparison found 29 earlier records preserved and eight added, all with `serial:null`. The local 23.5.0 `oss_wkc` export `SSL_CTX_set_verify` has a 12-byte body matching the 23.0.0 body. These local file and byte comparisons do not prove package authenticity, runtime registration, wildcard serial behavior, callback invocation, TLS acceptance/rejection, or certificate bypass.
+
+**Consolidated verdict:** no vulnerability, certificate bypass, CRL enforcement result, exploit chain, or software-only Mariko jailbreak is confirmed. HOS 23.0.0/23.5.0 static artifacts, desktop tests, and synthetic host models do not establish behavior on the owner-reported HOS 23.0.1 console.

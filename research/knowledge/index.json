@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -65,12 +65,11 @@
       ],
       "notes": "Dated progress snapshot. It explicitly does not establish a vulnerability or jailbreak and is not automatically applicable to the separate HOS 23.0.1 target.",
       "open_questions": [
-        "Trace SSL/CRL registration callers, input provenance, length handling, allocation behavior, list lifecycle, and cleanup.",
-        "Trace proxy TLS option state across easy-handle reuse and determine whether relevant setters are reachable in normal runtime.",
-        "Identify the certBlocklistCommon.json consumer and establish null serial matching semantics.",
-        "Complete I18N encoding/decoding caller-contract and input-reachability analysis.",
-        "Identify modified DOM/XPath/SVG/CSS functions and assess input-controlled memory safety.",
-        "Continue function-level comparison of modified NetFront NRO components."
+        "Establish authenticated provenance/build linkage for the examined 23.0.0 and 23.5.0 artifacts.",
+        "Resolve certBlocklist command-7 filesystem semantics and observe registration/TLS behavior in a compatible runtime.",
+        "Validate WC-01 callback/notifier state and page reachability without uncontrolled physical-device OOM.",
+        "Trace CRL retail callers through store insertion and verification flags; runtime enforcement remains untested.",
+        "Complete D5 NFC/NFP ingress, ownership, and artifact-version tracing."
       ]
     },
     {
@@ -192,6 +191,92 @@
       "status": "active",
       "evidence_classes": [],
       "notes": "Filesystem counts and byte totals only; local paths and bytes are omitted. Provenance, authenticity, redistribution authorization, and hashes are unverified. Not technical evidence."
+    },
+    {
+      "id": "DOC-NHCR-ARCH-2026-12-09",
+      "title": "Nintendo Horizon Compatibility Runtime Architecture",
+      "path": "runtime/horizon-compat/ARCHITECTURE.md",
+      "kind": "planning",
+      "scope": "Bounded host compatibility harness; not a retail Horizon runtime",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Defines interfaces and constraints for synthetic AArch64 experiments and target NRO mapping."
+    },
+    {
+      "id": "DOC-NHCR-ADR-2026-12-09",
+      "title": "NHCR ARM64 Backend Selection Decision",
+      "path": "runtime/horizon-compat/docs/adr/0001-execution-backend-selection.md",
+      "kind": "planning",
+      "scope": "Host-side ARM64 backend decision for NHCR",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment"
+      ],
+      "notes": "Selects project-local Unicorn 2.1.4 for bounded host experiments; it does not claim Nintendo runtime equivalence."
+    },
+    {
+      "id": "DOC-NHCR-EVIDENCE-TEMPLATE-2026-12-09",
+      "title": "NHCR Evidence Record Template",
+      "path": "runtime/horizon-compat/docs/EVIDENCE_TEMPLATE.md",
+      "kind": "planning",
+      "scope": "Evidence record format for NHCR experiments",
+      "status": "active",
+      "evidence_classes": [],
+      "notes": "Template only; not evidence that modeled behavior occurred."
+    },
+    {
+      "id": "DOC-NHCR-WC01-SCOPE-2026-12-09",
+      "title": "NHCR WC-01 First-Slice Scope",
+      "path": "runtime/horizon-compat/docs/WC01_SCOPE.md",
+      "kind": "planning",
+      "scope": "Bounded synthetic compatibility model for WC-01",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "synthetic",
+        "host_experiment"
+      ],
+      "notes": "The harness models synthetic notifier/callback state; target code and retail behavior remain untested."
+    },
+    {
+      "id": "DOC-TEAM-RESEARCH-2026-12-09",
+      "title": "Consolidated 9 December Team Research Report",
+      "path": "reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md",
+      "kind": "supporting_report",
+      "scope": "WC-01, certificate blocklist/TLS, CRL, D5 NFC/NFP, and NHCR host runtime",
+      "status": "active",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "Synthesis of supplied team inputs and local NHCR evidence. No confirmed vulnerability or jailbreak; companion evidence gaps are documented."
+    },
+    {
+      "id": "DOC-TEAM-INPUT-MANIFEST-2026-12-09",
+      "title": "Team Input and Archive Manifest",
+      "path": "reports/2026-12-09-team/inputs/INPUT_MANIFEST.md",
+      "kind": "provenance_manifest",
+      "scope": "User-supplied reports xyz.zip and retained text reports",
+      "status": "active",
+      "evidence_classes": [
+        "inference"
+      ],
+      "notes": "Records archive/member hashes and missing companion evidence; archive content was treated as research input, not executable instructions."
+    },
+    {
+      "id": "DOC-NHCR-RUNTIME-2026-12-09",
+      "title": "NHCR-02 Compatibility Runtime Report",
+      "path": "runtime/horizon-compat/NHCR-02_RUNTIME_REPORT.md",
+      "kind": "host_experiment_report",
+      "scope": "Synthetic AArch64 fixtures and local extracted HOS 23.0.0/23.5.0-labeled core_3 NRO mapping/linking",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment",
+        "synthetic",
+        "target_artifact_static"
+      ],
+      "notes": "Nine project tests and local module mapping/linking were reported. The harness does not execute target instructions or establish retail Horizon behavior."
     }
   ],
   "research_tracks": [
@@ -242,6 +327,34 @@
         "Static reports do not establish runtime reachability, exploitability, or a jailbreak.",
         "The knowledge index is navigation metadata, not evidence."
       ]
+    },
+    {
+      "id": "TRACK-NHCR-COMPAT-RUNTIME",
+      "title": "Nintendo Horizon Compatibility Runtime",
+      "source_documents": [
+        "DOC-NHCR-ARCH-2026-12-09",
+        "DOC-NHCR-ADR-2026-12-09",
+        "DOC-NHCR-EVIDENCE-TEMPLATE-2026-12-09",
+        "DOC-NHCR-WC01-SCOPE-2026-12-09",
+        "DOC-NHCR-RUNTIME-2026-12-09",
+        "DOC-TEAM-RESEARCH-2026-12-09",
+        "DOC-RESEARCH-SUMMARY"
+      ],
+      "target_scope": [
+        "Host-side synthetic and compatibility-model work; retail target behavior remains untested"
+      ],
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "host_experiment",
+        "synthetic",
+        "target_artifact_static"
+      ],
+      "limitations": [
+        "The harness does not emulate Horizon OS, load its services, or execute target firmware instructions.",
+        "Synthetic/model results cannot establish retail behavior or exploitability.",
+        "The examined HOS 23.0.0/23.5.0-labeled artifacts do not establish behavior on the owner-reported HOS 23.0.1 target.",
+        "Artifact labels and hashes alone do not authenticate signed-container provenance."
+      ]
     }
   ],
   "global_open_questions": [
@@ -280,6 +393,15 @@
       "source_documents": [
         "DOC-DISCORD-REPORTS-2026-12-08",
         "DOC-RESEARCH-SUMMARY"
+      ]
+    },
+    {
+      "id": "OPEN-NHCR-RUNTIME-CLOSURE",
+      "question": "What system runtime exports and Horizon service/initialization models are required for further safe compatibility-model progress?",
+      "status": "active",
+      "source_documents": [
+        "DOC-NHCR-RUNTIME-2026-12-09",
+        "DOC-TEAM-RESEARCH-2026-12-09"
       ]
     }
   ],

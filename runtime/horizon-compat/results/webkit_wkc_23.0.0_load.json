@@ -1,0 +1,130 @@
+{
+  "compatibility_label": "COMPATIBILITY-MODEL",
+  "evidence_class": "host_experiment",
+  "execution_performed": false,
+  "module": {
+    "ambiguous_import_count": 14,
+    "ambiguous_import_preview": [
+      "ASN1_TYPE_free",
+      "X509_INFO_free",
+      "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info",
+      "_ZSt7nothrow",
+      "_ZTVN3icu13UnicodeStringE",
+      "__cxa_pure_virtual",
+      "gNXLog",
+      "jpeg_resync_to_restart",
+      "stderr",
+      "stdout",
+      "ureldatefmt_format",
+      "ureldatefmt_formatNumeric",
+      "xmlFree",
+      "xmlMalloc"
+    ],
+    "bss_size": "0x2a000",
+    "bss_start": "0x2111000",
+    "build_id": "fed959fd18ead21b0339b52520b607262e62179a000000000000000000000000",
+    "execution_ready": false,
+    "image_base": "0x100000000",
+    "image_size": "0x2111000",
+    "import_stub_count": 1227,
+    "linked_data_count": 0,
+    "linked_function_count": 0,
+    "name": "webkit_wkc",
+    "path": "webkit_wkc.nro",
+    "relocation_counts": {
+      "1025": 26,
+      "1026": 1890,
+      "257": 1372,
+      "RELR": 188822
+    },
+    "segments": [
+      {
+        "file_offset": "0x0",
+        "name": "text",
+        "permissions": 5,
+        "size": "0x1aa2000"
+      },
+      {
+        "file_offset": "0x1aa2000",
+        "name": "rodata",
+        "permissions": 1,
+        "size": "0x497000"
+      },
+      {
+        "file_offset": "0x1f39000",
+        "name": "data",
+        "permissions": 3,
+        "size": "0x1d8000"
+      }
+    ],
+    "sha256": "dc479958895617558fc27893af5498d01719f68f9eda4c0693b3feb25792db9a",
+    "text_offset_translation": "NRO image offset = extracted .text offset + 0x80",
+    "unresolved_data_count": 14,
+    "unresolved_data_preview": [
+      "ASN1_TYPE_free",
+      "X509_INFO_free",
+      "_ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info",
+      "_ZSt7nothrow",
+      "_ZTVN3icu13UnicodeStringE",
+      "__cxa_pure_virtual",
+      "gNXLog",
+      "jpeg_resync_to_restart",
+      "stderr",
+      "stdout",
+      "ureldatefmt_format",
+      "ureldatefmt_formatNumeric",
+      "xmlFree",
+      "xmlMalloc"
+    ],
+    "unresolved_function_count": 1227,
+    "unresolved_function_preview": [
+      "ASN1_INTEGER_get",
+      "ASN1_INTEGER_to_BN",
+      "ASN1_STRING_to_UTF8",
+      "ASN1_UTCTIME_print",
+      "BIO_ctrl",
+      "BIO_free",
+      "BIO_free_all",
+      "BIO_new",
+      "BIO_new_file",
+      "BIO_new_mem_buf",
+      "BIO_read",
+      "BIO_s_mem",
+      "BN_CTX_free",
+      "BN_CTX_new",
+      "BN_bin2bn",
+      "BN_bn2bin",
+      "BN_bn2hex",
+      "BN_clear_free",
+      "BN_div",
+      "BN_dup"
+    ]
+  },
+  "trace": {
+    "events": [
+      {
+        "evidence_label": "host_experiment/TARGET-ARTIFACT-LOAD",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 14,
+          "execution_ready": false,
+          "image_base": 4294967296,
+          "module": "webkit_wkc",
+          "relocation_counts": {
+            "1025": 26,
+            "1026": 1890,
+            "257": 1372,
+            "RELR": 188822
+          },
+          "sha256": "dc479958895617558fc27893af5498d01719f68f9eda4c0693b3feb25792db9a",
+          "unresolved_data": 14,
+          "unresolved_functions": 1227
+        },
+        "run_id": "nhcr-demo-001",
+        "sequence": 1
+      }
+    ],
+    "evidence_label": "host_experiment/TARGET-ARTIFACT-LOAD",
+    "run_id": "nhcr-demo-001"
+  }
+}

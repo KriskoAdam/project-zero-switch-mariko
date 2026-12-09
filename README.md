@@ -16,7 +16,7 @@ Interested in Nintendo Switch Mariko security research? Join the community to di
 
 The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
 
-The project now has static analysis of supplied BrowserDll and openWeb artifacts labeled HOS 23.0.0 and 23.5.0, plus bounded openWeb/system reviews for HOS 23.0.1. The strongest lead is a conditional allocation-failure null-use pattern in 23.5.0 WebCore; reachability and runtime impact are not established. Certificate/CRL enforcement and applet IPC paths also remain partly unresolved. See the [consolidated report](FINAL_RESEARCH_REPORT.md) for scope, confidence, and limitations.
+The project now has static analysis of supplied BrowserDll and openWeb artifacts labeled HOS 23.0.0 and 23.5.0, plus bounded openWeb/system reviews for HOS 23.0.1. The strongest lead is a conditional allocation-failure null-use pattern in 23.5.0 WebCore; reachability and runtime impact are not established. Certificate/CRL enforcement and applet IPC paths also remain partly unresolved. A bounded host-side AArch64 compatibility harness maps and links selected NRO modules but does not execute target instructions or boot Horizon. See the [consolidated report](FINAL_RESEARCH_REPORT.md) and [9 December team synthesis](reports/2026-12-09-team/FINAL_RESEARCH_REPORT.md) for scope, confidence, and limitations.
 
 ## One source of truth
 
@@ -33,6 +33,8 @@ Reverse engineers, Switch homebrew developers, embedded developers, security res
 ## Repository map
 
 - RESEARCH_SUMMARY.md — project source-of-truth summary.
+- reports/2026-12-09-team/ — dated synthesis, preserved team inputs, and source/archive manifest.
+- runtime/horizon-compat/ — NHCR-02 bounded synthetic AArch64 compatibility runtime, tests, and host-only result artifacts.
 - FINAL_RESEARCH_REPORT.md — consolidated detailed findings from the 9 December 2026 research package.
 - lab/, scripts/, tools/, tests/ — code, experiments, parsers, diagnostics and tests.
 - reports/raw/ and reports/project-zero-local/raw/ — sanitized raw evidence.
