@@ -1,0 +1,198 @@
+{
+  "attempt": {
+    "allow_unresolved_imports": false,
+    "argument_registers_written": false,
+    "error": "module has unresolved data/ambiguous imports; refusing execution",
+    "fault_injection_configured": false,
+    "status": "refused_before_guest_entry",
+    "target_instructions_executed": false
+  },
+  "candidate": {
+    "allocation_size_static": "0x38",
+    "guest_address": "0x1419dbe9c",
+    "name": "XPath::evaluatePredicate (static candidate; not an exported/public function contract)",
+    "nro_image_offset": "0x19dbe9c"
+  },
+  "evidence_class": "host_experiment/target_artifact_static",
+  "firmware_label": "HOS 23.5.0 artifact label; signed-NCA provenance not independently verified",
+  "interpretation": "COMPATIBILITY-MODEL invocation gate only; not a Nintendo execution result",
+  "module": "webkit_wkc.nro",
+  "module_sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892",
+  "module_state": {
+    "ambiguous_imports": 14,
+    "execution_ready": false,
+    "unresolved_data": 14,
+    "unresolved_functions": 123
+  },
+  "runtime_state": {
+    "allocator_failure_path": "NOT TESTED; invocation gate refused before entry",
+    "retail_callback_slot": "UNKNOWN",
+    "retail_force_termination_flag": "UNKNOWN",
+    "retail_notifier_return": "UNKNOWN",
+    "retail_or_target_compatible_runtime": "NOT TESTED"
+  },
+  "trace": {
+    "events": [
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 0,
+          "execution_ready": false,
+          "image_base": 4294967296,
+          "module": "libfont",
+          "relocation_counts": {
+            "1025": 2,
+            "1026": 23,
+            "RELR": 5
+          },
+          "sha256": "9485b213a121f789e36d6b1102273ad20c73f71ed921ca94f990eff280117cda",
+          "unresolved_data": 0,
+          "unresolved_functions": 18
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 1
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 1,
+          "execution_ready": false,
+          "image_base": 4563402752,
+          "module": "peer_wkc",
+          "relocation_counts": {
+            "1025": 3,
+            "1026": 213,
+            "257": 2,
+            "RELR": 140
+          },
+          "sha256": "c4426f6fd99db8a3d7db2b1dc55fa537e5a68ea30f310c3b48599a3e87168e8a",
+          "unresolved_data": 1,
+          "unresolved_functions": 102
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 2
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 0,
+          "execution_ready": false,
+          "image_base": 4831838208,
+          "module": "cairo_wkc",
+          "relocation_counts": {
+            "1025": 2,
+            "1026": 171,
+            "RELR": 352
+          },
+          "sha256": "d453d0ed9df2a321073652b4b076c851b967e092743af8ce8e79763ca056f78f",
+          "unresolved_data": 0,
+          "unresolved_functions": 29
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 3
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 16,
+          "execution_ready": false,
+          "image_base": 5100273664,
+          "module": "oss_wkc",
+          "relocation_counts": {
+            "1025": 34,
+            "1026": 448,
+            "257": 567,
+            "RELR": 36070
+          },
+          "sha256": "59ce51187099804d3cfd53809fba4b8595e2f1d701de7eadbd9389f05ca7a9a9",
+          "unresolved_data": 16,
+          "unresolved_functions": 110
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 4
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_loaded",
+        "payload": {
+          "ambiguous_imports": 14,
+          "execution_ready": false,
+          "image_base": 5368709120,
+          "module": "webkit_wkc",
+          "relocation_counts": {
+            "1025": 26,
+            "1026": 1903,
+            "257": 1372,
+            "RELR": 188734
+          },
+          "sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892",
+          "unresolved_data": 14,
+          "unresolved_functions": 123
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 5
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_module_set_loaded",
+        "payload": {
+          "execution_ready": false,
+          "modules": 5
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 6
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_unloaded",
+        "payload": {
+          "module": "webkit_wkc"
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 7
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_unloaded",
+        "payload": {
+          "module": "oss_wkc"
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 8
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_unloaded",
+        "payload": {
+          "module": "cairo_wkc"
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 9
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_unloaded",
+        "payload": {
+          "module": "peer_wkc"
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 10
+      },
+      {
+        "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+        "kind": "nro_unloaded",
+        "payload": {
+          "module": "libfont"
+        },
+        "run_id": "r3-wc01-strict-refusal",
+        "sequence": 11
+      }
+    ],
+    "evidence_label": "host_experiment/WC01-STRICT-INVOCATION-GATE",
+    "run_id": "r3-wc01-strict-refusal"
+  }
+}

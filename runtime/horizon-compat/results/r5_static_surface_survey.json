@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "task": "R5 static parser/service surface survey",
+  "evidence_class": "target_artifact_static/host_experiment",
+  "status": "bounded static survey complete; no target instruction executed",
+  "module_set_results": [
+    {
+      "firmware_label": "23.0.0",
+      "core_variant": "core_0",
+      "link_result_file": "r5_core0_23.0.0_link.json",
+      "execution_performed": false,
+      "webkit_wkc_sha256": "402ab6354ee7efeefa397dc5f34da3a9db8d06865aa9528734da4f15d3ae5cb8",
+      "webkit_wkc_resolved_import_bindings": 773,
+      "webkit_wkc_unresolved_functions": 112,
+      "webkit_wkc_unresolved_data": 8,
+      "webkit_wkc_ambiguous_imports": 8,
+      "provider_binding_counts": {
+        "peer_wkc": 456,
+        "libfont": 33,
+        "oss_wkc": 183,
+        "cairo_wkc": 101
+      },
+      "peer_api_symbol_prefix_counts": {
+        "wkcNet": 22,
+        "wkcFile": 28,
+        "wkcAudio": 14,
+        "wkcMediaPlayer": 87,
+        "wkcFont": 34
+      },
+      "selected_parser_and_font_bindings": [
+        {
+          "symbol": "wkc_jpeg_read_header",
+          "provider": "oss_wkc",
+          "provider_sha256": "1330924ae27d14cd681f558f55af23ccfecc635bb54fd1944374a14e1709fbe7",
+          "provider_nro_image_offset": "0x5ba30",
+          "resolved_import_address_in_linked_image": "0x13005ba30",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkc_WebPINewDecoder",
+          "provider": "oss_wkc",
+          "provider_sha256": "1330924ae27d14cd681f558f55af23ccfecc635bb54fd1944374a14e1709fbe7",
+          "provider_nro_image_offset": "0x1e1180",
+          "resolved_import_address_in_linked_image": "0x1301e1180",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkc_xmlParseChunk",
+          "provider": "oss_wkc",
+          "provider_sha256": "1330924ae27d14cd681f558f55af23ccfecc635bb54fd1944374a14e1709fbe7",
+          "provider_nro_image_offset": "0x268c20",
+          "resolved_import_address_in_linked_image": "0x130268c20",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkcFontEngineRegisterFontPeer",
+          "provider": "libfont",
+          "provider_sha256": "fe46717bfd8660df1a2a472df07434e59d9d121e8b176be8531dfb55414dfd34",
+          "provider_nro_image_offset": "0x3af00",
+          "resolved_import_address_in_linked_image": "0x10003af00",
+          "kind": "function"
+        }
+      ],
+      "interpretation": "Static local module-set symbol resolution only. Peer API counts are symbol-prefix counts, not IPC command counts or execution traces; parser bindings do not prove page-input reachability or an unsafe sink."
+    },
+    {
+      "firmware_label": "23.5.0",
+      "core_variant": "core_0",
+      "link_result_file": "r5_core0_23.5.0_link.json",
+      "execution_performed": false,
+      "webkit_wkc_sha256": "75e12c89ac08037d2476c0805eed0f5ef74d5fc5f31591f13b4198de69914e80",
+      "webkit_wkc_resolved_import_bindings": 773,
+      "webkit_wkc_unresolved_functions": 112,
+      "webkit_wkc_unresolved_data": 8,
+      "webkit_wkc_ambiguous_imports": 8,
+      "provider_binding_counts": {
+        "peer_wkc": 456,
+        "libfont": 33,
+        "oss_wkc": 183,
+        "cairo_wkc": 101
+      },
+      "peer_api_symbol_prefix_counts": {
+        "wkcNet": 22,
+        "wkcFile": 28,
+        "wkcAudio": 14,
+        "wkcMediaPlayer": 87,
+        "wkcFont": 34
+      },
+      "selected_parser_and_font_bindings": [
+        {
+          "symbol": "wkc_jpeg_read_header",
+          "provider": "oss_wkc",
+          "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+          "provider_nro_image_offset": "0x5ba30",
+          "resolved_import_address_in_linked_image": "0x13005ba30",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkc_WebPINewDecoder",
+          "provider": "oss_wkc",
+          "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+          "provider_nro_image_offset": "0x1e1180",
+          "resolved_import_address_in_linked_image": "0x1301e1180",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkc_xmlParseChunk",
+          "provider": "oss_wkc",
+          "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+          "provider_nro_image_offset": "0x268c20",
+          "resolved_import_address_in_linked_image": "0x130268c20",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkcFontEngineRegisterFontPeer",
+          "provider": "libfont",
+          "provider_sha256": "79f802bca662f48cb0b9bca08b54a3c8dfc436eba2680df536db189890253bf8",
+          "provider_nro_image_offset": "0x3af00",
+          "resolved_import_address_in_linked_image": "0x10003af00",
+          "kind": "function"
+        }
+      ],
+      "interpretation": "Static local module-set symbol resolution only. Peer API counts are symbol-prefix counts, not IPC command counts or execution traces; parser bindings do not prove page-input reachability or an unsafe sink."
+    },
+    {
+      "firmware_label": "23.0.0",
+      "core_variant": "core_3",
+      "link_result_file": "netfront_core3_23.0.0_link.json",
+      "execution_performed": false,
+      "webkit_wkc_sha256": "dc479958895617558fc27893af5498d01719f68f9eda4c0693b3feb25792db9a",
+      "webkit_wkc_resolved_import_bindings": 1104,
+      "webkit_wkc_unresolved_functions": 123,
+      "webkit_wkc_unresolved_data": 14,
+      "webkit_wkc_ambiguous_imports": 14,
+      "provider_binding_counts": {
+        "oss_wkc": 566,
+        "peer_wkc": 394,
+        "cairo_wkc": 111,
+        "libfont": 33
+      },
+      "peer_api_symbol_prefix_counts": {
+        "wkcNet": 24,
+        "wkcFile": 27,
+        "wkcAudio": 15,
+        "wkcMediaPlayer": 73,
+        "wkcFont": 34
+      },
+      "selected_parser_and_font_bindings": [
+        {
+          "symbol": "jpeg_read_header",
+          "provider": "oss_wkc",
+          "provider_sha256": "ade3a61de0e54a8aab85e3b0f63968e2d56133b03bfd958d0fd4ad63c1567adf",
+          "provider_nro_image_offset": "0x1fe340",
+          "resolved_import_address_in_linked_image": "0x1301fe340",
+          "kind": "function"
+        },
+        {
+          "symbol": "xmlParseChunk",
+          "provider": "oss_wkc",
+          "provider_sha256": "ade3a61de0e54a8aab85e3b0f63968e2d56133b03bfd958d0fd4ad63c1567adf",
+          "provider_nro_image_offset": "0x595960",
+          "resolved_import_address_in_linked_image": "0x130595960",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkcFontEngineRegisterFontPeer",
+          "provider": "libfont",
+          "provider_sha256": "44a7880b05a4235ebc67f22b1ad67a11c57cc84a16ac766decc2e2054f564b17",
+          "provider_nro_image_offset": "0x40dd0",
+          "resolved_import_address_in_linked_image": "0x100040dd0",
+          "kind": "function"
+        }
+      ],
+      "interpretation": "Static local module-set symbol resolution only. Peer API counts are symbol-prefix counts, not IPC command counts or execution traces; parser bindings do not prove page-input reachability or an unsafe sink."
+    },
+    {
+      "firmware_label": "23.5.0",
+      "core_variant": "core_3",
+      "link_result_file": "netfront_core3_23.5.0_link.json",
+      "execution_performed": false,
+      "webkit_wkc_sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892",
+      "webkit_wkc_resolved_import_bindings": 1107,
+      "webkit_wkc_unresolved_functions": 123,
+      "webkit_wkc_unresolved_data": 14,
+      "webkit_wkc_ambiguous_imports": 14,
+      "provider_binding_counts": {
+        "oss_wkc": 567,
+        "peer_wkc": 396,
+        "cairo_wkc": 111,
+        "libfont": 33
+      },
+      "peer_api_symbol_prefix_counts": {
+        "wkcNet": 24,
+        "wkcFile": 27,
+        "wkcAudio": 15,
+        "wkcMediaPlayer": 73,
+        "wkcFont": 34
+      },
+      "selected_parser_and_font_bindings": [
+        {
+          "symbol": "jpeg_read_header",
+          "provider": "oss_wkc",
+          "provider_sha256": "59ce51187099804d3cfd53809fba4b8595e2f1d701de7eadbd9389f05ca7a9a9",
+          "provider_nro_image_offset": "0x20c590",
+          "resolved_import_address_in_linked_image": "0x13020c590",
+          "kind": "function"
+        },
+        {
+          "symbol": "xmlParseChunk",
+          "provider": "oss_wkc",
+          "provider_sha256": "59ce51187099804d3cfd53809fba4b8595e2f1d701de7eadbd9389f05ca7a9a9",
+          "provider_nro_image_offset": "0x5a5f30",
+          "resolved_import_address_in_linked_image": "0x1305a5f30",
+          "kind": "function"
+        },
+        {
+          "symbol": "wkcFontEngineRegisterFontPeer",
+          "provider": "libfont",
+          "provider_sha256": "9485b213a121f789e36d6b1102273ad20c73f71ed921ca94f990eff280117cda",
+          "provider_nro_image_offset": "0x40dd0",
+          "resolved_import_address_in_linked_image": "0x100040dd0",
+          "kind": "function"
+        }
+      ],
+      "interpretation": "Static local module-set symbol resolution only. Peer API counts are symbol-prefix counts, not IPC command counts or execution traces; parser bindings do not prove page-input reachability or an unsafe sink."
+    }
+  ],
+  "pre_extracted_applet_binary_inventory": [
+    {
+      "scope": "analysis/certificate_analysis/applet_binaries",
+      "files": [
+        "23.0.0/openWeb/decompressed/main.nso",
+        "23.0.0/openWeb/exefs/main.npdm",
+        "23.0.0/systemWeb/decompressed/main.nso",
+        "23.0.0/systemWeb/exefs/main.npdm",
+        "23.5.0/openWeb/decompressed/main.nso",
+        "23.5.0/openWeb/exefs/main.npdm",
+        "23.5.0/systemWeb/decompressed/main.nso",
+        "23.5.0/systemWeb/exefs/main.npdm"
+      ],
+      "limitations": "Only files in this pre-extracted directory were inventoried; not evidence that other applet binaries are absent from firmware collections."
+    },
+    {
+      "scope": "Collected/01_Extracted_App_Files/files",
+      "files": [
+        "23.0.0/openWeb/decompressed/main.nso",
+        "23.0.0/openWeb/exefs/main.npdm",
+        "23.0.0/systemWeb/decompressed/main.nso",
+        "23.0.0/systemWeb/exefs/main.npdm",
+        "23.5.0/openWeb/decompressed/main.nso",
+        "23.5.0/openWeb/exefs/main.npdm",
+        "23.5.0/systemWeb/decompressed/main.nso",
+        "23.5.0/systemWeb/exefs/main.npdm"
+      ],
+      "limitations": "Second pre-extracted collection contains the same four NSO/NPDM pairs; not evidence of global absence."
+    }
+  ],
+  "surface_assessment": {
+    "parser_surfaces": "Image decoding and XML parser symbols resolve through oss_wkc in supplied core_0/core_3 module-set artifacts; font interfaces resolve through libfont. No caller-to-unsafe-sink chain was recovered in this survey.",
+    "service_surfaces": "Network, file, audio, media, and font symbol families resolve to peer_wkc/libfont interfaces. These are module callbacks; no new Horizon IPC command/path was recovered.",
+    "other_applets": "Only systemWeb/openWeb executable pairs were present in the two checked extracted directories. Other applets are NOT TESTED because no other extracted binaries were inventoried for this task.",
+    "candidate_decision": "No new static parser/service candidate with an evidenced attacker-controlled source-to-unsafe-sink path. Do not start a runtime experiment from symbol presence alone."
+  },
+  "evidence_files": [
+    "runtime/horizon-compat/results/netfront_core3_23.0.0_link.json",
+    "runtime/horizon-compat/results/netfront_core3_23.5.0_link.json",
+    "runtime/horizon-compat/results/r5_core0_23.0.0_link.json",
+    "runtime/horizon-compat/results/r5_core0_23.5.0_link.json"
+  ],
+  "excluded": [
+    "No hactool/NCA decryption was used.",
+    "No extracted artifact outside the stated pre-extracted directories or module sets was assumed absent.",
+    "No parser/service vulnerability inferred from symbol names, import counts, or public descriptions."
+  ]
+}

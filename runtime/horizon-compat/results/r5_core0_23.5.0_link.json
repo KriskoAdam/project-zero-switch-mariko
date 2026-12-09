@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task": "R5 bounded core_0 module-set link summary",
+  "firmware_label": "23.5.0",
+  "evidence_class": "target_artifact_static/host_experiment",
+  "compatibility_label": "COMPATIBILITY-MODEL",
+  "execution_performed": false,
+  "modules": [
+    {
+      "module": "libfont",
+      "source_sha256": "79f802bca662f48cb0b9bca08b54a3c8dfc436eba2680df536db189890253bf8",
+      "resolved_function_bindings": 5,
+      "unresolved_functions": 21,
+      "unresolved_data": 0,
+      "ambiguous_imports": 0
+    },
+    {
+      "module": "peer_wkc",
+      "source_sha256": "a1d7365f928f89a4aa90daa5ec661803885aa0fbd91bba93f981b4bd1a346938",
+      "resolved_function_bindings": 62,
+      "unresolved_functions": 108,
+      "unresolved_data": 1,
+      "ambiguous_imports": 1
+    },
+    {
+      "module": "cairo_wkc",
+      "source_sha256": "a7d1ae7c09ef7ce3da5f609f7bbe2c0d403417ffca733fb3dfc7b4db100f1596",
+      "resolved_function_bindings": 82,
+      "unresolved_functions": 29,
+      "unresolved_data": 0,
+      "ambiguous_imports": 0
+    },
+    {
+      "module": "oss_wkc",
+      "source_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+      "resolved_function_bindings": 57,
+      "unresolved_functions": 80,
+      "unresolved_data": 12,
+      "ambiguous_imports": 12
+    },
+    {
+      "module": "webkit_wkc",
+      "source_sha256": "75e12c89ac08037d2476c0805eed0f5ef74d5fc5f31591f13b4198de69914e80",
+      "resolved_function_bindings": 773,
+      "unresolved_functions": 112,
+      "unresolved_data": 8,
+      "ambiguous_imports": 8
+    }
+  ],
+  "webkit_wkc": {
+    "resolved_bindings": 773,
+    "provider_binding_counts": {
+      "peer_wkc": 456,
+      "libfont": 33,
+      "oss_wkc": 183,
+      "cairo_wkc": 101
+    },
+    "selected_parser_font_and_peer_api_bindings": [
+      {
+        "symbol": "wkc_jpeg_read_header",
+        "provider": "oss_wkc",
+        "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+        "provider_nro_image_offset": "0x5ba30",
+        "resolved_import_address_in_linked_image": "0x13005ba30",
+        "kind": "function"
+      },
+      {
+        "symbol": "wkc_WebPINewDecoder",
+        "provider": "oss_wkc",
+        "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+        "provider_nro_image_offset": "0x1e1180",
+        "resolved_import_address_in_linked_image": "0x1301e1180",
+        "kind": "function"
+      },
+      {
+        "symbol": "wkc_xmlParseChunk",
+        "provider": "oss_wkc",
+        "provider_sha256": "3dcaf5094a10dfaaf08515dfc87cd2bab27b0bb86f59cf855c04a1e9203d8f8b",
+        "provider_nro_image_offset": "0x268c20",
+        "resolved_import_address_in_linked_image": "0x130268c20",
+        "kind": "function"
+      },
+      {
+        "symbol": "wkcFontEngineRegisterFontPeer",
+        "provider": "libfont",
+        "provider_sha256": "79f802bca662f48cb0b9bca08b54a3c8dfc436eba2680df536db189890253bf8",
+        "provider_nro_image_offset": "0x3af00",
+        "resolved_import_address_in_linked_image": "0x10003af00",
+        "kind": "function"
+      }
+    ]
+  },
+  "limitations": [
+    "Local symbol binding only; no target instruction executed.",
+    "Provider exports and function names do not establish caller reachability, IPC behavior, safety, or retail module loading.",
+    "Original extracted NRO source artifacts are local inputs and are not included in this repository."
+  ]
+}
