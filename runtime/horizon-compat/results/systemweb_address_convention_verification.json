@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED / target_artifact_static + host_experiment",
+  "evidence_scope": "Local extracted systemWeb main_text.elf files labeled HOS 23.0.0 and 23.5.0; signed-NCA provenance not independently verified.",
+  "tool": "Apple LLVM 21.0.0 via xcrun llvm-objdump; ELF section table independently parsed",
+  "convention": {
+    "main_text_elf_text_vma_to_file_offset": "file_offset = .text_sh_offset + (text_vma - .text_sh_addr)",
+    "observed_sh_addr": "0x0",
+    "observed_sh_offset": "0x40",
+    "therefore": "file offset = text VMA + 0x40",
+    "contrast": "NRO code image offset = ELF code VMA + 0x80; do not confuse the two mappings",
+    "runtime_address": "UNKNOWN; static ELF VMA is not a runtime load address"
+  },
+  "builds": {
+    "23.0.0": {
+      "artifact": "systemWeb/decompressed/main_text.elf",
+      "sha256": "eaf589a19a485f99e92ee204f4d21e0c3ce90ea91380259f4805a2d02bbf6f9f",
+      "text_size": "0x8f9d50",
+      "verified_sites": [
+        {
+          "vma": "0x1d0adc",
+          "file_offset": "0x1d0b1c",
+          "bytes_hex": "a13d009021843091bf1b00b9a06300918d651194400f0035",
+          "interpretation": "service acquisition setup and result check sequence"
+        },
+        {
+          "vma": "0x1d0b10",
+          "file_offset": "0x1d0b50",
+          "bytes_hex": "945f1194200e0035b71f40b9a8024039",
+          "interpretation": "generic wrapper BL at VMA 0x1d0b10; following CBNZ at VMA 0x1d0b14; file offsets 0x1d0b50 and 0x1d0b54"
+        },
+        {
+          "vma": "0x8d0f58",
+          "file_offset": "0x8d0f98",
+          "bytes_hex": "ff4302d1fd7b04a9f92b00f9f85f06a9",
+          "interpretation": "resource loader entry; path setup and command 7 occur at VMA 0x8d0f74-0x8d0f7c"
+        },
+        {
+          "vma": "0x8d0f74",
+          "file_offset": "0x8d0fb4",
+          "bytes_hex": "a10200f0210c3f91e00080525466fe97",
+          "interpretation": "resource path setup/call-site bytes; command-7 setup follows at VMA 0x8d0f7c"
+        },
+        {
+          "vma": "0x8d0f7c",
+          "file_offset": "0x8d0fbc",
+          "bytes_hex": "e00080525466fe97e02b0036a20200f0",
+          "interpretation": "command-7 call setup bytes and following branch"
+        }
+      ]
+    },
+    "23.5.0": {
+      "artifact": "systemWeb/decompressed/main_text.elf",
+      "sha256": "ee6fd9b8ec05d7ad257c3c085328abf759e10143087c4d331655890811a76208",
+      "text_size": "0x8ff4c0",
+      "verified_sites": [
+        {
+          "vma": "0x1d0b8c",
+          "file_offset": "0x1d0bcc",
+          "bytes_hex": "c13d00d021841091bf1b00b9a0630091e1651194400f0035",
+          "interpretation": "service acquisition setup and result check sequence"
+        },
+        {
+          "vma": "0x1d0bc0",
+          "file_offset": "0x1d0c00",
+          "bytes_hex": "e85f1194200e0035b71f40b9a8024039",
+          "interpretation": "generic wrapper BL at VMA 0x1d0bc0; following CBNZ at VMA 0x1d0bc4; file offsets 0x1d0c00 and 0x1d0c04"
+        },
+        {
+          "vma": "0x7f6a08",
+          "file_offset": "0x7f6a48",
+          "bytes_hex": "d19f40d3f0030091317e129b114ed19a",
+          "interpretation": "function entry including 28-byte instrumentation preamble; stack-frame body begins VMA 0x7f6a24 / file offset 0x7f6a64; path and command 7 setup at VMA 0x7f6a40-0x7f6a48"
+        },
+        {
+          "vma": "0x7f6a24",
+          "file_offset": "0x7f6a64",
+          "bytes_hex": "ff4302d1fd7b04a9f92b00f9f85f06a9",
+          "interpretation": "instrumented function stack-frame body prologue"
+        },
+        {
+          "vma": "0x7f6a40",
+          "file_offset": "0x7f6a80",
+          "bytes_hex": "a10900f021e01891e0008052787b0294",
+          "interpretation": "resource path setup and call sequence"
+        },
+        {
+          "vma": "0x7f6a48",
+          "file_offset": "0x7f6a88",
+          "bytes_hex": "e0008052787b0294e02b0036a20900f0",
+          "interpretation": "command-7 call setup and following branch"
+        }
+      ]
+    }
+  },
+  "correction": {
+    "confirmed": "Values cited as systemWeb main_text.elf offsets in prior C4/X3 material are text VMAs; file byte reads must add 0x40.",
+    "impact": "Corrected mapping preserves the reviewed code sequence and call interpretation at the verified sites; it does not change call semantics or establish runtime behavior."
+  }
+}

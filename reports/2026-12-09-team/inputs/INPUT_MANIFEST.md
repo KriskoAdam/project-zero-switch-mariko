@@ -24,3 +24,19 @@ The archive also contained macOS __MACOSX resource-fork entries; they are not re
 - D4 desktop test source, fixtures, logs, evidence matrix, and coverage matrix
 
 The consolidated report treats claims requiring those absent companions as source-reported rather than independently reproduced. The archive was not copied into the repository.
+
+## Q11 companion-evidence search (2026-12-09)
+
+**Evidence label:** OBSERVED; **evidence class:** host_experiment (repository/archive inventory).
+
+The missing names listed above were rechecked against the clean repository checkout, the retained members of the user-supplied `reports xyz.zip` (SHA-256 above), and `reports/raw/discord-reports-2026-12-08.zip` (SHA-256 `445e191b015d1749ed95f40d9685a51ab1ee91e05c380c7706ce280db4b7828f`). No exact named companion file was located in those scopes. This is a bounded inventory result, not a claim that the files do not exist elsewhere.
+
+The Discord archive does contain related older CRL material under `reports-4/ssl-crl` and `reports-4/crl-followup`, including scripts, TSV outputs with 11 direct-issuer cases and 11 chain cases, and a follow-up evidence matrix. These are **not established as the D4 desktop test package** and must not be substituted for its reported 25-test source/fixtures/logs/matrices.
+
+| Requested evidence | Status in checked scopes | Needed to promote dependent claims |
+|---|---|---|
+| `D2_WC01_REACHABILITY_EVIDENCE.csv` | MISSING | Original CSV plus provenance/hash and build-to-address mapping |
+| `D3_CERTBLOCKLIST_EVIDENCE.csv` | MISSING | Original CSV plus artifact hashes, call-site evidence and provenance |
+| `wc01_synthetic_harness.py` | MISSING | Exact harness source, fixture inputs, command and output |
+| D5 evidence CSV / analysis outputs | MISSING | Named source outputs and hashes/provenance |
+| D4 desktop test source, fixtures, logs, evidence matrix, coverage matrix | MISSING | Exact test package and fixture/log hashes; related older CRL files are insufficient |
