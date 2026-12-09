@@ -1,12 +1,14 @@
 # PROJECT ZERO — Unified Research Summary
 
-**Last consolidated:** 2026-12-07  
+**Last consolidated:** 2026-12-09
 **Target:** stock original Nintendo Switch V2 / Mariko, user-reported HOS 23.0.1  
 **Goal:** identify and independently validate a software-only route from stock firmware to unsigned native code/homebrew, without a modchip.
 
-> **Current verdict: NO JAILBREAK DEMONSTRATED.** No vulnerability, exploit primitive, privilege escalation, kernel exploit, or complete stock-to-homebrew chain has been confirmed on Mariko / HOS 23.0.1 by this project. This is a statement about the evidence collected, not proof that no undisclosed vulnerability exists.
+> **Current verdict: NO REPRODUCIBLE VULNERABILITY OR JAILBREAK DEMONSTRATED.** No vulnerability, exploit primitive, privilege escalation, kernel exploit, or complete stock-to-homebrew chain has been confirmed on Mariko / HOS 23.0.1 by this project. This is a statement about the evidence collected, not proof that no undisclosed vulnerability exists.
 
-This file replaces the repository's many overlapping narrative phase reports. It is the single maintained narrative record of project findings. Source code, tests, machine-readable results, and sanitized raw captures remain in their existing locations as supporting evidence.
+This file remains the concise project source-of-truth summary. The detailed cross-report synthesis is in [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md); source code, tests, machine-readable results, and sanitized raw captures remain supporting evidence.
+
+> **Latest consolidated research (2026-12-09):** The team report package has been reconciled into [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md). It adds C1–C4, X2–X4, CRL, and bounded 23.0.1 attack-surface findings. The strongest result is a **conditional static allocation-failure defect** in 23.5.0 core_3; page-facing reachability and runtime impact remain unproven. Certificate/CRL paths and callback anomalies remain static-only. No reproducible vulnerability, exploit chain, or jailbreak is confirmed.
 
 ## 1. Target and confidence boundaries
 
@@ -21,7 +23,7 @@ This file replaces the repository's many overlapping narrative phase reports. It
 | Area | What is established | What is not established | Current decision |
 |---|---|---|---|
 | Boot chain / Mariko | Public technical documentation describes Mariko BootROM differences and mitigation of the original Fusée Gelée route. | No new stock software entry point or boot-chain bypass on this console. | No software-only boot path demonstrated. |
-| Wi-Fi Web Auth / browser | A benign local page ran in a physical stock applet session; ordinary DOM/network APIs were observed. Public metadata identifies openWeb and BrowserDll candidate components. | No browser RCE, sandbox escape, native bridge, exact target binary analysis, or Mariko-specific vulnerability. | Best current software-surface research lead, blocked by executable artifacts. |
+| BrowserDll / openWeb | Supplied 23.0.0 and 23.5.0 artifacts have static WebCore, TLS/CRL, IPC and Peer_WKC analysis; 23.0.1 openWeb/system surfaces received a bounded review. | No runtime-validated browser vulnerability, TLS bypass, sandbox escape, or target-specific exploit. | Highest-value remaining work: validate WC-01 reachability/state and certificate/CRL behavior in a compatible runtime. |
 | USB / MTP | Physical USB enumeration and standard read-only MTP metadata operations were observed. | No system-file access, writable storage, arbitrary command interface, exploit primitive, or homebrew path. | Closed/deprioritized absent new evidence. |
 | libnx / homebrew ABI | A host-side callback-capacity hypothesis was checked against a public library contract and closed within the tested scope. | No stock HOS bug; it requires homebrew already running. | Not a first-entry candidate. |
 | Differential/model lab | The framework detected intentionally injected defects in synthetic models and minimized their traces. | These are not Horizon OS defects and provide no Mariko evidence. | Tooling validation only. |
@@ -77,7 +79,10 @@ The HOS 23.0.1 public title delta reviewed does not list openWeb or BrowserDll a
 
 The parsed openWeb NPDM text lists svcMapPhysicalMemoryUnsafe and svcUnmapPhysicalMemoryUnsafe among allowed SVCs. This is only an access-control metadata observation. It does not show that the applet invokes those SVCs, can map arbitrary physical memory, or has an exploitable kernel primitive.
 
-### 4.3 User-provided candidate NCA containers
+### 4.3 Historical 23.0.1 NCA inventory and inspection attempt
+
+**Historical status:** This subsection records the earlier Phase 26 inspection attempt. Later work recovered and analyzed separate supplied BrowserDll/openWeb artifact collections labeled 23.0.0 and 23.5.0; see [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md). The older Phase 26 failure below is not the current artifact status for those later collections.
+
 
 The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provided folder /Users/adamkrisko/Downloads/Firmware.23.0.1/. Four candidate files matched public content-ID filenames and expected sizes:
 
@@ -90,7 +95,7 @@ The Phase 26 local inventory recorded 238 files (about 326 MB) in the user-provi
 
 These hashes identify the supplied encrypted containers only. Their filenames and sizes do not independently prove provenance, authenticity, exact HOS version, or Mariko applicability. The containers were not committed to this repository.
 
-NSTool v1.9.2 was run in a read-only identification attempt with an empty keyset. It failed to load an NCA Header Key and reported the input type undetermined. This does **not** mean the files are invalid. No NCA internals were parsed, no decryption or extraction was performed, and no NSO/NRO/NPDM executable bytes were recovered. Thus the artifact gate for actual binary analysis remains closed.
+NSTool v1.9.2 was run in a read-only identification attempt with an empty keyset. It failed to load an NCA Header Key and reported the input type undetermined. This does **not** mean those files are invalid. At that phase, no NCA internals were parsed or extracted. Later supplied artifact archives were statically analyzed as described in the current consolidated report; this older attempt remains a historical result, not a description of all available evidence.
 
 ## 5. Parser, reverse-engineering and lab tooling
 
@@ -155,25 +160,29 @@ Reopen a closed lead only when new evidence changes its technical basis.
 
 ## 8. Current blockers
 
-1. No independently verified exact silicon identity for the target console.
-2. No decrypted/inspectable openWeb executable and matching NPDM with verified build identity.
-3. No same-build BrowserDll/SystemData NRO payloads available for actual code analysis.
-4. No trusted manifest/read-back tying candidate files to the target console's installed content.
-5. Parser pipeline still lacks several decompression, signature and loader-semantic capabilities.
-6. No confirmed vulnerability or exploit primitive from any stock Mariko-reachable component.
-7. No demonstrated route from a userland foothold through required privilege boundaries to unsigned native code.
+1. No independently verified exact silicon identity or installed-firmware attestation for the target console.
+2. The supplied BrowserDll/OpenWeb artifact sets have internal build consistency, but Nintendo signature authenticity and exact target applicability are not established.
+3. No compatible runtime observation of CertBlocklist registration, callback entry/ABI, chain matching, or final TLS outcomes.
+4. WC-01's page-facing binding-to-sink path and final allocator-notifier/termination state remain unresolved; controlled allocation-failure runtime testing is unavailable.
+5. Runtime resolution of the exact WebKit/Peer_WKC/cURL module set and full request/TLS path is unknown.
+6. CRL byte parsing, X509_STORE insertion, and effective retail verification flags are unproven.
+7. Some applet IPC request frames and input provenance remain unresolved; comparable filesystem/kernel artifacts were not available for a parser audit.
+8. No confirmed vulnerability or exploit primitive from any stock Mariko-reachable component; no complete userland-to-native-code chain.
 
 ## 9. Research priorities
 
 Prioritize evidence, not report volume:
 
 1. Establish exact target hardware identity and firmware using reliable, non-invasive evidence.
-2. Resolve the lawful artifact/provenance gate for openWeb and BrowserDll; preserve hashes and source chain.
-3. Once inspectable binaries exist, validate decompression and parsing against an independent implementation before disassembly.
-4. Map real openWeb ↔ BrowserDll ↔ IPC/service interactions from actual matching-build code and metadata.
-5. Test narrowly scoped parser/service hypotheses with host-side fuzzing or authorized safe experiments; distinguish crashes from controlled code execution.
-6. For any candidate issue, establish reachability from stock state, exact affected versions, exploit primitive, privilege boundary crossed, and independent reproduction.
-7. Update this single summary only when new evidence changes a finding, status, or priority.
+2. Validate BrowserDll artifact authenticity and target/build applicability; keep internal consistency distinct from Nintendo signature verification.
+3. In a compatible controlled runtime, observe benign CertBlocklist registration and TLS chain outcomes, including the callback entry registers and `serial:null` behavior.
+4. Map WC-01 from JavaScript binding to the affected allocation and observe notifier state with a controlled allocator-failure harness only.
+5. Resolve runtime module loading and WebKit-to-peer/cURL/TLS relationships; complete selected `fsp-srv`/`ldr:ro` IPC frames.
+6. Prove or disprove CRL parsing, store insertion, and enforcement on the target implementation.
+7. Obtain comparable verified filesystem/kernel artifacts and trace NFC/BTM/NIM input producers before drawing system-level conclusions.
+8. For any candidate issue, demonstrate attacker control, reachability, reproducible defect, impact, and exact platform scope. A static anomaly or capability grant alone is not a vulnerability.
+
+See [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md) for detailed current evidence. Earlier phase records below preserve their historical scope and outcomes.
 
 ## 10. Evidence labels and contribution rules
 
@@ -189,7 +198,7 @@ Every contribution should record target scope, source URLs and revisions, tool v
 
 ## 11. Supporting material retained in the repository
 
-The narrative record is this file. Supporting non-narrative materials remain:
+The concise project status is this file; the detailed current synthesis is [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md). Supporting materials remain:
 - scripts/, tools/, lab/, tests/: source code, diagnostics, parsers, experiments and test suites.
 - reports/raw/ and reports/project-zero-local/raw/: sanitized raw USB/MTP captures and machine-readable measurements.
 - reports/vulnerabilities.json: machine-readable public vulnerability research database.
@@ -225,7 +234,7 @@ The following leads were proposed by an external AI-generated research plan. The
 | `svcMapProcessMemory` could expose memory belonging to the `openWeb` process | **HYPOTHESIS — NOT TESTED** | Identify the exact caller, target process handle acquisition, required handle rights, kernel checks, mapping direction and permissions. Do not infer cross-process read access from the SVC name alone. |
 | `fsp-ldr` could provide access to decrypted executable content | **HYPOTHESIS — NOT TESTED** | Identify the relevant service interface and caller authorization in matching-build code; establish what content is returned and under which process/loader conditions. No stock-console access path is currently demonstrated. |
 | BrowserDll `Path::Normalize` call sites could expose a path-handling flaw | **HYPOTHESIS — NOT TESTED** | Locate the actual implementation and call sites in the correct BrowserDll/WebKit build; trace attacker-controlled input, normalization semantics, bounds checks and downstream filesystem use. No overflow or filesystem-service bridge is currently demonstrated. |
-| `svcMapPhysicalMemoryUnsafe` / `svcUnmapPhysicalMemoryUnsafe` in openWeb NPDM may be security-relevant | **OBSERVED METADATA; SECURITY IMPACT NOT TESTED** | Confirm the SVC descriptors in the exact matching NPDM, then determine whether the executable invokes them and what kernel-enforced constraints apply. An NPDM allowlist entry is not proof of arbitrary physical-memory access. |
+| `svcMapPhysicalMemoryUnsafe` / `svcUnmapPhysicalMemoryUnsafe` in openWeb | **STATIC CALLS CONFIRMED; SECURITY IMPACT NOT TESTED** | The bounded 23.0.0/23.5.0 review recovered native call paths and matching capability metadata; attacker-controlled reachability, kernel behavior, and runtime effects remain unresolved. An NPDM allowlist entry or SVC call alone is not proof of arbitrary physical-memory access. |
 | Transfer-memory handling or TLV `0x44` (`TransferMemoryEnabled`) may affect the Web Auth applet path | **HYPOTHESIS — NOT TESTED** | Find the relevant structure/handler in the matching executable, establish the TLV definition and data flow from a reachable input, and test the actual privilege and memory boundaries. Do not infer behavior from names or unrelated source references. |
 | A privileged `fs` path could make keyless executable inspection possible | **HYPOTHESIS — NOT TESTED** | First identify a reproducible, authorized stock-state entry point and prove the exact permissions and data path. No `fs` privilege escalation, `FullPermission` path, or decrypted-code dump capability is currently established. |
 
@@ -238,7 +247,7 @@ The following leads were proposed by an external AI-generated research plan. The
 5. **BrowserDll/WebKit map:** identify the exact NRO build and map filesystem-related call sites, path normalization, IPC and service boundaries. Do not assume a `Path::Normalize` vulnerability exists.
 6. **Falsifiable tests:** create narrowly scoped host-side tests or authorized non-destructive experiments for a specific parser or input-validation hypothesis. Distinguish a parse error, crash, controlled memory corruption, code execution and privilege escalation; they are different outcomes.
 7. **Exploit-chain accounting:** for any candidate issue, document stock-state reachability, affected build, primitive, process context, privilege boundary crossed, mitigations, reproducibility and independent confirmation. Browser code execution alone is not a jailbreak.
-8. **Update this report only when evidence changes:** preserve the single-report policy. Add no duplicate narrative report. Keep all unverified leads explicitly marked HYPOTHESIS or NOT TESTED.
+8. **Update the consolidated reports only when evidence changes:** preserve one concise summary and one detailed cross-report synthesis. Keep all unverified leads explicitly marked HYPOTHESIS or NOT TESTED.
 
 ### 13.2 Explicit non-claims
 
