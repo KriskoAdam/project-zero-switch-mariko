@@ -120,3 +120,25 @@ The retail notifier, callback-slot contents and force-termination flag remain **
 ## Q6 controlled target-compatible trace plan
 
 `docs/TLS_CRL_RUNTIME_OBSERVATION_PLAN.md` specifies the evidence and benign local fixtures needed to connect resource read, JSON parsing, registration, X.509 parsing/table insertion, callback entry and final handshake result; it separately specifies CRL creation, store insertion, verification flags and revoked/unrevoked outcomes. This plan has not been executed. The current runtime lacks Horizon boot/process initialization, applet/module lifecycle, service implementations and complete import resolution; `oss_wkc` also has unresolved imports. It cannot safely supply a TLS/CRL enforcement observation, and none is claimed.
+
+## R1–R4 follow-up (2026-12-10)
+
+### R1 — unresolved import ranking
+
+`results/unresolved_import_priority.json` ranks all 137 unresolved names for each WebKit core_3 build from dynamic `RELA`/`JMPREL` symbol relocations and records full relocation/source/type counts, up to eight sampled site offsets per symbol, Q3 classification, a static provider/service field, and evidence-based contract limitations. Ranking counts are **static relocation references**, not executed frequency or direct call-site counts. The top item is `__cxa_pure_virtual` with 809 `R_AARCH64_ABS64` references in each build; this is a pointer-relocation count and must not be interpreted as 809 calls. For most imports, parameter/return/side-effect contracts and providers are unknown. The `nn::ro::ProtectRelro` import's mangled name encodes five `const void*` parameters, but its provider, return value, and effects remain unknown. No firmware instruction was executed by the ranking script.
+
+Reproduce from repository root with `python3 runtime/horizon-compat/scripts/rank_unresolved_imports.py --nro-23.0.0 <local-23.0.0-webkit_wkc.nro> --nro-23.5.0 <local-23.5.0-webkit_wkc.nro> --results-dir runtime/horizon-compat/results --output runtime/horizon-compat/results/unresolved_import_priority.json`. The NRO hashes are checked against the existing link reports; local binary paths are intentionally not embedded in the result.
+
+### R2 — fail-closed import policy; service emulation stopped
+
+The only unresolved symbol previously lexically classified as Horizon-service-like is `nn::ro::ProtectRelro`; static evidence establishes the namespace and encoded five-pointer signature, but not that it is an IPC service, its exact provider, or its side effects. The supplied module set has no matching provider export or system runtime implementation. Therefore no return-value/service emulation was added: that would guess retail behavior. Existing loader behavior remains fail closed: unresolved function imports receive `BRK #0` stubs and the unsupported-import registry stops unregistered calls without fabricating a return. `results/r2_fail_closed_stub_assessment.json` records this stop decision.
+
+After the assessment, both core_3 module-set link validations still report 123 unresolved WebKit functions, 14 ambiguous imports and 14 unresolved data entries per build; the modules remain non-executable. Re-running `make test PYTHON=../../.venv/bin/python` from this directory passed all nine NHCR tests. No service code or target instruction was executed.
+
+### R3 — WC-01 sink invocation attempt
+
+The 23.5.0 static candidate is `XPath::evaluatePredicate` at NRO image offset `0x19dbe9c`, with the documented `0x38` allocation. `scripts/attempt_wc01_target_entry.py` attempted the strict `LoadedNro.invoke` gate with unresolved imports disallowed and no guessed argument tuple. It was refused before guest entry because 14 ambiguous/data imports remained; 123 unresolved functions also remain. No register arguments were written, no allocator fault was injected, and no target instruction executed. The trace is `results/wc01_evaluate_predicate_refusal_23.5.0.json`. Consequently notifier return, callback-slot state and force-termination flag remain **UNKNOWN**; the failed-allocation path is **NOT TESTED**. This is not a retail result or proof of exploitability.
+
+### R4 — D3 TLS callback observation
+
+`results/r4_tls_callback_not_tested.json` records the blocker. Callback entry candidates remain static ELF VAs `0x1940010` (23.0.0) and `0x1940ffc` (23.5.0); actual entry registers, invocation, return value, certificate-chain element and final handshake result are **UNKNOWN / NOT TESTED**. The host runtime does not initialize Horizon/systemWeb/TLS, unresolved imports remain, and the Q2 fail-closed policy supplies no guessed success stubs. No TLS handshake was run. See `docs/TLS_CRL_RUNTIME_OBSERVATION_PLAN.md` for the required observation protocol.

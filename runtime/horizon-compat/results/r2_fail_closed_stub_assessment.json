@@ -1,0 +1,43 @@
+{
+  "builds": {
+    "23.0.0": {
+      "ambiguous_imports": 14,
+      "candidate_import_still_unresolved": true,
+      "link_report": "runtime/horizon-compat/results/netfront_core3_23.0.0_link.json",
+      "link_report_sha256": "dd5cf6fef4cdfcc604aea398fc20f79eb26f4eff6586a9156a8d5d7466e7d268",
+      "module_execution_ready": false,
+      "nhcr_tests": "9 passed after assessment",
+      "post_assessment_link_validation": "re-run with existing fail-closed unresolved-import policy; counts unchanged",
+      "unresolved_data": 14,
+      "unresolved_functions": 123,
+      "webkit_wkc_sha256": "dc479958895617558fc27893af5498d01719f68f9eda4c0693b3feb25792db9a"
+    },
+    "23.5.0": {
+      "ambiguous_imports": 14,
+      "candidate_import_still_unresolved": true,
+      "link_report": "runtime/horizon-compat/results/netfront_core3_23.5.0_link.json",
+      "link_report_sha256": "157e5505616396a2f7e412ca35d3d2fc0b3545d35df4e71132011918e21a502d",
+      "module_execution_ready": false,
+      "nhcr_tests": "9 passed after assessment",
+      "post_assessment_link_validation": "re-run with existing fail-closed unresolved-import policy; counts unchanged",
+      "unresolved_data": 14,
+      "unresolved_functions": 123,
+      "webkit_wkc_sha256": "fb7d856a36a3958ed11b6d64995922895490df34c9da7254a4ddd1e586b13892"
+    }
+  },
+  "candidate_import": {
+    "identity": "The nn::ro namespace is visible; whether this is an IPC service, exact Horizon provider, or another runtime library is UNKNOWN.",
+    "mangled_symbol": "_ZN2nn2ro12ProtectRelroEPKvS2_S2_S2_S2_",
+    "missing": "Matching provider implementation, exact return/side effects, and verified call-site contract.",
+    "symbol_hint": "nn::ro::ProtectRelro with five const-void-pointer parameters; return type/effects not recovered"
+  },
+  "decision": "No success/failure return stub was added. Any return would select downstream control flow and would guess retail semantics. Stop here as instructed.",
+  "evidence_class": "target_artifact_static/host_experiment",
+  "existing_safe_policy": {
+    "host_experiment": "UnsupportedImportRegistry refuses unregistered calls; no return value is fabricated.",
+    "interpretation": "This is a fail-closed trap policy, not an emulated service.",
+    "target_artifact_static": "The NHCR loader emits BRK #0 for unresolved function imports."
+  },
+  "runtime_behavior": "NOT TESTED; no firmware instruction executed.",
+  "status": "STOPPED: no retail-behavior stub implemented because the import contract/provider is incomplete"
+}

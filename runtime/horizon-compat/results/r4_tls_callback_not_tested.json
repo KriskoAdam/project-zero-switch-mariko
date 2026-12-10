@@ -1,0 +1,27 @@
+{
+  "evidence_class": "target_artifact_static",
+  "firmware_scopes": {
+    "23.0.0": {
+      "callback_candidate_elf_va": "0x1940010",
+      "exact_callback_entry_registers": "UNKNOWN"
+    },
+    "23.5.0": {
+      "callback_candidate_elf_va": "0x1940ffc",
+      "exact_callback_entry_registers": "UNKNOWN"
+    }
+  },
+  "required_observation": [
+    "actual callback entry PC and x0-x7",
+    "callback return value",
+    "certificate-chain element and verification state",
+    "final local TLS handshake result"
+  ],
+  "result": "No TLS handshake was run; callback invocation, entry registers, return value, and handshake outcome remain UNKNOWN/NOT TESTED.",
+  "safety": "No physical console, external endpoint, or target firmware instruction was used.",
+  "status": "NOT TESTED \u2014 BLOCKER",
+  "why_not_tested": [
+    "The Q4/R2 host runtime has no Horizon process/service initialization or target-compatible TLS stack.",
+    "webkit_wkc still has 123 unresolved functions and 14 ambiguous/data imports per build; the strict entry gate refuses guest execution.",
+    "oss_wkc also has unresolved imports; no functional stubs or provider implementation establish the TLS path."
+  ]
+}
