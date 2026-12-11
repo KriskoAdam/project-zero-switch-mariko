@@ -412,6 +412,21 @@
         "host_experiment"
       ],
       "notes": "Documents bounded search scope and missing evidence; does not claim global absence."
+    },
+    {
+      "id": "DOC-BLUETOOTH-CONSOLIDATED-2026-12-11",
+      "title": "Consolidated Bluetooth Research Report",
+      "path": "reports/bluetooth/bt.md",
+      "kind": "supporting_report",
+      "scope": "BT1 stack, BT2 hardware/firmware, BT3 reachability, BT4 synthetic standards framework; no Switch runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "synthetic",
+        "host_experiment",
+        "inference"
+      ],
+      "notes": "Consolidates public sources and supplied BT1-BT4 reports. Prior BTM binary identity remains report-reported because artifacts/hashes are absent. One unrelated WC-01 findings file in the supplied ZIP was excluded."
     }
   ],
   "research_tracks": [
