@@ -26,6 +26,66 @@
   ],
   "documents": [
     {
+      "id": "DOC-T1-NFC-HYPOTHESIS-2026-12-11",
+      "title": "T1 NFC Amiibo Research",
+      "path": "reports/hypotheses/T1_NFC_AMIIBO_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public NTAG215/NFP research and D5 offset evidence reconciliation; no target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T3-USB-HID-HYPOTHESIS-2026-12-11",
+      "title": "T3 USB HID Research",
+      "path": "reports/hypotheses/T3_USB_HID_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public HID standard and Switch interface research; offline descriptor corpus/lab guide; no target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T4-BLUETOOTH-HYPOTHESIS-2026-12-11",
+      "title": "T4 Bluetooth Research",
+      "path": "reports/hypotheses/T4_BLUETOOTH_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public BLE/BTM research and repository BTM identity evidence audit; no radio or target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T1-T3-T4-SUMMARY-2026-12-11",
+      "title": "T1 T3 T4 Hypothesis Summary",
+      "path": "reports/hypotheses/HYPOTHESES_1_2_3_SUMMARY.md",
+      "kind": "supporting_report",
+      "scope": "Summary of public-source evidence, unknowns, tests needed and bounded criteria",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
       "id": "DOC-RESEARCH-SUMMARY",
       "title": "Consolidated Research Summary",
       "path": "RESEARCH_SUMMARY.md",
