@@ -1,0 +1,259 @@
+2026-12-11 13:31:49 DNS listening on <lab-ip>:53 (targets: conntest.nintendowifi.net, ctest.cdn.nintendo.net -> <lab-ip>, upstream: <upstream-ip>)
+2026-12-11 13:31:49 ============================================================
+2026-12-11 13:31:49 WC-01 DNS lab running (v2.6, Phase 12 mode).
+2026-12-11 13:31:49 Portal mode: ON (NO response carries X-Organization: Nintendo, so the Switch should detect a captive portal and open the web applet; use --no-portal for the v2.1 behaviour)
+2026-12-11 13:31:49 Upstream DNS for other queries: <upstream-ip> (/etc/resolv.conf)
+2026-12-11 13:31:49 Set the Switch connection DNS (primary) to: <lab-ip>
+2026-12-11 13:31:49 Then on the Switch: Settings > Internet > Internet Settings >
+2026-12-11 13:31:49 your network > Connect to This Network (NOT Test Connection).
+2026-12-11 13:31:49 Wait for the 'registration required' message, tap Next.
+2026-12-11 13:31:49 If the applet still does not open, run Test Connection once.
+2026-12-11 13:31:49 The web applet should open the test page from this laptop.
+2026-12-11 13:31:49 Logs are written to /Users/tester/Downloads/wc01-dns-lab-v2.6/wc01_lab.log
+2026-12-11 13:31:49 Stop with Ctrl+C. One console at a time. Baseline first.
+2026-12-11 13:31:49 ============================================================
+2026-12-11 13:32:03 DNS <switch-ip> type=1 receive-lp1.dg.srv.nintendo.net -> FORWARDED
+2026-12-11 13:32:03 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:32:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:32:07 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:07 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:32:07 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:32:09 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:09 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /baseline.html HTTP/1.1" 200 -
+2026-12-11 13:32:09 BEACON <switch-ip> step=baseline-loaded baseline page rendered
+2026-12-11 13:32:09 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=baseline-loaded&detail=baseline%20page%20rendered HTTP/1.1" 204 -
+2026-12-11 13:32:12 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /index.html HTTP/1.1" 200 -
+2026-12-11 13:32:12 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:13 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:32:13 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:32:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /xpath_probe.html HTTP/1.1" 200 -
+2026-12-11 13:32:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /probe.js HTTP/1.1" 200 -
+2026-12-11 13:32:14 BEACON <switch-ip> step=probe-loaded xpath probe page rendered
+2026-12-11 13:32:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-loaded&detail=xpath%20probe%20page%20rendered HTTP/1.1" 204 -
+2026-12-11 13:32:15 BEACON <switch-ip> step=step-1-simple-start Step 1: simple path //div
+2026-12-11 13:32:15 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-start&detail=Step%201%3A%20simple%20path%20%2F%2Fdiv HTTP/1.1" 204 -
+2026-12-11 13:32:15 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:15 BEACON <switch-ip> step=step-1-simple-done ok nodes=4
+2026-12-11 13:32:15 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:32:16 BEACON <switch-ip> step=step-2-predicate-start Step 2: predicate //div[@id='b']
+2026-12-11 13:32:16 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-start&detail=Step%202%3A%20predicate%20%2F%2Fdiv%5B%40id%3D%27b%27%5D HTTP/1.1" 204 -
+2026-12-11 13:32:17 BEACON <switch-ip> step=step-2-predicate-done ok nodes=1
+2026-12-11 13:32:17 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-done&detail=ok%20nodes%3D1 HTTP/1.1" 204 -
+2026-12-11 13:32:18 BEACON <switch-ip> step=step-3-evaluator-start Step 3: XPathEvaluator createExpression
+2026-12-11 13:32:18 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-start&detail=Step%203%3A%20XPathEvaluator%20createExpression HTTP/1.1" 204 -
+2026-12-11 13:32:18 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:19 BEACON <switch-ip> step=step-3-evaluator-done ok nodes=3
+2026-12-11 13:32:19 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-done&detail=ok%20nodes%3D3 HTTP/1.1" 204 -
+2026-12-11 13:32:19 BEACON <switch-ip> step=step-4-function-start Step 4: count() function
+2026-12-11 13:32:19 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-start&detail=Step%204%3A%20count()%20function HTTP/1.1" 204 -
+2026-12-11 13:32:20 BEACON <switch-ip> step=step-4-function-done ok nodes=4
+2026-12-11 13:32:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:32:20 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:32:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:32:21 BEACON <switch-ip> step=step-5-axes-start Step 5: axes descendant-or-self
+2026-12-11 13:32:21 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-start&detail=Step%205%3A%20axes%20descendant-or-self HTTP/1.1" 204 -
+2026-12-11 13:32:21 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:22 BEACON <switch-ip> step=step-5-axes-done ok nodes=4
+2026-12-11 13:32:22 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:32:23 BEACON <switch-ip> step=probe-finished all steps completed
+2026-12-11 13:32:23 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-finished&detail=all%20steps%20completed HTTP/1.1" 204 -
+2026-12-11 13:32:24 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:27 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:30 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:33 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:36 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:39 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:42 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:48 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:51 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /index.html HTTP/1.1" 200 -
+2026-12-11 13:32:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /xpath_probe.html HTTP/1.1" 200 -
+2026-12-11 13:32:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /probe.js HTTP/1.1" 304 -
+2026-12-11 13:32:57 BEACON <switch-ip> step=probe-loaded xpath probe page rendered
+2026-12-11 13:32:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-loaded&detail=xpath%20probe%20page%20rendered HTTP/1.1" 204 -
+2026-12-11 13:32:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:32:58 BEACON <switch-ip> step=step-1-simple-start Step 1: simple path //div
+2026-12-11 13:32:58 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-start&detail=Step%201%3A%20simple%20path%20%2F%2Fdiv HTTP/1.1" 204 -
+2026-12-11 13:32:58 BEACON <switch-ip> step=step-1-simple-done ok nodes=4
+2026-12-11 13:32:58 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:32:59 BEACON <switch-ip> step=step-2-predicate-start Step 2: predicate //div[@id='b']
+2026-12-11 13:32:59 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-start&detail=Step%202%3A%20predicate%20%2F%2Fdiv%5B%40id%3D%27b%27%5D HTTP/1.1" 204 -
+2026-12-11 13:33:00 BEACON <switch-ip> step=step-2-predicate-done ok nodes=1
+2026-12-11 13:33:00 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-done&detail=ok%20nodes%3D1 HTTP/1.1" 204 -
+2026-12-11 13:33:00 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:01 BEACON <switch-ip> step=step-3-evaluator-start Step 3: XPathEvaluator createExpression
+2026-12-11 13:33:01 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-start&detail=Step%203%3A%20XPathEvaluator%20createExpression HTTP/1.1" 204 -
+2026-12-11 13:33:02 BEACON <switch-ip> step=step-3-evaluator-done ok nodes=3
+2026-12-11 13:33:02 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-done&detail=ok%20nodes%3D3 HTTP/1.1" 204 -
+2026-12-11 13:33:02 BEACON <switch-ip> step=step-4-function-start Step 4: count() function
+2026-12-11 13:33:02 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-start&detail=Step%204%3A%20count()%20function HTTP/1.1" 204 -
+2026-12-11 13:33:03 BEACON <switch-ip> step=step-4-function-done ok nodes=4
+2026-12-11 13:33:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:33:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:04 BEACON <switch-ip> step=step-5-axes-start Step 5: axes descendant-or-self
+2026-12-11 13:33:04 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-start&detail=Step%205%3A%20axes%20descendant-or-self HTTP/1.1" 204 -
+2026-12-11 13:33:05 BEACON <switch-ip> step=step-5-axes-done ok nodes=4
+2026-12-11 13:33:05 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:33:06 BEACON <switch-ip> step=probe-finished all steps completed
+2026-12-11 13:33:06 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-finished&detail=all%20steps%20completed HTTP/1.1" 204 -
+2026-12-11 13:33:06 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:09 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:12 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:15 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:18 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:21 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:33:21 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:24 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:27 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:30 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /index.html HTTP/1.1" 200 -
+2026-12-11 13:33:30 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:33 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:36 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:39 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:42 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:48 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:51 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:33:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:00 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:06 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:16 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:16 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:29 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:29 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:37 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:37 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:41 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:45 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:47 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:52 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:34:52 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:34:53 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:56 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:34:59 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:02 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:05 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:08 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:11 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:17 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:23 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:26 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:29 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:32 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:35 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:38 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:44 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:47 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:53 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:35:53 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:56 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:35:59 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:05 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:08 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:12 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:17 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:19 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:36:19 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:36:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:23 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:26 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:29 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:33 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:36 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:38 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /baseline.html HTTP/1.1" 200 -
+2026-12-11 13:36:41 BEACON <switch-ip> step=baseline-loaded baseline page rendered
+2026-12-11 13:36:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=baseline-loaded&detail=baseline%20page%20rendered HTTP/1.1" 204 -
+2026-12-11 13:36:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:44 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /index.html HTTP/1.1" 200 -
+2026-12-11 13:36:44 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /xpath_probe.html HTTP/1.1" 200 -
+2026-12-11 13:36:45 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /probe.js HTTP/1.1" 200 -
+2026-12-11 13:36:46 BEACON <switch-ip> step=probe-loaded xpath probe page rendered
+2026-12-11 13:36:46 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-loaded&detail=xpath%20probe%20page%20rendered HTTP/1.1" 204 -
+2026-12-11 13:36:46 BEACON <switch-ip> step=step-1-simple-start Step 1: simple path //div
+2026-12-11 13:36:46 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-start&detail=Step%201%3A%20simple%20path%20%2F%2Fdiv HTTP/1.1" 204 -
+2026-12-11 13:36:47 BEACON <switch-ip> step=step-1-simple-done ok nodes=4
+2026-12-11 13:36:47 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-1-simple-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:36:47 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:48 BEACON <switch-ip> step=step-2-predicate-start Step 2: predicate //div[@id='b']
+2026-12-11 13:36:48 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-start&detail=Step%202%3A%20predicate%20%2F%2Fdiv%5B%40id%3D%27b%27%5D HTTP/1.1" 204 -
+2026-12-11 13:36:49 BEACON <switch-ip> step=step-2-predicate-done ok nodes=1
+2026-12-11 13:36:49 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-2-predicate-done&detail=ok%20nodes%3D1 HTTP/1.1" 204 -
+2026-12-11 13:36:50 BEACON <switch-ip> step=step-3-evaluator-start Step 3: XPathEvaluator createExpression
+2026-12-11 13:36:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-start&detail=Step%203%3A%20XPathEvaluator%20createExpression HTTP/1.1" 204 -
+2026-12-11 13:36:50 BEACON <switch-ip> step=step-3-evaluator-done ok nodes=3
+2026-12-11 13:36:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-3-evaluator-done&detail=ok%20nodes%3D3 HTTP/1.1" 204 -
+2026-12-11 13:36:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:51 BEACON <switch-ip> step=step-4-function-start Step 4: count() function
+2026-12-11 13:36:51 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-start&detail=Step%204%3A%20count()%20function HTTP/1.1" 204 -
+2026-12-11 13:36:52 BEACON <switch-ip> step=step-4-function-done ok nodes=4
+2026-12-11 13:36:52 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-4-function-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:36:53 BEACON <switch-ip> step=step-5-axes-start Step 5: axes descendant-or-self
+2026-12-11 13:36:53 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-start&detail=Step%205%3A%20axes%20descendant-or-self HTTP/1.1" 204 -
+2026-12-11 13:36:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:54 BEACON <switch-ip> step=step-5-axes-done ok nodes=4
+2026-12-11 13:36:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=step-5-axes-done&detail=ok%20nodes%3D4 HTTP/1.1" 204 -
+2026-12-11 13:36:54 BEACON <switch-ip> step=probe-finished all steps completed
+2026-12-11 13:36:54 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /log?step=probe-finished&detail=all%20steps%20completed HTTP/1.1" 204 -
+2026-12-11 13:36:56 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:36:59 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:01 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET /index.html HTTP/1.1" 200 -
+2026-12-11 13:37:02 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:05 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:08 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:11 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:17 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:20 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:21 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:21 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:37:22 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:22 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:37:22 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:22 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:37:24 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:26 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:29 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:32 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:35 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:38 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:39 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:39 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:37:41 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:44 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:47 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:50 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:51 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:37:51 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:37:53 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:57 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:37:59 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:03 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:05 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:08 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:11 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:14 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:17 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:18 DNS <switch-ip> A ctest.cdn.nintendo.net -> ANSWERED <lab-ip>
+2026-12-11 13:38:18 HTTP <switch-ip> host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 13:38:20 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:23 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:26 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:29 HTTP <switch-ip> host=ctest.cdn.nintendo.net "HEAD / HTTP/1.1" 200 -
+2026-12-11 13:38:32 Stopped by user.
