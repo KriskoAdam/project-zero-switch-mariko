@@ -567,6 +567,19 @@
         "inference"
       ],
       "notes": "The detailed supplied findings lack their cited raw log/probe source in the archive, so unique observations remain source-reported and unverified. Private IP addresses omitted."
+    },
+    {
+      "id": "DOC-WC01-CONSOLE-TESTS-2026-12-11",
+      "title": "WC-01 DNS lab console test results (v2.6)",
+      "path": "reports/wc01-console-tests-2026-12-11/README.md",
+      "kind": "supporting_report",
+      "scope": "First console runs of the WC-01 DNS lab v2.6 (Phase 12 mode): applet delivery, baseline and 5-step XPath probe on three consoles; three blocked testers including one on 23.0.1",
+      "status": "active",
+      "evidence_classes": [
+        "physical_device",
+        "inference"
+      ],
+      "notes": "Applet opened on all three setups; probe completed normally on two, no crash/freeze, no WC-01 reachability evidence. conntest never queried — portal keyed on ctest without X-Organization header. Successful runs carry no firmware attribution; the only 23.0.1 tester is blocked, so no 23.0.1 probe result exists. No vulnerability confirmed, no jailbreak demonstrated."
     }
   ],
   "research_tracks": [
