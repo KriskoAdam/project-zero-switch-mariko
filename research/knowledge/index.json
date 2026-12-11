@@ -501,6 +501,44 @@
         "host_experiment"
       ],
       "notes": "Maps and links local NROs only; execution_performed is false. Unresolved imports remain; provider resolution is not retail service behavior."
+    },
+    {
+      "id": "DOC-U1-PUBLIC-TRIAGE-2026-12-09",
+      "title": "U1 Public Research Triage",
+      "path": "reports/2026-12-09-team/U1_public_research_triage.md",
+      "kind": "supporting_report",
+      "scope": "Public-source triage of CVE-2026-82079, CivSwitch and ns2jb author claims; no console test",
+      "status": "complete_static",
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
+      "notes": "Documentary review only. Mariko/23.0.1 applicability NOT CONFIRMED; vulnerabilities.json CVE-2026-82079 discrepancy flagged, file left unmodified."
+    },
+    {
+      "id": "DOC-U2-DEC9-REVIEW-2026-12-09",
+      "title": "U2 December 9 Reports Review",
+      "path": "reports/2026-12-09-team/U2_DECEMBER_9_REPORTS_REVIEW.md",
+      "kind": "supporting_report",
+      "scope": "Documentary inventory and per-report status of the Dec 9 reports collection",
+      "status": "complete_static",
+      "evidence_classes": [
+        "public_source",
+        "inference"
+      ],
+      "notes": "Inventory review only; no re-disassembly, no runtime reproduction. Overall: no vulnerability confirmed."
+    },
+    {
+      "id": "DOC-U3-CIVSWITCH-2026-12-09",
+      "title": "U3 CivSwitch Documentation Analysis",
+      "path": "reports/2026-12-09-team/U3_civswitch_analysis.md",
+      "kind": "supporting_report",
+      "scope": "Public documentation analysis of Gezine/CivSwitch at commit f6b0f2b, release 1.0; no console test",
+      "status": "complete_static",
+      "evidence_classes": [
+        "public_source"
+      ],
+      "notes": "DOCUMENTED as XSS/userland toolchain; Mariko/HOS 23.0.1 compatibility UNKNOWN; no sandbox escape or jailbreak demonstrated."
     }
   ],
   "research_tracks": [
