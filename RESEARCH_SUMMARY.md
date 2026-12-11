@@ -743,3 +743,12 @@ Three team reports delivered 2026-12-09, preserved verbatim under `reports/2026-
 ### Canonical status
 
 U1–U3 add documentary coverage only. No new reproducible vulnerability, exploit chain or software-only jailbreak is confirmed. No result from HOS 23.0.0/23.5.0 is transferred to HOS 23.0.1 or to Mariko without matching-build evidence. Verdict unchanged: **NO VULNERABILITY CONFIRMED. NO JAILBREAK DEMONSTRATED.**
+
+### 16.13 Bluetooth BT1–BT4 consolidation (2026-12-11)
+
+- **CONFIRMED, public_source:** Nintendo documents A2DP/SBC Bluetooth audio, user-mediated first pairing, and possible saved-device auto-reconnect. Switchbrew documents BTM/`btdrv`, BSA and protocol-service capabilities; these tables do not establish retail call paths or unauthenticated peer-data reachability. Bluetooth SIG connectionless BLE advertising is a protocol fact, not proof the Switch is scanning or that an advertisement reaches an HOS parser.
+- **CONFIRMED, scoped public_source / INFERRED:** FCC evidence is model HAC-001(-01) radio testing only; iFixit identifies BCM4356 on an original HAC-001 teardown and says the refresh retained Wi-Fi/Bluetooth chips. BCM4356-family carryover to a Mariko revision is an inference; target-unit silicon and HOS 23.0.1 controller firmware remain **UNKNOWN**. Switchbrew's BSA version table ends at 23.0.0 and cannot fill that gap.
+- **OBSERVED, report-reported only:** repository/prior reports claim a BTM Program NCA byte-match across 23.0.0/23.0.1/23.5.0. The supplied BT1–BT3 reports did not revalidate it; the ZIP/check-out lacks BTM artifacts, hashes and comparison output. Keep the claim unauthenticated and do not transfer code behavior across builds.
+- **CONFIRMED, host_experiment:** BT4's synthetic GAP local-name/GATT educational CLI and its seven tests were reconstructed in a temporary directory and passed on macOS 27.2 arm64 / Python 3.14.7. This validates the sample parser/report tool only. The archive's separate 10 knowledge-test result remains supplied-report-only and was not reproduced.
+- **NOT TESTED — BLOCKER:** no Bluetooth radio traffic, pairing, scan, target firmware execution or physical Switch test occurred. No Bluetooth vulnerability or jailbreak is confirmed. The next evidence priority is a versioned BTM/controller-firmware artifact comparison plus a traced BLE receive-to-parser path under a known stock HOS state.
+- Supporting synthesis: [`bt.md`](reports/bluetooth/bt.md). The unrelated WC-01 `FINDINGS.md` included in the archive was excluded.
