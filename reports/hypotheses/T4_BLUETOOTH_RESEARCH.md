@@ -50,6 +50,6 @@ python3 scripts/hypotheses/generate_ble_advertising_cases.py --out /tmp/t4-ble
 | BLE advertisements can be received without pairing at protocol level | CONFIRMED — public_source | Bluetooth SIG; Switch reachability remains separate UNKNOWN |
 | BTM NCA byte identity across 23.0.0/23.0.1/23.5.0 | UNKNOWN / repository-reported only | Summary assertion; hashes/artifacts missing |
 | Exact Mariko Bluetooth chip/controller firmware | UNKNOWN | No target-identifying evidence in checked inputs |
-| Offline corpus generated | NOT TESTED in this report | Script added; corpus not retained in repository |
+| Offline corpus generation | CONFIRMED — host experiment | CLI smoke run emitted six corpus files plus manifest into a temporary directory, then discarded them; no transmission |
 | Over-the-air or Switch runtime test | NOT TESTED | Explicitly not transmitted; no console |
 | Vulnerability / jailbreak | NOT DEMONSTRATED | no reproducible target evidence |
