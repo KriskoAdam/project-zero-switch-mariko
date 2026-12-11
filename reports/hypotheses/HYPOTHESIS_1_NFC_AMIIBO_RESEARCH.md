@@ -1,4 +1,4 @@
-# T1 — NFC / malformed amiibo reachability research
+# Hypothesis 1 — NFC / malformed amiibo reachability research
 
 **Date:** 2026-12-11  
 **Scope:** Public-source research and repository evidence review for the owner-reported HOS 23.0.1 Switch target. No console, firmware execution, NFC transmission, or physical tag test was performed.  

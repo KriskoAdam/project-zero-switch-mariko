@@ -1,4 +1,4 @@
-# T4 — Bluetooth input / malformed packet research
+# Hypothesis 3 — Bluetooth input / malformed packet research
 
 **Date:** 2026-12-11  
 **Scope:** Public Bluetooth/Switch documentation, repository evidence review, and offline BLE advertising-data corpus. No radio transmission, console interaction, pairing, or firmware execution was performed.  

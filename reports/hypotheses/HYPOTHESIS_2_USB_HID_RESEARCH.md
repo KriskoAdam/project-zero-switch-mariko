@@ -1,4 +1,4 @@
-# T3 — USB HID report-descriptor research
+# Hypothesis 2 — USB HID report-descriptor research
 
 **Date:** 2026-12-11  
 **Scope:** Public standards/platform documentation, offline descriptor corpus, and host-only Raspberry Pi lab plan. No Switch was connected and no malformed descriptor was transmitted.  
