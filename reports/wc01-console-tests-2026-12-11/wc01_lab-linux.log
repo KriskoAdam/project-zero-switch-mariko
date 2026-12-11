@@ -1,0 +1,33 @@
+❯ sudo ./run_lab.sh
+2026-12-11 21:41:26 DNS listening on 10.206.214.157:53 (targets: conntest.nintendowifi.net, ctest.cdn.nintendo.net -> 10.206.214.157, upstream: 127.0.0.53)
+2026-12-11 21:41:26 ============================================================
+2026-12-11 21:41:26 WC-01 DNS lab running (v2.6, Phase 12 mode).
+2026-12-11 21:41:26 Portal mode: ON (NO response carries X-Organization: Nintendo, so the Switch should detect a captive portal and open the web applet; use --no-portal for the v2.1 behaviour)
+2026-12-11 21:41:26 Upstream DNS for other queries: 127.0.0.53 (/etc/resolv.conf)
+2026-12-11 21:41:26 Set the Switch connection DNS (primary) to: 10.206.214.157
+2026-12-11 21:41:26 Then on the Switch: Settings > Internet > Internet Settings >
+2026-12-11 21:41:26 your network > Connect to This Network (NOT Test Connection).
+2026-12-11 21:41:26 Wait for the 'registration required' message, tap Next.
+2026-12-11 21:41:26 If the applet still does not open, run Test Connection once.
+2026-12-11 21:41:26 The web applet should open the test page from this laptop.
+2026-12-11 21:41:26 Logs are written to /home/tester/Downloads/wc01-dns-lab-v2.6/wc01_lab.log
+2026-12-11 21:41:26 Stop with Ctrl+C. One console at a time. Baseline first.
+2026-12-11 21:41:26 ============================================================
+2026-12-11 21:41:35 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:41:36 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:41:49 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:41:49 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:41:52 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:41:53 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:42:27 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:42:27 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:42:27 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:42:27 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:42:33 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:42:33 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:42:39 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:42:39 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:43:45 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:43:45 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
+2026-12-11 21:43:51 DNS 10.206.214.7 A ctest.cdn.nintendo.net -> ANSWERED 10.206.214.157
+2026-12-11 21:43:51 HTTP 10.206.214.7 host=ctest.cdn.nintendo.net "GET / HTTP/1.1" 200 -
