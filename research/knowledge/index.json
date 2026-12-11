@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-11",
+  "updated": "2026-12-10",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -25,6 +25,66 @@
     "closed"
   ],
   "documents": [
+    {
+      "id": "DOC-T1-NFC-HYPOTHESIS-2026-12-11",
+      "title": "T1 NFC Amiibo Research",
+      "path": "reports/hypotheses/T1_NFC_AMIIBO_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public NTAG215/NFP research and D5 offset evidence reconciliation; no target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T3-USB-HID-HYPOTHESIS-2026-12-11",
+      "title": "T3 USB HID Research",
+      "path": "reports/hypotheses/T3_USB_HID_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public HID standard and Switch interface research; offline descriptor corpus/lab guide; no target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T4-BLUETOOTH-HYPOTHESIS-2026-12-11",
+      "title": "T4 Bluetooth Research",
+      "path": "reports/hypotheses/T4_BLUETOOTH_RESEARCH.md",
+      "kind": "supporting_report",
+      "scope": "Public BLE/BTM research and repository BTM identity evidence audit; no radio or target runtime test",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
+    {
+      "id": "DOC-T1-T3-T4-SUMMARY-2026-12-11",
+      "title": "T1 T3 T4 Hypothesis Summary",
+      "path": "reports/hypotheses/HYPOTHESES_1_2_3_SUMMARY.md",
+      "kind": "supporting_report",
+      "scope": "Summary of public-source evidence, unknowns, tests needed and bounded criteria",
+      "status": "not_tested",
+      "evidence_classes": [
+        "public_source",
+        "target_artifact_static",
+        "synthetic",
+        "inference"
+      ],
+      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
+    },
     {
       "id": "DOC-RESEARCH-SUMMARY",
       "title": "Consolidated Research Summary",
@@ -352,155 +412,6 @@
         "host_experiment"
       ],
       "notes": "Documents bounded search scope and missing evidence; does not claim global absence."
-    },
-    {
-      "id": "DOC-NHCR-R1-IMPORT-PRIORITY-2026-12-10",
-      "title": "NHCR unresolved import priority ranking",
-      "path": "runtime/horizon-compat/results/unresolved_import_priority.json",
-      "kind": "machine_readable_evidence",
-      "scope": "HOS 23.0.0 and 23.5.0 supplied core_3 webkit_wkc imports",
-      "status": "complete_host_phase",
-      "evidence_classes": [
-        "target_artifact_static",
-        "host_experiment"
-      ],
-      "notes": "Ranks dynamic RELA/JMPREL relocation references, not callsites or executed frequency; contracts remain unknown where unsupported."
-    },
-    {
-      "id": "DOC-NHCR-R2-FAIL-CLOSED-2026-12-10",
-      "title": "NHCR fail-closed service stub decision",
-      "path": "runtime/horizon-compat/results/r2_fail_closed_stub_assessment.json",
-      "kind": "machine_readable_evidence",
-      "scope": "HOS 23.0.0 and 23.5.0 core_3 import contract assessment",
-      "status": "complete_host_phase",
-      "evidence_classes": [
-        "target_artifact_static",
-        "host_experiment"
-      ],
-      "notes": "No guessed Horizon service behavior stub implemented; module invocation remains blocked."
-    },
-    {
-      "id": "DOC-NHCR-R3-WC01-REFUSAL-2026-12-10",
-      "title": "WC-01 target-entry invocation refusal",
-      "path": "runtime/horizon-compat/results/wc01_evaluate_predicate_refusal_23.5.0.json",
-      "kind": "machine_readable_evidence",
-      "scope": "HOS 23.5.0-labeled core_3 XPath evaluatePredicate candidate",
-      "status": "not_tested",
-      "evidence_classes": [
-        "target_artifact_static",
-        "host_experiment"
-      ],
-      "notes": "Strict gate refused before guest entry; no target instruction or controlled allocation failure was executed."
-    },
-    {
-      "id": "DOC-NHCR-R4-TLS-NOT-TESTED-2026-12-10",
-      "title": "TLS callback observation blocker",
-      "path": "runtime/horizon-compat/results/r4_tls_callback_not_tested.json",
-      "kind": "machine_readable_evidence",
-      "scope": "HOS 23.0.0 and 23.5.0 static callback candidates",
-      "status": "not_tested",
-      "evidence_classes": [
-        "target_artifact_static"
-      ],
-      "notes": "No callback registers, return, chain element, or handshake result observed."
-    },
-    {
-      "id": "DOC-R5-STATIC-SURVEY-2026-12-10",
-      "title": "Bounded parser and service surface survey",
-      "path": "runtime/horizon-compat/results/r5_static_surface_survey.json",
-      "kind": "machine_readable_evidence",
-      "scope": "HOS 23.0.0 and 23.5.0 supplied core_3 link artifacts and checked pre-extracted applet directories",
-      "status": "complete_static",
-      "evidence_classes": [
-        "target_artifact_static"
-      ],
-      "notes": "Static module bindings and scoped binary inventory only; no attacker-controlled parser-to-sink path or runtime finding established."
-    },
-    {
-      "id": "DOC-R5-CORE0-LINK-23-0-0-2026-12-10",
-      "title": "R5 core_0 module-set link result, HOS 23.0.0 artifact label",
-      "path": "runtime/horizon-compat/results/r5_core0_23.0.0_link.json",
-      "kind": "machine_readable_evidence",
-      "scope": "Locally supplied NetFront core_0 NRO module set labeled HOS 23.0.0",
-      "status": "complete_host_phase",
-      "evidence_classes": [
-        "target_artifact_static",
-        "host_experiment"
-      ],
-      "notes": "Maps and links local NROs only; execution_performed is false. Unresolved imports remain; provider resolution is not retail service behavior."
-    },
-    {
-      "id": "DOC-R5-CORE0-LINK-23-5-0-2026-12-10",
-      "title": "R5 core_0 module-set link result, HOS 23.5.0 artifact label",
-      "path": "runtime/horizon-compat/results/r5_core0_23.5.0_link.json",
-      "kind": "machine_readable_evidence",
-      "scope": "Locally supplied NetFront core_0 NRO module set labeled HOS 23.5.0",
-      "status": "complete_host_phase",
-      "evidence_classes": [
-        "target_artifact_static",
-        "host_experiment"
-      ],
-      "notes": "Maps and links local NROs only; execution_performed is false. Unresolved imports remain; provider resolution is not retail service behavior."
-    },
-    {
-      "id": "DOC-T1-NFC-HYPOTHESIS-2026-12-11",
-      "title": "T1 NFC Amiibo Research",
-      "path": "reports/hypotheses/T1_NFC_AMIIBO_RESEARCH.md",
-      "kind": "supporting_report",
-      "scope": "Public NTAG215/NFP research and D5 offset evidence reconciliation; no target runtime test",
-      "status": "not_tested",
-      "evidence_classes": [
-        "public_source",
-        "target_artifact_static",
-        "synthetic",
-        "inference"
-      ],
-      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
-    },
-    {
-      "id": "DOC-T3-USB-HID-HYPOTHESIS-2026-12-11",
-      "title": "T3 USB HID Research",
-      "path": "reports/hypotheses/T3_USB_HID_RESEARCH.md",
-      "kind": "supporting_report",
-      "scope": "Public HID standard and Switch interface research; offline descriptor corpus/lab guide; no target runtime test",
-      "status": "not_tested",
-      "evidence_classes": [
-        "public_source",
-        "target_artifact_static",
-        "synthetic",
-        "inference"
-      ],
-      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
-    },
-    {
-      "id": "DOC-T4-BLUETOOTH-HYPOTHESIS-2026-12-11",
-      "title": "T4 Bluetooth Research",
-      "path": "reports/hypotheses/T4_BLUETOOTH_RESEARCH.md",
-      "kind": "supporting_report",
-      "scope": "Public BLE/BTM research and repository BTM identity evidence audit; no radio or target runtime test",
-      "status": "not_tested",
-      "evidence_classes": [
-        "public_source",
-        "target_artifact_static",
-        "synthetic",
-        "inference"
-      ],
-      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
-    },
-    {
-      "id": "DOC-T1-T3-T4-SUMMARY-2026-12-11",
-      "title": "T1 T3 T4 Hypothesis Summary",
-      "path": "reports/hypotheses/HYPOTHESES_1_2_3_SUMMARY.md",
-      "kind": "supporting_report",
-      "scope": "Summary of public-source evidence, unknowns, tests needed and bounded criteria",
-      "status": "not_tested",
-      "evidence_classes": [
-        "public_source",
-        "target_artifact_static",
-        "synthetic",
-        "inference"
-      ],
-      "notes": "No physical console test. Claims using project reports without bundled source artifacts are explicitly labeled repository-reported."
     }
   ],
   "research_tracks": [
@@ -626,17 +537,6 @@
       "source_documents": [
         "DOC-NHCR-RUNTIME-2026-12-09",
         "DOC-TEAM-RESEARCH-2026-12-09"
-      ]
-    },
-    {
-      "id": "OPEN-T1-T3-T4-INPUT-REACHABILITY",
-      "question": "Can a precisely identified T1 NFC, T3 USB HID, or T4 BLE advertising input reach a concrete parser in the owner-reported target build and produce a reproducible security-relevant outcome?",
-      "status": "not_tested",
-      "source_documents": [
-        "DOC-T1-NFC-HYPOTHESIS-2026-12-11",
-        "DOC-T3-USB-HID-HYPOTHESIS-2026-12-11",
-        "DOC-T4-BLUETOOTH-HYPOTHESIS-2026-12-11",
-        "DOC-RESEARCH-SUMMARY"
       ]
     }
   ],
