@@ -354,6 +354,95 @@
       "notes": "Documents bounded search scope and missing evidence; does not claim global absence."
     },
     {
+      "id": "DOC-NHCR-R1-IMPORT-PRIORITY-2026-12-10",
+      "title": "NHCR unresolved import priority ranking",
+      "path": "runtime/horizon-compat/results/unresolved_import_priority.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.0.0 and 23.5.0 supplied core_3 webkit_wkc imports",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "Ranks dynamic RELA/JMPREL relocation references, not callsites or executed frequency; contracts remain unknown where unsupported."
+    },
+    {
+      "id": "DOC-NHCR-R2-FAIL-CLOSED-2026-12-10",
+      "title": "NHCR fail-closed service stub decision",
+      "path": "runtime/horizon-compat/results/r2_fail_closed_stub_assessment.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.0.0 and 23.5.0 core_3 import contract assessment",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "No guessed Horizon service behavior stub implemented; module invocation remains blocked."
+    },
+    {
+      "id": "DOC-NHCR-R3-WC01-REFUSAL-2026-12-10",
+      "title": "WC-01 target-entry invocation refusal",
+      "path": "runtime/horizon-compat/results/wc01_evaluate_predicate_refusal_23.5.0.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.5.0-labeled core_3 XPath evaluatePredicate candidate",
+      "status": "not_tested",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "Strict gate refused before guest entry; no target instruction or controlled allocation failure was executed."
+    },
+    {
+      "id": "DOC-NHCR-R4-TLS-NOT-TESTED-2026-12-10",
+      "title": "TLS callback observation blocker",
+      "path": "runtime/horizon-compat/results/r4_tls_callback_not_tested.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.0.0 and 23.5.0 static callback candidates",
+      "status": "not_tested",
+      "evidence_classes": [
+        "target_artifact_static"
+      ],
+      "notes": "No callback registers, return, chain element, or handshake result observed."
+    },
+    {
+      "id": "DOC-R5-STATIC-SURVEY-2026-12-10",
+      "title": "Bounded parser and service surface survey",
+      "path": "runtime/horizon-compat/results/r5_static_surface_survey.json",
+      "kind": "machine_readable_evidence",
+      "scope": "HOS 23.0.0 and 23.5.0 supplied core_3 link artifacts and checked pre-extracted applet directories",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static"
+      ],
+      "notes": "Static module bindings and scoped binary inventory only; no attacker-controlled parser-to-sink path or runtime finding established."
+    },
+    {
+      "id": "DOC-R5-CORE0-LINK-23-0-0-2026-12-10",
+      "title": "R5 core_0 module-set link result, HOS 23.0.0 artifact label",
+      "path": "runtime/horizon-compat/results/r5_core0_23.0.0_link.json",
+      "kind": "machine_readable_evidence",
+      "scope": "Locally supplied NetFront core_0 NRO module set labeled HOS 23.0.0",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "Maps and links local NROs only; execution_performed is false. Unresolved imports remain; provider resolution is not retail service behavior."
+    },
+    {
+      "id": "DOC-R5-CORE0-LINK-23-5-0-2026-12-10",
+      "title": "R5 core_0 module-set link result, HOS 23.5.0 artifact label",
+      "path": "runtime/horizon-compat/results/r5_core0_23.5.0_link.json",
+      "kind": "machine_readable_evidence",
+      "scope": "Locally supplied NetFront core_0 NRO module set labeled HOS 23.5.0",
+      "status": "complete_host_phase",
+      "evidence_classes": [
+        "target_artifact_static",
+        "host_experiment"
+      ],
+      "notes": "Maps and links local NROs only; execution_performed is false. Unresolved imports remain; provider resolution is not retail service behavior."
+    },
+    {
       "id": "DOC-T1-NFC-HYPOTHESIS-2026-12-11",
       "title": "T1 NFC Amiibo Research",
       "path": "reports/hypotheses/T1_NFC_AMIIBO_RESEARCH.md",
