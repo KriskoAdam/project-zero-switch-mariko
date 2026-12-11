@@ -31,9 +31,9 @@ confirmed, no jailbreak demonstrated.**
 
 | Tester setup | Lab | Result |
 |---|---|---|
-| macOS, laptop 192.168.1.137, Switch 192.168.1.232, upstream 192.168.1.254 (`wc01_lab-macos.log`) | v2.6, started 13:31:49 | Applet opened. Baseline loaded 13:32:09. Probe loaded 13:32:14. All 5 steps ok, three full runs, probe-finished 13:32:23, 13:33:06, 13:36:54. Step results: step-1 nodes=4, step-2 nodes=1, step-3 nodes=3, step-4 nodes=4, step-5 nodes=4. No crash, no freeze. Forwarding confirmed: `receive-lp1.dg.srv.nintendo.net -> FORWARDED`. |
-| Windows, laptop 192.168.1.91, Switch 192.168.1.14, upstream 8.8.8.8 fallback (`wc01_lab-windows.log`) | v2.6, started 16:26:46 | Applet opened. Baseline loaded 16:31:41. Probe loaded 16:32:08. All 5 steps ok, one full run, probe-finished 16:32:17. Same step results (4, 1, 3, 4, 4). No crash, no freeze. Note: upstream auto-detection found no system resolver on this Windows machine and fell back to 8.8.8.8. |
-| Linux, laptop 10.206.214.157, Switch 10.206.214.7, upstream 127.0.0.53 (`wc01_lab-linux.log`) | v2.6, started 21:41:26 | Applet opened, test page loaded repeatedly (ctest ANSWERED, GET / 200, 21:41:35–21:43:51). No baseline, no probe, no beacons — the tester did not run the test steps. Applet-open confirmed only. |
+| macOS (`wc01_lab-macos.log`) | v2.6, started 13:31:49 | Applet opened. Baseline loaded 13:32:09. Probe loaded 13:32:14. All 5 steps ok, three full runs, probe-finished 13:32:23, 13:33:06, 13:36:54. Step results: step-1 nodes=4, step-2 nodes=1, step-3 nodes=3, step-4 nodes=4, step-5 nodes=4. No crash, no freeze. Forwarding confirmed: `receive-lp1.dg.srv.nintendo.net -> FORWARDED`. |
+| Windows (`wc01_lab-windows.log`) | v2.6, started 16:26:46 | Applet opened. Baseline loaded 16:31:41. Probe loaded 16:32:08. All 5 steps ok, one full run, probe-finished 16:32:17. Same step results (4, 1, 3, 4, 4). No crash, no freeze. Note: upstream auto-detection found no system resolver on this Windows machine and fell back to 8.8.8.8. |
+| Linux (`wc01_lab-linux.log`) | v2.6, started 21:41:26 | Applet opened, test page loaded repeatedly (ctest ANSWERED, GET / 200, 21:41:35–21:43:51). No baseline, no probe, no beacons — the tester did not run the test steps. Applet-open confirmed only. |
 
 ## Key finding: `conntest` was never queried
 
@@ -68,9 +68,12 @@ Nintendo service hosts). Both are explained by the v2.6 fix.
   11 September 2026 — before this lab existed; most likely a typo for
   11 December (the third CSV says 11/12/2026). CSV dates should not be
   relied on.
-- Tester LAN addresses in the logs are RFC 1918 private addresses. Local
-  usernames in log file paths were replaced with `tester`; all other log
-  content is verbatim as received.
+- Private LAN addresses in the logs were replaced with `<lab-ip>`,
+  `<switch-ip>` and `<upstream-ip>` (same replacement throughout each
+  log, so laptop vs Switch lines stay distinguishable); local usernames
+  in log file paths were replaced with `tester`. All other log content
+  is verbatim as received. This follows the same redaction rule as PR #21
+  (private lab/console addresses stay out of committed reports).
 - The lab package itself (v2.6 ZIP, guide PDF) is not committed here; only
   the test evidence is preserved.
 
