@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -529,7 +529,7 @@
     },
     {
       "id": "TRACK-DISCORD-REPORTS-2026-12-08",
-      "title": "Discord report bundle \u2014 B1\u2013B5 and S1\u2013S5",
+      "title": "Discord report bundle — B1–B5 and S1–S5",
       "source_documents": [
         "DOC-DISCORD-REPORTS-2026-12-08",
         "DOC-RESEARCH-SUMMARY"
@@ -612,7 +612,7 @@
     },
     {
       "id": "OPEN-DEC-2026-RUNTIME-VALIDATION",
-      "question": "Which of the B1\u2013B5 and S1\u2013S5 report findings can be independently validated in the exact target retail firmware/runtime, and what are their real reachability and security impact?",
+      "question": "Which of the B1–B5 and S1–S5 report findings can be independently validated in the exact target retail firmware/runtime, and what are their real reachability and security impact?",
       "status": "not_tested",
       "source_documents": [
         "DOC-DISCORD-REPORTS-2026-12-08",
