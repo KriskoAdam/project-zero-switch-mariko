@@ -753,6 +753,13 @@ U1–U3 add documentary coverage only. No new reproducible vulnerability, exploi
 - **NOT TESTED — BLOCKER:** no Bluetooth radio traffic, pairing, scan, target firmware execution or physical Switch test occurred. No Bluetooth vulnerability or jailbreak is confirmed. The next evidence priority is a versioned BTM/controller-firmware artifact comparison plus a traced BLE receive-to-parser path under a known stock HOS state.
 - Supporting synthesis: [`bt.md`](reports/bluetooth/bt.md). The unrelated WC-01 `FINDINGS.md` included in the archive was excluded.
 
+### 16.14 Phase 12 FINDINGS.md reconciliation (2026-12-11)
+
+- **OBSERVED / documentary:** the supplied `bt reports.zip` contains a separate web-applet/WC-01 `FINDINGS.md`, not Bluetooth findings. Its raw `wc01_lab.log` and probe scripts are absent from the archive and checked repository, so the detailed results remain **SUPPLIED_REPORT / NOT INDEPENDENTLY VERIFIED**. A sanitized reconciliation is in [`reports/phase12/FINDINGS.md`](reports/phase12/FINDINGS.md); private lab/console IP addresses were excluded.
+- **OBSERVED / source discrepancy:** the supplied report says the applet UA included `NF/6.0.3.31.19` / `NintendoBrowser/5.1.0.56242`; retained Phase 12 JSONL records `NF/6.0.3.31.11` / `NintendoBrowser/5.1.0.55481`. Keep them as distinct runs; neither UA authenticates the HOS release or hardware revision.
+- **SUPPLIED_REPORT / NOT INDEPENDENTLY VERIFIED:** potentially useful new observations include `maxTouchPoints=0` alongside touch events, an `indexedDB.open()` TypeError, reportedly 1 ms timer increments, selected scheme loads, CSS feature results, and five XPath examples that completed normally. These are compatibility observations only. The JIT-disabled suggestion remains a **HYPOTHESIS**; HTTP `crypto.subtle` absence does not test HTTPS certificate validation; normal XPath completion does not exercise the WC-01 allocation-failure path.
+- **NOT TESTED:** no new physical-device session was run. WC-01 remains **CLOSED — NOT TESTED / BLOCKER**; no vulnerability, native bridge invocation, TLS result, sandbox escape, or jailbreak is established by the archive-only details.
+
 ## 19. WC-01 console tests with the DNS lab (2026-12-11)
 
 - **OBSERVED, physical_device:** v2.6 of the WC-01 DNS lab ("Phase 12 mode": no `X-Organization: Nintendo` header on any response, DNS forwarding ON by default) opened the WifiWebAuthApplet and loaded the test page on three tester setups (macOS, Windows, Linux). Baseline + full 5-step XPath probe completed normally on two consoles (all steps ok: nodes 4, 1, 3, 4, 4; no crash, no freeze). The third console loaded the page but ran no test steps. Logs preserved in `reports/wc01-console-tests-2026-12-11/`.

@@ -556,6 +556,19 @@
       "notes": "Consolidates public sources and supplied BT1-BT4 reports. Prior BTM binary identity remains report-reported because artifacts/hashes are absent. One unrelated WC-01 findings file in the supplied ZIP was excluded."
     },
     {
+      "id": "DOC-PHASE12-FINDINGS-RECONCILIATION-2026-12-11",
+      "title": "Phase 12 Web Applet Findings Reconciliation",
+      "path": "reports/phase12/FINDINGS.md",
+      "kind": "supporting_report",
+      "scope": "Sanitized reconciliation of an archive-only Web Auth applet findings report against retained Phase 12 JSONL captures",
+      "status": "not_tested",
+      "evidence_classes": [
+        "physical_device",
+        "inference"
+      ],
+      "notes": "The detailed supplied findings lack their cited raw log/probe source in the archive, so unique observations remain source-reported and unverified. Private IP addresses omitted."
+    },
+    {
       "id": "DOC-WC01-CONSOLE-TESTS-2026-12-11",
       "title": "WC-01 DNS lab console test results (v2.6)",
       "path": "reports/wc01-console-tests-2026-12-11/README.md",
