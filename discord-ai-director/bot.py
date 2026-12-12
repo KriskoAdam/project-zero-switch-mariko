@@ -178,9 +178,10 @@ async def translate_message_text(text: str) -> dict:
         ],
         "temperature": 0.1,
         "max_completion_tokens": 2400,
-        "reasoning_effort": "low",
+        "chat_template_kwargs": {"enable_thinking": False},
+        "response_format": {"type": "json_object"},
     }
-    async with httpx.AsyncClient(timeout=60) as client:
+    async with httpx.AsyncClient(timeout=20) as client:
         response = await client.post(
             f"{AI_BASE_URL}/chat/completions",
             headers={"Authorization": f"Bearer {AI_API_KEY}"},
