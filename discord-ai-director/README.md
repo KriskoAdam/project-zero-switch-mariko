@@ -29,7 +29,7 @@ The bot is an assistant, not an autonomous authority. It must not close research
 3. Invite the bot with `bot` and `applications.commands` scopes and permissions to view channels, send messages, embed links, and read message history.
 4. Copy `.env.example` to `.env` and fill in the values.
 5. In Developer Portal → **Bot**, enable the privileged **Message Content Intent**. The bot needs this to read ordinary message text for automatic translation.
-6. Configure `TRANSLATION_CHANNEL_IDS` with only the channel IDs where members expect translation. An empty value disables automatic translation.
+6. Set `DISCORD_GUILD_ID` to your server ID for immediate guild command registration. Set `TRANSLATION_CHANNEL_IDS` to only the channels where translation is enabled; an empty value disables automatic translation.
 7. Install dependencies: `python -m pip install -r requirements.txt`.
 8. Run: `python bot.py`.
 
