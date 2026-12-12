@@ -1,6 +1,6 @@
 # Translator Bot — Project Zero
 
-A self-hosted Discord bot that posts a public translation card for each text message in explicitly enabled channels. Each card includes the original and Slovak, Spanish, and English versions, so everyone in that shared channel can read their language. It also retains the Project Zero task-management slash commands.
+A self-hosted Discord bot that privately translates messages for each server member into their selected language. It also retains the Project Zero task-management slash commands.
 
 ## Architecture
 
@@ -18,13 +18,14 @@ A self-hosted Discord bot that posts a public translation card for each text mes
 - `/claim` — claim a task
 - `/done` — submit a task for review (does not mark it verified)
 - `/ask` — ask the AI assistant
+- `/language` — choose Slovak, Spanish, English, or turn private translations off
 
 The bot is an assistant, not an autonomous authority. It must not close research tasks as verified, publish findings, change priorities, or assign members without explicit approval from an authorized human.
 
 ## Setup
 
 1. Create a Discord application and bot at https://discord.com/developers/applications.
-2. The bot uses slash commands for task management and, when configured, reads ordinary messages only in the translation channel allowlist.
+2. The bot uses slash commands for task management and reads ordinary messages only in the configured translation channel allowlist.
 3. Invite the bot with `bot` and `applications.commands` scopes and permissions to view channels, send messages, embed links, and read message history.
 4. Copy `.env.example` to `.env` and fill in the values.
 5. In Developer Portal → **Bot**, enable the privileged **Message Content Intent**. The bot needs this to read ordinary message text for automatic translation.
@@ -36,12 +37,11 @@ Never commit `.env`, bot tokens, or API keys.
 
 ## Translation behavior
 
-- In an allowlisted server channel, a message up to 700 characters is translated into all three supported languages: Slovak (`sk`), Spanish (`es`), and English (`en`). The bot replies with one embed containing the original and all three language versions.
-- Translations are public to everyone in that channel. Discord cannot show a different version of one ordinary channel message to each member. This mode intentionally posts all language versions instead of private per-user translations.
-- The bot ignores its own messages, DMs, slash-command messages, and text without letters. It currently translates text only; it does not inspect attachments or images.
-- The translation provider is stateless for each message. Translation text is not written to the bot's SQLite database. Provider-side processing and retention follow the provider's terms.
-- The AI provider must be configured with `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL`. If it is unavailable, the original message remains unchanged and the bot reports that translation failed.
-- Do not enable translation in channels where members may post secrets, private data, or sensitive research. Every eligible message is sent to the configured AI provider for translation. Tell members before enabling the feature.
+- Each member opts in with `/language` and selects Slovak (`sk`), Spanish (`es`), or English (`en`). `/language` → `Vypnúť preklady` removes their preference.
+- In an allowlisted channel, the original message stays in the channel. The bot privately DMs each opted-in member only when the detected source language differs from that member's selected language. For example, an English message is sent in Slovak to Slovak-preferring members and in Spanish to Spanish-preferring members.
+- A DM preference is stored per server and user in SQLite. Message text and translations are not stored. If a member blocks server DMs, the bot cannot deliver their translation.
+- The bot ignores bot messages, DMs, slash commands, and text without letters. It translates text only, not attachments or images. Messages longer than 700 characters are skipped.
+- Each eligible message is sent to the configured AI provider. Do not enable this in channels where members may post secrets, private data, or sensitive research. Tell members before enabling the feature. Provider-side processing follows the provider's terms.
 
 `BOT_DISPLAY_NAME` controls the name shown in translation replies and bot activity. The Discord application's actual username and the server nickname are managed in the Discord Developer Portal/server settings; changing this environment variable does not rename the registered bot account.
 
@@ -59,4 +59,4 @@ For production, run the bot under systemd and keep the SQLite database on persis
 
 ## Status
 
-The translation code is prepared, but this repository does not contain a Discord token and the bot has not been connected to or deployed on the server. Enable the Message Content Intent, set a channel allowlist, configure the provider, and change the registered bot username in the Discord Developer Portal before live use. No real Discord messages were processed during development.
+The bot must be restarted with the updated code. Members then use `/language` to opt in and choose their language. The registered bot username is managed in the Discord Developer Portal. No personalized translation outcome has been validated across multiple Discord accounts.
