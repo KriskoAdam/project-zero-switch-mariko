@@ -14,6 +14,7 @@ load_dotenv()
 
 TOKEN = os.getenv("DISCORD_TOKEN", "")
 BOT_DISPLAY_NAME = os.getenv("BOT_DISPLAY_NAME", "Translator Bot").strip() or "Translator Bot"
+DISCORD_GUILD_ID = int(os.getenv("DISCORD_GUILD_ID", "0") or 0)
 FOUNDER_USER_ID = int(os.getenv("FOUNDER_USER_ID", "0") or 0)
 ADMIN_ROLE_IDS = {
     int(value.strip())
@@ -232,7 +233,13 @@ async def on_ready():
     )
     try:
         synced = await bot.tree.sync()
-        print(f"Synced {len(synced)} slash commands")
+        if DISCORD_GUILD_ID:
+            guild = discord.Object(id=DISCORD_GUILD_ID)
+            bot.tree.copy_global_to(guild=guild)
+            guild_synced = await bot.tree.sync(guild=guild)
+            print(f"Synced {len(synced)} global and {len(guild_synced)} guild slash commands")
+        else:
+            print(f"Synced {len(synced)} global slash commands")
     except Exception as exc:
         print(f"Command sync failed: {exc}")
 
