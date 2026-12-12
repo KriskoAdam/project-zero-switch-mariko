@@ -138,7 +138,20 @@ async def ask_ai(prompt: str) -> str:
 
 def parse_translation_result(content: str) -> dict:
     """Validate the translation provider's JSON without logging user text."""
-    result = json.loads(content)
+    content = content.strip()
+    if content.startswith("```"):
+        content = content.split("\n", 1)[-1]
+        if content.endswith("```"):
+            content = content[:-3].rstrip()
+        if content.startswith("json\n"):
+            content = content[5:]
+    decoder = json.JSONDecoder()
+    start = content.find("{")
+    if start < 0:
+        raise ValueError("Translation response did not contain a JSON object")
+    result, end = decoder.raw_decode(content[start:])
+    if content[start + end:].strip():
+        raise ValueError("Translation response included text after its JSON object")
     if not isinstance(result, dict):
         raise ValueError("Translation response must be an object")
     detected = result.get("detected_language")
@@ -165,8 +178,9 @@ async def translate_message_text(text: str) -> dict:
         ],
         "temperature": 0.1,
         "max_tokens": 1400,
+        "response_format": {"type": "json_object"},
     }
-    async with httpx.AsyncClient(timeout=30) as client:
+    async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(
             f"{AI_BASE_URL}/chat/completions",
             headers={"Authorization": f"Bearer {AI_API_KEY}"},
@@ -174,10 +188,22 @@ async def translate_message_text(text: str) -> dict:
         )
         response.raise_for_status()
         data = response.json()
-    content = data["choices"][0]["message"]["content"]
-    if not isinstance(content, str):
-        raise ValueError("Translation provider returned a non-text response")
-    return parse_translation_result(content.strip())
+    content = data["choices"][0]["message"].get("content")
+    if isinstance(content, list):
+        text_parts = []
+        for part in content:
+            if isinstance(part, str):
+                text_parts.append(part)
+            elif isinstance(part, dict):
+                part_text = part.get("text")
+                if isinstance(part_text, str):
+                    text_parts.append(part_text)
+        content = "".join(text_parts)
+    elif isinstance(content, dict):
+        content = content.get("text")
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Translation provider returned an empty or unsupported response")
+    return parse_translation_result(content)
 
 
 @bot.event
