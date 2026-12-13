@@ -14,6 +14,7 @@ load_dotenv()
 
 TOKEN = os.getenv("DISCORD_TOKEN", "")
 BOT_DISPLAY_NAME = os.getenv("BOT_DISPLAY_NAME", "Translator Bot").strip() or "Translator Bot"
+DISCORD_GUILD_ID = int(os.getenv("DISCORD_GUILD_ID", "0") or 0)
 FOUNDER_USER_ID = int(os.getenv("FOUNDER_USER_ID", "0") or 0)
 ADMIN_ROLE_IDS = {
     int(value.strip())
@@ -96,17 +97,6 @@ def init_db() -> None:
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         """)
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS language_preferences (
-                guild_id INTEGER NOT NULL,
-                user_id INTEGER NOT NULL,
-                language TEXT NOT NULL CHECK(language IN ('sk', 'es', 'en')),
-                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                PRIMARY KEY (guild_id, user_id)
-            )
-        """)
-
-
 def is_admin(interaction: discord.Interaction) -> bool:
     if interaction.user.id == FOUNDER_USER_ID and FOUNDER_USER_ID:
         return True
@@ -188,9 +178,10 @@ async def translate_message_text(text: str) -> dict:
         ],
         "temperature": 0.1,
         "max_completion_tokens": 2400,
-        "reasoning_effort": "low",
+        "chat_template_kwargs": {"enable_thinking": False},
+        "response_format": {"type": "json_object"},
     }
-    async with httpx.AsyncClient(timeout=60) as client:
+    async with httpx.AsyncClient(timeout=20) as client:
         response = await client.post(
             f"{AI_BASE_URL}/chat/completions",
             headers={"Authorization": f"Bearer {AI_API_KEY}"},
@@ -232,41 +223,15 @@ async def on_ready():
     )
     try:
         synced = await bot.tree.sync()
-        print(f"Synced {len(synced)} slash commands")
+        if DISCORD_GUILD_ID:
+            guild = discord.Object(id=DISCORD_GUILD_ID)
+            bot.tree.copy_global_to(guild=guild)
+            guild_synced = await bot.tree.sync(guild=guild)
+            print(f"Synced {len(synced)} global and {len(guild_synced)} guild slash commands")
+        else:
+            print(f"Synced {len(synced)} global slash commands")
     except Exception as exc:
         print(f"Command sync failed: {exc}")
-
-
-@bot.tree.command(name="language", description="Set your private translation language")
-@app_commands.guild_only()
-@app_commands.choices(language=[
-    app_commands.Choice(name="Slovenčina", value="sk"),
-    app_commands.Choice(name="Español", value="es"),
-    app_commands.Choice(name="English", value="en"),
-    app_commands.Choice(name="Vypnúť preklady", value="off"),
-])
-async def set_language(interaction: discord.Interaction, language: app_commands.Choice[str]):
-    with db() as conn:
-        if language.value == "off":
-            conn.execute(
-                "DELETE FROM language_preferences WHERE guild_id=? AND user_id=?",
-                (interaction.guild_id, interaction.user.id),
-            )
-            response = "Súkromné preklady sú vypnuté. / Private translations are off."
-        else:
-            conn.execute(
-                "INSERT INTO language_preferences(guild_id, user_id, language) "
-                "VALUES (?, ?, ?) ON CONFLICT(guild_id, user_id) DO UPDATE SET "
-                "language=excluded.language, updated_at=CURRENT_TIMESTAMP",
-                (interaction.guild_id, interaction.user.id, language.value),
-            )
-            response = (
-                f"Jazyk prekladov nastavený na **{LANGUAGES[language.value]}**. "
-                "Preklady ti budú chodiť súkromnou správou. Povoľ DM od členov servera.\n"
-                f"Translation language set to **{LANGUAGES[language.value]}**. "
-                "Translations will arrive by DM; allow direct messages from server members."
-            )
-    await interaction.response.send_message(response, ephemeral=True)
 
 
 @bot.listen("on_message")
@@ -275,51 +240,49 @@ async def translate_allowed_channel_message(message: discord.Message):
         return
     if message.channel.id not in TRANSLATION_CHANNEL_IDS:
         return
-    with db() as conn:
-        subscribers = conn.execute(
-            "SELECT user_id, language FROM language_preferences WHERE guild_id=?",
-            (message.guild.id,),
-        ).fetchall()
-    if not subscribers:
-        return
     text = (message.content or "").strip()
     if not text or text.startswith("/") or not any(char.isalpha() for char in text):
         return
     if len(text) > TRANSLATION_MAX_CHARS:
+        await message.reply(
+            f"{BOT_DISPLAY_NAME}: please split this message into pieces under "
+            f"{TRANSLATION_MAX_CHARS} characters.",
+            mention_author=False,
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
         return
 
     try:
         result = await translate_message_text(text)
         source_code = result["detected_language"]
         source_name = LANGUAGES.get(source_code, "Other")
-        delivered = 0
-        for subscriber in subscribers:
-            target = subscriber["language"]
-            if source_code == target:
-                continue
-            try:
-                user = bot.get_user(subscriber["user_id"])
-                if user is None:
-                    user = await bot.fetch_user(subscriber["user_id"])
-                embed = discord.Embed(
-                    title=f"Translation · {source_name} → {LANGUAGES[target]}",
-                    description=f"**#{message.channel.name} · {message.author.display_name}**",
-                    color=discord.Color.blurple(),
-                    url=message.jump_url,
-                )
-                embed.add_field(name=f"Original ({source_name})", value=text, inline=False)
-                embed.add_field(
-                    name=LANGUAGES[target],
-                    value=result["translations"][target],
-                    inline=False,
-                )
-                await user.send(embed=embed)
-                delivered += 1
-            except discord.Forbidden:
-                logger.info("Private translation skipped: recipient DMs are unavailable")
-        logger.info("Private translations delivered: %s", delivered)
+        embed = discord.Embed(
+            title=f"{BOT_DISPLAY_NAME} · {source_name} → SK / ES / EN",
+            color=discord.Color.blurple(),
+        )
+        embed.add_field(name=f"Original ({source_name})", value=text, inline=False)
+        for code, language_name in LANGUAGES.items():
+            embed.add_field(
+                name=language_name,
+                value=result["translations"][code],
+                inline=False,
+            )
+        await message.reply(
+            embed=embed,
+            mention_author=False,
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
     except Exception:
         logger.exception("Translation failed in channel %s", message.channel.id)
+        try:
+            await message.reply(
+                f"{BOT_DISPLAY_NAME}: translation is temporarily unavailable; "
+                "the original message is unchanged.",
+                mention_author=False,
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+        except discord.HTTPException:
+            logger.warning("Could not post translation failure notice")
 
 
 @bot.tree.command(name="tasks", description="List Project Zero research tasks")
