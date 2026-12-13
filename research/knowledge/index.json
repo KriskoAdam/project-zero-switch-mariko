@@ -593,6 +593,16 @@
         "inference"
       ],
       "notes": "No new vulnerability established. Corrects two WebKit parser offset rows in NU2 CSVs; preserves runtime and input reachability as unknown/not tested."
+    },
+    {
+      "id": "DOC-AUTO-REPORTS-2026-12-13-INDEPENDENT-REVIEW-23-6-USB-HOST-DESCRIPTOR-AUDIT-MD",
+      "title": "23.6 usb host descriptor audit",
+      "path": "reports/2026-12-13-independent-review/23.6_usb_host_descriptor_audit.md",
+      "kind": "unclassified_report",
+      "scope": "Unclassified; human review required",
+      "status": "not_tested",
+      "evidence_classes": [],
+      "notes": "Automatically discovered Markdown report. Review target scope, evidence class, provenance, and conclusions before relying on or reclassifying this entry."
     }
   ],
   "research_tracks": [
