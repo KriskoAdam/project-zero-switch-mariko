@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -580,6 +580,19 @@
         "inference"
       ],
       "notes": "Applet opened on all three setups; probe completed normally on two, no crash/freeze, no WC-01 reachability evidence. conntest never queried — portal keyed on ctest without X-Organization header. Successful runs carry no firmware attribution; the only 23.0.1 tester is blocked, so no 23.0.1 probe result exists. No vulnerability confirmed, no jailbreak demonstrated."
+    },
+    {
+      "id": "DOC-236-STATIC-SURFACE-TRIAGE-2026-12-13",
+      "title": "23.6.0 Static Surface Triage — WebKit, NFC/NFP, and Network",
+      "path": "reports/2026-12-13-independent-review/23.6_static_surface_triage.md",
+      "kind": "supporting_report",
+      "scope": "HOS 23.5.0/23.6.0 BrowserDll HTTP parsers and selected HOS 23.6.0 NFC/NFP and NIFM/WLAN static paths; no target runtime test",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "inference"
+      ],
+      "notes": "No new vulnerability established. Corrects two WebKit parser offset rows in NU2 CSVs; preserves runtime and input reachability as unknown/not tested."
     }
   ],
   "research_tracks": [
