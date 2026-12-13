@@ -102,6 +102,23 @@
       "notes": "Single narrative source of truth. Read the relevant sections and linked supporting evidence; do not assume every section applies to the owner-reported HOS 23.0.1 target."
     },
     {
+      "id": "DOC-NU1-6-TASK-SUMMARY",
+      "title": "NU1-NU6 Consolidated Task Summary",
+      "path": "NU1-6TaskSummary.md",
+      "kind": "supporting_report",
+      "scope": "Consolidated summary of firmware inventory, BrowserDll/WebKit, Horizon IPC, TLS/certificates, microSD/Album/DHCP hypotheses, and documentary audit",
+      "status": "not_tested",
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source",
+        "host_experiment",
+        "synthetic",
+        "physical_device",
+        "inference"
+      ],
+      "notes": "Cross-assignment summary, not primary evidence. Supplied NU1 and NU6 aggregate results are labeled as reported and were not rerun here; see RESEARCH_SUMMARY.md for maintained narrative."
+    },
+    {
       "id": "DOC-ROADMAP",
       "title": "Research Roadmap",
       "path": "ROADMAP.md",

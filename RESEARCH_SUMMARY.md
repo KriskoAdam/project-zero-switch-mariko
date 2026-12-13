@@ -1,6 +1,6 @@
 # PROJECT ZERO — Unified Research Summary
 
-**Last consolidated:** 2026-12-09
+**Last consolidated:** 2026-12-13
 **Target:** stock original Nintendo Switch V2 / Mariko, user-reported HOS 23.0.1  
 **Goal:** identify and independently validate a software-only route from stock firmware to unsigned native code/homebrew, without a modchip.
 
@@ -797,6 +797,8 @@ The local synthesis uses H1–H3 for microSD, Album, and DHCP. This repository a
 **Status and scope:** H-MICROSD, H-ALBUM, and H-DHCP-CLIENT are **HYPOTHESES — NOT TESTED**. The target remains owner-reported Switch V2/Mariko on HOS 23.0.1; exact hardware/build provenance is not independently verified. A 23.5.0 comparison label is not interchangeable with 23.0.1. None of these hypotheses demonstrates a vulnerability, exploitability, or jailbreak. **NO JAILBREAK DEMONSTRATED.**
 
 ## 21. Independent 23.6.0 static surface triage (2026-12-13)
+
+**NU1–NU6 overview:** [`NU1-6TaskSummary.md`](NU1-6TaskSummary.md) consolidates the supplied NU1/NU6 reports with repository evidence for NU2–NU5. It is an indexable cross-assignment summary; this file remains the maintained narrative source of truth.
 
 **CONFIRMED / target_artifact_static:** A bounded review of two WebKit HTTP request parsers, selected NFC/NFP copy paths, the 23.6.0 NIFM/WLAN DHCP-related surface, and the USB host configuration-descriptor path found no new reproducible vulnerability. Main evidence: [`23.6_static_surface_triage.md`](reports/2026-12-13-independent-review/23.6_static_surface_triage.md) and [`23.6_usb_host_descriptor_audit.md`](reports/2026-12-13-independent-review/23.6_usb_host_descriptor_audit.md). No target code was executed, no malformed traffic, descriptors, or tags were sent, and no physical-device result was obtained.
 
