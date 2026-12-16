@@ -634,6 +634,22 @@
       ],
       "notes": "No web-controlled argument was traced into a sensitive service operation; command layouts and service-side checks remain mostly unknown. No runtime IPC or physical-device testing.",
       "last_reviewed": "2026-12-16"
+    },
+    {
+      "id": "DOC-TASK5-NFC-NFP-2026-12-16",
+      "title": "Task 5 — NFC/NFP tag-to-parser static audit",
+      "path": "reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/TASK5_REPORT.md",
+      "kind": "supporting_report",
+      "scope": "23.6.0 NFC sysmodule static path review, independent offset resolution, public NFP documentation, and synthetic-only host fixtures",
+      "status": "complete_static_with_runtime_blockers",
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source",
+        "synthetic",
+        "host_experiment"
+      ],
+      "notes": "Reviewed 23.6.0 copies/fixed record writes are SAFE_IN_REVIEWED_PATH; historical D5 offset provenance and raw RF/tag-to-parser path remain UNKNOWN. Host fixtures are not Nintendo code; no hardware/runtime test.",
+      "last_reviewed": "2026-12-16"
     }
   ],
   "research_tracks": [
@@ -782,6 +798,14 @@
       "status": "active",
       "source_documents": [
         "DOC-TASK4-HORIZON-IPC-2026-12-16"
+      ]
+    },
+    {
+      "id": "OPEN-TASK5-NFP-END-TO-END",
+      "question": "Which exact matching-build NFC/NFP service handlers and mount-parser functions connect controller/RF tag bytes to the reviewed app-area copies and record builder, and what are the verified original D5 artifact/address conventions?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK5-NFC-NFP-2026-12-16"
       ]
     }
   ]
