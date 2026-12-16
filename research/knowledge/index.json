@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -580,6 +580,59 @@
         "inference"
       ],
       "notes": "Applet opened on all three setups; probe completed normally on two, no crash/freeze, no WC-01 reachability evidence. conntest never queried — portal keyed on ctest without X-Organization header. Successful runs carry no firmware attribution; the only 23.0.1 tester is blocked, so no 23.0.1 probe result exists. No vulnerability confirmed, no jailbreak demonstrated."
+    },
+    {
+      "id": "DOC-236-STATIC-SURFACE-TRIAGE-2026-12-13",
+      "title": "23.6.0 Static Surface Triage — WebKit, NFC/NFP, and Network",
+      "path": "reports/2026-12-13-independent-review/23.6_static_surface_triage.md",
+      "kind": "supporting_report",
+      "scope": "HOS 23.5.0/23.6.0 BrowserDll HTTP parsers and selected HOS 23.6.0 NFC/NFP and NIFM/WLAN static paths; no target runtime test",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "inference"
+      ],
+      "notes": "No new vulnerability established. Corrects two WebKit parser offset rows in NU2 CSVs; preserves runtime and input reachability as unknown/not tested."
+    },
+    {
+      "id": "DOC-AUTO-REPORTS-2026-12-13-INDEPENDENT-REVIEW-23-6-USB-HOST-DESCRIPTOR-AUDIT-MD",
+      "title": "23.6 usb host descriptor audit",
+      "path": "reports/2026-12-13-independent-review/23.6_usb_host_descriptor_audit.md",
+      "kind": "unclassified_report",
+      "scope": "Unclassified; human review required",
+      "status": "not_tested",
+      "evidence_classes": [],
+      "notes": "Automatically discovered Markdown report. Review target scope, evidence class, provenance, and conclusions before relying on or reclassifying this entry."
+    },
+    {
+      "id": "DOC-TASK4-HORIZON-IPC-2026-12-16",
+      "title": "Task 4 — Web applet to Horizon IPC trust-boundary audit",
+      "path": "reports/2026-12-13-vulnerability-hunt/task-4-horizon-ipc/TASK4_REPORT.md",
+      "kind": "supporting_report",
+      "scope": "Static audit of supplied systemWeb/openWeb HOS 23.0.0 and 23.5.0 artifacts; fsp-srv, ldr:ro, nifm:s, set:sys",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source"
+      ],
+      "notes": "No web-controlled argument was traced into a sensitive service operation; command layouts and service-side checks remain mostly unknown. No runtime IPC or physical-device testing.",
+      "last_reviewed": "2026-12-16"
+    },
+    {
+      "id": "DOC-TASK5-NFC-NFP-2026-12-16",
+      "title": "Task 5 — NFC/NFP tag-to-parser static audit",
+      "path": "reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/TASK5_REPORT.md",
+      "kind": "supporting_report",
+      "scope": "23.6.0 NFC sysmodule static path review, independent offset resolution, public NFP documentation, and synthetic-only host fixtures",
+      "status": "complete_static_with_runtime_blockers",
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source",
+        "synthetic",
+        "host_experiment"
+      ],
+      "notes": "Reviewed 23.6.0 copies/fixed record writes are SAFE_IN_REVIEWED_PATH; historical D5 offset provenance and raw RF/tag-to-parser path remain UNKNOWN. Host fixtures are not Nintendo code; no hardware/runtime test.",
+      "last_reviewed": "2026-12-16"
     }
   ],
   "research_tracks": [
@@ -712,5 +765,31 @@
     "update_index_with_source_changes": true,
     "never_treat_index_as_evidence": true,
     "require_human_review_for_status_changes": true
-  }
+  },
+  "open_questions": [
+    {
+      "id": "OPEN-TASK4-IPC-FRAMES",
+      "question": "Which exact command frames, descriptors and argument sources connect web applet code to fsp-srv, ldr:ro, nifm:s and set:sys operations in matching builds?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK4-HORIZON-IPC-2026-12-16"
+      ]
+    },
+    {
+      "id": "OPEN-TASK4-SERVICE-VALIDATION",
+      "question": "What matching-build service-side validation, authorization, caller identity, state and ownership checks apply to those applet requests?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK4-HORIZON-IPC-2026-12-16"
+      ]
+    },
+    {
+      "id": "OPEN-TASK5-NFP-END-TO-END",
+      "question": "Which exact matching-build NFC/NFP service handlers and mount-parser functions connect controller/RF tag bytes to the reviewed app-area copies and record builder, and what are the verified original D5 artifact/address conventions?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK5-NFC-NFP-2026-12-16"
+      ]
+    }
+  ]
 }
