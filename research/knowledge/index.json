@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "PROJECT_ZERO_KNOWLEDGE",
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "canonical_sources": {
     "narrative_research_summary": "RESEARCH_SUMMARY.md",
     "research_protocol": "AI_AGENTS.md",
@@ -620,6 +620,20 @@
       "status": "not_tested",
       "evidence_classes": [],
       "notes": "Automatically discovered Markdown report. Review target scope, evidence class, provenance, and conclusions before relying on or reclassifying this entry."
+    },
+    {
+      "id": "DOC-TASK4-HORIZON-IPC-2026-12-16",
+      "title": "Task 4 — Web applet to Horizon IPC trust-boundary audit",
+      "path": "reports/2026-12-13-vulnerability-hunt/task-4-horizon-ipc/TASK4_REPORT.md",
+      "kind": "supporting_report",
+      "scope": "Static audit of supplied systemWeb/openWeb HOS 23.0.0 and 23.5.0 artifacts; fsp-srv, ldr:ro, nifm:s, set:sys",
+      "status": "complete_static",
+      "evidence_classes": [
+        "target_artifact_static",
+        "public_source"
+      ],
+      "notes": "No web-controlled argument was traced into a sensitive service operation; command layouts and service-side checks remain mostly unknown. No runtime IPC or physical-device testing.",
+      "last_reviewed": "2026-12-16"
     }
   ],
   "research_tracks": [
@@ -752,5 +766,23 @@
     "update_index_with_source_changes": true,
     "never_treat_index_as_evidence": true,
     "require_human_review_for_status_changes": true
-  }
+  },
+  "open_questions": [
+    {
+      "id": "OPEN-TASK4-IPC-FRAMES",
+      "question": "Which exact command frames, descriptors and argument sources connect web applet code to fsp-srv, ldr:ro, nifm:s and set:sys operations in matching builds?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK4-HORIZON-IPC-2026-12-16"
+      ]
+    },
+    {
+      "id": "OPEN-TASK4-SERVICE-VALIDATION",
+      "question": "What matching-build service-side validation, authorization, caller identity, state and ownership checks apply to those applet requests?",
+      "status": "active",
+      "source_documents": [
+        "DOC-TASK4-HORIZON-IPC-2026-12-16"
+      ]
+    }
+  ]
 }
