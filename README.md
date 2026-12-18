@@ -12,6 +12,18 @@ Interested in Nintendo Switch Mariko security research? Join the community to di
 
 **[Join Project Zero on Discord](https://discord.gg/XEMRZxgcY)**
 
+## Support Project Zero
+
+PROJECT ZERO is an independent, volunteer-led research initiative. If you find the work useful and want to help sustain it, you can make a voluntary contribution through either of the links below:
+
+- **[Support via PayPal](https://www.paypal.me/AdamKr1sko)**
+- **[Support via Revolut](https://revolut.me/adamdereck)**
+- **[Project website — Support page](https://project-zero-research.vercel.app/en#support)**
+
+Contributions help cover project operating costs, including AI service credits and API tokens used for code analysis, research assistance and documentation, as well as subscriptions to software and research tools.
+
+Support is entirely voluntary. It does not purchase access, influence research conclusions, guarantee findings, or promise a jailbreak or any other specific outcome. PROJECT ZERO is independent and is not affiliated with, endorsed by, or sponsored by Nintendo.
+
 ## Research status
 
 The project has investigated the Wi-Fi Web Auth applet, public browser/runtime metadata, USB/MTP behavior, public exploit claims, binary-inspection tooling, and synthetic differential models. The physical applet and MTP tests produced bounded observations, not an exploit. The parser and disassembler have been tested on synthetic fixtures and local homebrew—not Nintendo firmware..
