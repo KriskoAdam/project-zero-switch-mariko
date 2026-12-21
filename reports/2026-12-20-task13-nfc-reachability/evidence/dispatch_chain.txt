@@ -1,0 +1,44 @@
+insns≈186963 funcs=2043 relr_slots=3790 distinct_targets=2566
+
+upward-reachable functions from copy wrappers: 25
+
+=== functions in that set that are POINTER-TABLE targets (indirect dispatch entries) ===
+  func 0x0 <- table slot(s) ['0xffda8']  (depth 15)
+  func 0x57160 <- table slot(s) ['0xfbd58']  (depth 3)
+
+=== 25 upward funcs by depth, with reverse callers ===
+  d 0 0x05d900  <- callers ['0x57670']
+  d 0 0x05d6a0  <- callers ['0x57670']
+  d 0 0x05d540  <- callers []
+  d 0 0x05d5d0  <- callers ['0x57670']
+  d 1 0x057670  <- callers ['0x574c0', '0x57670', '0x57d50']
+  d 2 0x0574c0  <- callers ['0x57160', '0x57d50']
+  d 2 0x057d50  <- callers ['0x57670']
+  d 3 0x057160  <- callers ['0x54ecc', '0x57160']
+  d 4 0x054ecc  <- callers ['0x53e54']
+  d 5 0x053e54  <- callers ['0x53ca8', '0x53e94']
+  d 6 0x053e94  <- callers ['0x53ca8', '0x53e94']
+  d 6 0x053ca8  <- callers ['0x5257c']
+  d 7 0x05257c  <- callers ['0x5205c', '0x5257c', '0x52820']
+  d 8 0x052820  <- callers ['0x5205c', '0x5257c', '0x52820']
+  d 8 0x05205c  <- callers ['0x52038', '0x5205c', '0x55d98']
+  d 9 0x055d98  <- callers ['0x55d54']
+  d 9 0x052038  <- callers ['0x49da0']
+  d10 0x049da0  <- callers ['0x49d00']
+  d10 0x055d54  <- callers ['0x53b70']
+  d11 0x049d00  <- callers ['0x290']
+  d11 0x053b70  <- callers ['0x290']
+  d12 0x000290  <- callers ['0x1c0']
+  d13 0x0001c0  <- callers ['0x2aa00']
+  d14 0x02aa00  <- callers ['0x0']
+  d15 0x000000  <- callers []
+
+=== table around 0xfbd58 (the 0x57160 dispatch entry) ===
+  table 0xfbd50..0xfbd88 (7 entries):
+    [0xfbd50] -> 0xfbd70  func_of=0xb6940
+    [0xfbd58] -> 0x57160  func_of=0x57160
+    [0xfbd60] -> 0x57190  func_of=0x57160
+    [0xfbd68] -> 0x587d0  func_of=0x57d50
+    [0xfbd70] -> 0xff5f0  func_of=0xb6940
+    [0xfbd78] -> 0xc05bb  func_of=0xb6940
+    [0xfbd80] -> 0xfb6a8  func_of=0xb6940
