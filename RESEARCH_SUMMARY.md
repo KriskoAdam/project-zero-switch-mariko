@@ -1,6 +1,6 @@
 # PROJECT ZERO — Unified Research Summary
 
-**Last consolidated:** 2026-12-16
+**Last consolidated:** 2026-12-25
 **Target:** stock original Nintendo Switch V2 / Mariko, user-reported HOS 23.0.1  
 **Goal:** identify and independently validate a software-only route from stock firmware to unsigned native code/homebrew, without a modchip.
 
@@ -8,7 +8,7 @@
 
 This file remains the concise project source-of-truth summary. The detailed cross-report synthesis is in [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md); source code, tests, machine-readable results, and sanitized raw captures remain supporting evidence.
 
-> **Latest consolidated research (2026-12-09):** The team report package has been reconciled into [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md). It adds C1–C4, X2–X4, CRL, and bounded 23.0.1 attack-surface findings. The strongest result is a **conditional static allocation-failure defect** in 23.5.0 core_3; page-facing reachability and runtime impact remain unproven. Certificate/CRL paths and callback anomalies remain static-only. No reproducible vulnerability, exploit chain, or jailbreak is confirmed.
+> **Latest consolidated research (2026-12-25):** Phase 1–4 team task phases from the project website (2026-12-20 – 2026-12-25) and the WC-01 console crash-probe tests (2026-12-12 – 2026-12-24) are consolidated in §25–§28 below and in [reports/2026-12-25-phase-consolidation/](reports/2026-12-25-phase-consolidation/README.md). DHCP is reachable but NO_IMPACT, proxy TLS has NO_RETAIL_CALLER, Peer_WKC tables are host literals, NFC consumers are BOUNDED and I18N is STATE_COHERENT; IPC is a PARTIAL_MAP. The one genuinely open security-relevant line is the certificate blocklist callback registered +0x80 into its matcher (mode argument and systematic-vs-isolated still UNKNOWN). No crash was ever observed in console probes. No reproducible vulnerability, exploit chain, or jailbreak is confirmed.
 
 ## 1. Target and confidence boundaries
 
@@ -843,3 +843,113 @@ Full document: [`reports/2026-12-13-nu-tasks/NU1-6TaskSummary.md`](reports/2026-
 - **UNKNOWN / target_artifact_static:** no direct RF/controller-result → mount parser → reviewed copy/builder call chain, NFP service-dispatch mapping for those wrappers, or input field provenance was recovered. The adjacent controller blob was only hashed. 23.0.0/23.5.0 matching NFC executables were not supplied in the checked repository/collections; no transfer to those builds or the owner-reported 23.0.1 console is justified.
 - **OBSERVED / synthetic; runtime NOT TESTED:** four Python tests passed for a bounded host model and unauthenticated NTAG215-shaped fixtures. The model is not Nintendo code and does not model Amiibo cryptography, IPC, or RF. No malformed tag was transmitted and no physical Switch was tested. No vulnerability is confirmed.
 - Detailed evidence and reproducible artifacts: [`TASK5_REPORT.md`](reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/TASK5_REPORT.md), [`offset_resolution.csv`](reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/offset_resolution.csv), [`bounds_checks.csv`](reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/bounds_checks.csv), [`evidence.json`](reports/2026-12-13-vulnerability-hunt/task-5-nfc-nfp/evidence.json), and `synthetic_corpus/`.
+
+## 25. Phase 1–2 website team tasks (2026-12-20/21)
+
+Consolidated 2026-12-25. Full reports are in the website repository
+`KriskoAdam/project-zero-website` under `reports/`; consolidation with exact
+paths: [reports/2026-12-25-phase-consolidation/README.md](reports/2026-12-25-phase-consolidation/README.md).
+All findings are static analysis; no runtime behavior is claimed.
+
+- **CONFIRMED, target_artifact_static — DHCP (Phase 1):** the LDN 23.6.0 parser
+  reads one byte past the declared packet end (minimal case 241 bytes, option
+  0x35 at the end); verdict CONFIRMED STATIC DEFECT, reachability and runtime
+  impact then unconfirmed, packet rejected. This supersedes the §20/§22
+  "parser unidentified, NOT TESTED" state.
+- **UNKNOWN, target_artifact_static — Phase 1 remainder:** proxy TLS asymmetric
+  options / possible stale state, certificate blocklist `serial: null`
+  issuer-only matching plus +0x80 callback-entry anomaly, Peer_WKC global
+  callback table without a lifecycle defect, IPC ACL mapped (systemWeb 44,
+  openWeb 37) without server binaries, NFC copy guards `length <= 0xd8`
+  without an input link, I18N encoder snapshot API without state validation.
+  No task REFUTED.
+- **Phase 2 verdicts:** DHCP reachability UNKNOWN at that point, allocation
+  WITHIN_ALLOCATION; certificate callback CALLBACK_MISMATCH (+0x80 interior
+  entry); Peer_WKC / IPC / NFC UNKNOWN (NFC Task 13 report is in this repo at
+  `reports/2026-12-20-task13-nfc-reachability/`); I18N INVARIANTS_VALIDATED.
+
+## 26. Phase 3 website team tasks (2026-12-22)
+
+- **CONFIRMED, target_artifact_static — DHCP HANDLE_ORIGIN_RESOLVED:** the
+  descriptor is a BSD BPF fd from `/dev/bpf<N>` bound to the LDN interface
+  (`BIOCSETIF`, 15-instruction BPF filter); the DHCP server activates on retail
+  HOS 23.6.0 when hosting a local wireless multiplayer session, closing the
+  reachability chain. The one-byte read stays inside the 4096-byte buffer.
+- **CONFIRMED, target_artifact_static — certificate CALLBACK_EFFECT_CONFIRMED:**
+  the +0x80 interior callback entry (23.0.0 and 23.5.0) cannot execute the
+  intended matcher logic under the standard ABI; crash vs blocklist skip
+  undecided statically, mode and 23.6.0 presence open.
+- **CONFIRMED, target_artifact_static — NFC EXTERNAL_INPUT_CONFIRMED:** NTAG215
+  data reaches the copy wrappers, bounded by caps 0xd8/0x21c and state gates.
+- **CONFIRMED, target_artifact_static — I18N INVARIANTS_VALIDATED** for decode;
+  23.6.0 peer_wkc byte-identical to 23.5.0 for the decode peer.
+- **UNKNOWN — Peer_WKC** (provider `webkit_wkc.nro`, table construction
+  unresolved), **IPC** (value 7 is the HIPC transport message type, refuting
+  the earlier command-ID interpretation; full map and server binaries missing),
+  **Proxy TLS** (asymmetry confirmed, no retail caller chain).
+
+## 27. Phase 4 website team tasks (completed by 2026-12-25, reports dated 2026-12-22)
+
+- **CONFIRMED, target_artifact_static — DHCP NO_IMPACT:** the byte past the
+  declared end reads zero from the zeroed buffer, the sender cannot control it,
+  and for every value 0x00–0xFF the packet is rejected and the byte cleared; a
+  283-byte LDN trigger frame passes the BPF filter with silent rejection as the
+  only consequence. Adjacent Ethernet/IPv4/UDP handlers have no similar
+  mismatch. Residual: auxiliary routine `0xa5520` reachability UNKNOWN. The
+  DHCP line is closed benign.
+- **UNKNOWN, target_artifact_static — BrowserDll callback sweep:** the cert
+  blocklist callback +0x80 mismatch is confirmed in 23.0.0 and 23.5.0, but the
+  `SSL_CTX_set_verify` mode argument (w1) is unknown — if `SSL_VERIFY_NONE` the
+  callback is never invoked — and other NRO-internal callback registrations
+  were never enumerated directly in the binary, so SYSTEMATIC vs ISOLATED is
+  undecidable. This is the only genuinely open security-relevant line. Prior
+  reports used a −0x80 ELF/NRO address convention; Phase 5 re-derives the
+  callback under one explicit NRO-VA convention.
+- **CONFIRMED, target_artifact_static — Peer_WKC TABLE_LITERAL_RECOVERED:**
+  host applets (systemWeb/openWeb) construct and register the tables, core_3
+  is the shipping variant, Phase 3 "relocation slots" refuted as dynsym/rela
+  metadata, no heap context pointers. Pasteboard registered by neither applet;
+  other hosts / null-dispatch remain open.
+- **CONFIRMED, target_artifact_static — IPC PARTIAL_MAP:** client acquisition
+  complete for all 81 ACL entries, build-stable; 39 of 45 services have a
+  build-matched 23.6.0 server; per-command dispatch/authorization decode
+  outstanding; `fsp-srv`/`csrng` servers absent at every build. No
+  authorization defect demonstrated.
+- **CONFIRMED, target_artifact_static — NFC BOUNDED_CONSUMERS:** fixed offsets
+  or 0xd8 caps everywhere, no tag-controlled length/offset, access-ID gate.
+  Residuals: `nfp:dbg`/`nfp:sys` trees, numeric command IDs, idx 14–28.
+- **CONFIRMED, target_artifact_static — I18N STATE_COHERENT** (23.0.0/23.5.0):
+  ISO-2022-JP state ~15 bytes inline, 64-byte checkpoint is a superset,
+  ESC/SO/SI map to U+FFFD. Other codecs not exhaustively traced; 23.6.0
+  BrowserDll absent.
+- **CONFIRMED, target_artifact_static — Proxy NO_RETAIL_CALLER:**
+  `verifyProxyCert(false)` / `setProxyRootCAFile()` have no retail caller and
+  retail `setProxy` leaves verification enabled; sticky wkc_curl options are
+  real but retail-unreachable.
+- **Verdict:** DHCP, Proxy, Peer_WKC ownership, NFC and I18N lines are closed
+  or negative; IPC is partially closed; the certificate callback and WC-01
+  runtime reachability remain open. No runtime vulnerability or jailbreak is
+  demonstrated. Phase 5 website tasks target exactly the open questions.
+
+## 28. Console tests — WC-01 DNS lab crash probes (2026-12-12 – 2026-12-24)
+
+Full record, probe package hashes and missing-evidence list:
+[reports/2026-12-25-phase-consolidation/CONSOLE_TESTS.md](reports/2026-12-25-phase-consolidation/CONSOLE_TESTS.md).
+Raw log files and lab zips are no longer in the project workspace; results
+below are the summaries recorded at the time, not reconstructed log lines.
+
+- **OBSERVED, physical_device:** probes 01–10 (generic WebKit detach/UAF crash
+  probes from a team package) survived on 23.6.0 (simpled, two full rounds)
+  and 23.5.0 (ciberd3lincu3nt3); probe 11 detach-stress survived 60/60 rounds
+  six times on 23.5.0; XPath probe 6/6 and 5/5. No crash or freeze was ever
+  observed.
+- **OBSERVED, physical_device:** localStorage checkpoints persist inside the
+  applet across pages; persistence across applet close/reboot NOT TESTED. The
+  applet opens via ctest; conntest was never queried.
+- **OBSERVED, physical_device:** on Mariko 23.0.1 (ian_bs, 2026-12-24) the
+  console looped on `ctest.cdn.nintendo.net` with 200 responses, eShop errored
+  and joining the network prompted an update instead of opening the test page;
+  no probes ran and no log was captured.
+- **NOT TESTED:** probe 12 detach-churn anywhere; probes 11/12 on 23.6.0; any
+  probe result on 23.0.1. The console tests provide no WC-01 reachability
+  evidence and no vulnerability.
