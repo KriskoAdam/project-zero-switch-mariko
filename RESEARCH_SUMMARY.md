@@ -1,3 +1,5 @@
+> **Correction 2026-12-27 (alfredo36101, verified):** Cert callback +0x80 is FALSE_ALARM: pointer equals function entry (23.0.0 0x1940010, 23.5.0 0x1940ffc, 23.6.0 0x19424d0, marker e7ffdefe before entry). Starts 0x193ff90/0x1940f7c came from a copy without the 0x80 NRO header. Crash/skipped-check conclusions built on the mismatch are withdrawn. Address convention: NRO VA = ELF VA + 0x80. Empty serial stored issuer-only, both versions text route. OOM callback IS set in WKCWebKitInitialize (0x1a986a8->0x1a98a4c), BrowserEngine thread ends in terminate in normal running; shutdown/other threads open. DHCP only lp2p, NO_IMPACT. Cert callback runs in every mode. parseHTTPRequestFromBuffer ELF 0x1a45d84/NRO 0x1a45e04. I18N peer_wkc byte-identical 23.5.0/23.6.0.
+
 # PROJECT ZERO — Unified Research Summary
 
 **Last consolidated:** 2026-12-25
@@ -864,7 +866,7 @@ All findings are static analysis; no runtime behavior is claimed.
   without an input link, I18N encoder snapshot API without state validation.
   No task REFUTED.
 - **Phase 2 verdicts:** DHCP reachability UNKNOWN at that point, allocation
-  WITHIN_ALLOCATION; certificate callback CALLBACK_MISMATCH (+0x80 interior
+  WITHIN_ALLOCATION; certificate callback FALSE_ALARM (corrected) (+0x80 interior
   entry); Peer_WKC / IPC / NFC UNKNOWN (NFC Task 13 report is in this repo at
   `reports/2026-12-20-task13-nfc-reachability/`); I18N INVARIANTS_VALIDATED.
 
@@ -875,7 +877,7 @@ All findings are static analysis; no runtime behavior is claimed.
   (`BIOCSETIF`, 15-instruction BPF filter); the DHCP server activates on retail
   HOS 23.6.0 when hosting a local wireless multiplayer session, closing the
   reachability chain. The one-byte read stays inside the 4096-byte buffer.
-- **CONFIRMED, target_artifact_static — certificate CALLBACK_EFFECT_CONFIRMED:**
+- **CONFIRMED, target_artifact_static — certificate FALSE_ALARM (corrected):**
   the +0x80 interior callback entry (23.0.0 and 23.5.0) cannot execute the
   intended matcher logic under the standard ABI; crash vs blocklist skip
   undecided statically, mode and 23.6.0 presence open.
