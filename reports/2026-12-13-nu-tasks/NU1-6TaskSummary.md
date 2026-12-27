@@ -26,6 +26,8 @@ The NU1/NU6 source reports discuss firmware labeled HOS 23.5.0 and 23.6.0. Most 
 | Assignment | Area | Consolidated outcome |
 |---|---|---|
 | NU1 | Firmware differential analysis and inventory integrity | Inventory-validation milestone reported complete; broader differential work remains open. Inventory consistency is not firmware authenticity or a component-level security comparison. |
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 | NU2 | BrowserDll, WebKit, openWeb | Extensive static analysis; strongest lead is a conditional allocation-failure null use in 23.5.0-labeled WebCore. Page reachability, notifier state, runtime outcome, and exploitability remain unproven. |
 | NU3 | Horizon services, IPC, permissions, process boundaries | Selected static interface and call-site maps exist. ACLs and imports do not prove runtime acquisition, command semantics, or a security defect. |
 | NU4 | TLS, SSL, certificate blocklist, CRL | Static parsing and callback paths are documented. Certificate matching, callback dispatch, final handshake decision, and CRL enforcement remain unobserved on Horizon. |
@@ -63,6 +65,8 @@ The NU1/NU6 source reports discuss firmware labeled HOS 23.5.0 and 23.6.0. Most 
 **CONFIRMED / target_artifact_static (reported call flow):** systemWeb contains version-labeled paths referencing `/browser/certBlocklistCommon.json`, extracting `issuer` and `serial`, and reaching a WebKit black-certificate registration API. The exact filesystem command semantics, full IPC frame, and runtime execution of the path are not established.
 
 **CONFIRMED / target_artifact_static (local file comparison in FINAL_RESEARCH_REPORT):** the local 23.0.0 JSON has 29 records; the local 23.5.0 copy has 37, retaining the original 29 and adding eight entries whose `serial` is null. This proves only the compared local file contents, not package authenticity or runtime semantics.
+
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
 
 **IMPORTANT LIMIT:** the reports disagree in what can be concluded from the apparent `serial:null` branch. One static account says systemWeb passes an empty-string pointer; the thunk then appears to reinterpret the second argument's low 32 bits as a DER length. A later 23.5.0 static account states that the internal string-registration routine rejects an empty serial before insertion. These are build- and function-specific observations, not proof of a retail wildcard or proof that all builds reject the entry. Parser tag semantics, actual argument binding at runtime, table insertion, matcher behavior, and TLS outcome remain **UNKNOWN / NOT TESTED**. Do not claim that null blocks every certificate for an issuer.
 
@@ -102,6 +106,8 @@ The NU1/NU6 source reports discuss firmware labeled HOS 23.5.0 and 23.6.0. Most 
 **CONFIRMED / target_artifact_static:** the supplied reports identify JSON extraction and registration callsites, DER/string registration routes, selected `d2i_X509` usage, table structures, callback setup, and CRL registration/list APIs. The 23.0.0 and 23.5.0 paths are materially different in the reported argument handling and must be analyzed separately.
 
 **OBSERVED / target_artifact_static:** local version markers identify OpenSSL 3.5.7 in the 23.0.0-labeled artifacts and 3.5.9 in the 23.5.0-labeled artifacts. Exact upstream-source equivalence and reachability of any upstream fix in Nintendo's code are not established by version strings.
+
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
 
 **INFERRED / unresolved:** apparent callback pointers enter at an interior instruction in a certificate scanning routine. This is suspicious statically, but without target callback entry registers, actual invocation, and final handshake observations it proves neither a callback failure nor a bypass.
 

@@ -103,6 +103,8 @@ An earlier isolated helper model’s issuer-only behavior does not prove that th
 
 ### TLS callback
 
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 The reports identify setup calls to SSL_CTX_set_verify in the two WebKit images and callback pointers at 23.0.0 ELF VA 0x1940010 and 23.5.0 ELF VA 0x1940ffc. Each target is reported as an interior BL X509_get_issuer_name instruction, immediately after a register setup instruction in the apparent scanning routine. Under a standard OpenSSL callback ABI, this would be suspicious if that exact pointer is called directly. The local OSS setter stores the callback argument unchanged in both builds, based on the 23.0.0 decode and byte-identical 23.5.0 setter body.
 
 Still unknown: live callback registration/dispatch, entry registers, chain object (leaf vs intermediate), return value, handshake result, and whether the apparent scanner body is actually entered through another adapter. There is **no observed TLS acceptance, rejection, bypass, or denial-of-service outcome**.

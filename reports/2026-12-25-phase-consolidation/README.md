@@ -33,6 +33,8 @@ runtime vulnerability or jailbreak. The summary verdict is unchanged:
 - **UNKNOWN — DHCP network reachability** at that point; **WITHIN_ALLOCATION**
   for the allocation bounds (the one-byte read does not cross the physical
   allocation boundary).
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 - **CALLBACK_MISMATCH — certificate blocklist callback:** the registered
   callback entry is offset +0x80 into the matcher function.
 - **UNKNOWN — Peer_WKC lifecycle/ownership, IPC command/authorization mapping,
@@ -49,6 +51,8 @@ runtime vulnerability or jailbreak. The summary verdict is unchanged:
   reachability chain is closed. The one-byte read stays within the 4096-byte
   buffer and the packet is rejected.
   Report: website repo `reports/dhcp-descriptor-origin/DHCP_DESCRIPTOR_ORIGIN.md`.
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 - **CALLBACK_EFFECT_CONFIRMED — certificate callback:** the +0x80 interior
   entry (23.0.0 and 23.5.0) cannot execute the intended matcher logic under the
   standard ABI; runtime crash vs blocklist skip was undecided statically.
@@ -76,6 +80,8 @@ runtime vulnerability or jailbreak. The summary verdict is unchanged:
   UNKNOWN. The DHCP line is closed benign.
   Report: `reports/dhcp-oob-consequence/DHCP_OOB_CONSEQUENCE.md`.
 - **UNKNOWN — BrowserDll callback registration sweep (Task 2.0, Johnny):** the
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
   cert blocklist callback +0x80 mismatch is confirmed in both 23.0.0 and
   23.5.0, but (1) the `SSL_CTX_set_verify` mode argument (w1) is still unknown —
   if `SSL_VERIFY_NONE`, the callback is never invoked and the defect is inert;
@@ -83,6 +89,8 @@ runtime vulnerability or jailbreak. The summary verdict is unchanged:
   in the binary (this report synthesizes prior reports), so SYSTEMATIC vs
   ISOLATED is undecidable. If invoked, most likely outcome is a crash; secondary
   possibility is a swallowed fault skipping the blocklist check. This is the
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
   only genuinely open security-relevant line.
   Report: `reports/browserdll-callback-sweep/BROWSERDLL_CALLBACK_SWEEP.md`.
 - **TABLE_LITERAL_RECOVERED — Peer_WKC table construction (Task 3.0, rubent):**

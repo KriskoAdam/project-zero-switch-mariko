@@ -152,6 +152,8 @@ object's SF dispatch sub-tree. Evidence:
   (`DT_RELR 0x24`, 3,790 relocated slots) — which is why a naïve pointer scan found
   nothing. Decoding RELR reconstructs the real tables.
 - A **C++ vtable at `0xfbd50`** holds `[0xfbd58]→0x57160`, `[0xfbd60]→0x57190`,
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
   `[0xfbd68]→0x587d0`. `0x57160` is an SF dispatch stub:
   `str vtable,[x0]; ldr x0,[x0,#0x10]; ldr x8,[x0]; ldr x1,[x8,#8]; br x1`
   (forwards to a held impl's virtual method — the cmif message processor).
@@ -159,6 +161,8 @@ object's SF dispatch sub-tree. Evidence:
   yields 25 functions; the dispatch chain is:
 
   ```
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
   vtable 0xfbd50  →  0x57160 (SF dispatch method block, incl. handler 0x571c0)
       → 0x574c0 → 0x57670 (shared "mounted?" state gate)
           → 0x5d5d0 / 0x5d6a0 / 0x5d900   (the copies)
@@ -198,6 +202,8 @@ whether every source field read is globally in-bounds (but no copy exceeds `0xd8
 ---
 
 ## 7. Linkage to the Phase 1 Copy Paths
+
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
 
 **Internal + IPC-dispatch halves: VERIFIED.** vtable (`0xfbd50`) → `0x57160` SF
 method → `0x574c0` → `0x57670` gate → `0x5d5d0/0x5d6a0/0x5d900`, all by direct

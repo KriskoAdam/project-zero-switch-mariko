@@ -10,7 +10,7 @@
 
 This file remains the concise project source-of-truth summary. The detailed cross-report synthesis is in [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md); source code, tests, machine-readable results, and sanitized raw captures remain supporting evidence.
 
-> **Latest consolidated research (2026-12-25):** Phase 1–4 team task phases from the project website (2026-12-20 – 2026-12-25) and the WC-01 console crash-probe tests (2026-12-12 – 2026-12-24) are consolidated in §25–§28 below and in [reports/2026-12-25-phase-consolidation/](reports/2026-12-25-phase-consolidation/README.md). DHCP is reachable but NO_IMPACT, proxy TLS has NO_RETAIL_CALLER, Peer_WKC tables are host literals, NFC consumers are BOUNDED and I18N is STATE_COHERENT; IPC is a PARTIAL_MAP. The one genuinely open security-relevant line is the certificate blocklist callback registered +0x80 into its matcher (mode argument and systematic-vs-isolated still UNKNOWN). No crash was ever observed in console probes. No reproducible vulnerability, exploit chain, or jailbreak is confirmed.
+> **Latest consolidated research (2026-12-25):** Phase 1–4 team task phases from the project website (2026-12-20 – 2026-12-25) and the WC-01 console crash-probe tests (2026-12-12 – 2026-12-24) are consolidated in §25–§28 below and in [reports/2026-12-25-phase-consolidation/](reports/2026-12-25-phase-consolidation/README.md). DHCP is reachable but NO_IMPACT, proxy TLS has NO_RETAIL_CALLER, Peer_WKC tables are host literals, NFC consumers are BOUNDED and I18N is STATE_COHERENT; IPC is a PARTIAL_MAP. Corrected 2026-12-27: the certificate callback +0x80 line is FALSE_ALARM (pointer equals entry; ELF/NRO base mix-up) and the callback runs in every mode. No crash was ever observed in console probes. No reproducible vulnerability, exploit chain, or jailbreak is confirmed.
 
 ## 1. Target and confidence boundaries
 
@@ -316,7 +316,7 @@ The deep audit identified a conditional allocation-failure defect in 14 function
 
 In each reviewed null-allocation branch, the function calls wkcMemoryNotifyNoMemoryPeer and then continues using the original allocation result without a second null check if the notifier returns.
 
-The examined core_3 peer_wkc notifier has a return path when the force-termination flag is clear and the callback slot is NULL. The callback setter stores a function pointer in a BSS slot; no direct setter caller was found in the inspected WebKit core images. The actual callback state after retail process initialization remains unknown. The examined oss_wkc allocator also has a conditional path returning NULL.
+Corrected 2026-12-27: the OOM callback IS set in WKCWebKitInitialize (`0x1a986a8`→`0x1a98a4c`); the BrowserEngine thread ends in terminate in normal running. Other threads and the shutdown phase remain open. The examined oss_wkc allocator also has a conditional path returning NULL.
 
 The internal XPath path from LocationPath::evaluate through Step::evaluate to evaluatePredicate was reconstructed. However, the complete JavaScript binding path from document.evaluate() to the affected evaluator was not established. The public XMLSerializer.serializeToString() path into the affected serializer helper also remains incomplete.
 
@@ -512,7 +512,7 @@ No host-side, documentary, static-symbol, string, or ACL observation should be p
 
 ### 16.3 C3 — WC-01 XPath and serializer allocation failure
 
-- **CONFIRMED, static:** in peer core_3 23.5.0, the no-memory notifier at NRO **`0xc2bc`** can return when the force-termination flag is clear and the callback slot is null; if a configured callback returns, the caller also resumes. The callback slot starts zero in BSS, but its final retail value is unknown. Recovered force-flag set/clear callsites **do not establish the flag's value at any affected allocation**.
+- **CONFIRMED (corrected 2026-12-27):** OOM callback is set in WKCWebKitInitialize; BrowserEngine thread ends in terminate in normal running; shutdown/other threads open.
 - **Classification unchanged:** confirmed conditional static defect in 23.5.0 core_3 (14 functions, Section 14.3); page-facing reachability to each affected allocation, actual notifier/callback/termination state, and runtime outcome remain **NOT TESTED**. No crash, persistent denial of service, code execution, or Mariko 23.0.1 finding is claimed.
 
 ### 16.4 C4 — Certificate blocklist registration and callback
@@ -860,27 +860,25 @@ All findings are static analysis; no runtime behavior is claimed.
   "parser unidentified, NOT TESTED" state.
 - **UNKNOWN, target_artifact_static — Phase 1 remainder:** proxy TLS asymmetric
   options / possible stale state, certificate blocklist `serial: null`
-  issuer-only matching plus +0x80 callback-entry anomaly, Peer_WKC global
+  issuer-only matching (empty serial stored issuer-only), Peer_WKC global
   callback table without a lifecycle defect, IPC ACL mapped (systemWeb 44,
   openWeb 37) without server binaries, NFC copy guards `length <= 0xd8`
   without an input link, I18N encoder snapshot API without state validation.
   No task REFUTED.
 - **Phase 2 verdicts:** DHCP reachability UNKNOWN at that point, allocation
-  WITHIN_ALLOCATION; certificate callback FALSE_ALARM (corrected) (+0x80 interior
-  entry); Peer_WKC / IPC / NFC UNKNOWN (NFC Task 13 report is in this repo at
+  WITHIN_ALLOCATION; certificate callback FALSE_ALARM (+0x80 was ELF/NRO base mix-up, pointer equals entry); Peer_WKC / IPC / NFC UNKNOWN (NFC Task 13 report is in this repo at
   `reports/2026-12-20-task13-nfc-reachability/`); I18N INVARIANTS_VALIDATED.
 
 ## 26. Phase 3 website team tasks (2026-12-22)
 
 - **CONFIRMED, target_artifact_static — DHCP HANDLE_ORIGIN_RESOLVED:** the
-  descriptor is a BSD BPF fd from `/dev/bpf<N>` bound to the LDN interface
-  (`BIOCSETIF`, 15-instruction BPF filter); the DHCP server activates on retail
-  HOS 23.6.0 when hosting a local wireless multiplayer session, closing the
-  reachability chain. The one-byte read stays inside the 4096-byte buffer.
-- **CONFIRMED, target_artifact_static — certificate FALSE_ALARM (corrected):**
-  the +0x80 interior callback entry (23.0.0 and 23.5.0) cannot execute the
-  intended matcher logic under the standard ABI; crash vs blocklist skip
-  undecided statically, mode and 23.6.0 presence open.
+  descriptor is a BSD BPF fd from `/dev/bpf<N>`; corrected 2026-12-27: only
+  lp2p starts the DHCP server (not ldn), NO_IMPACT stands. The one-byte read
+  stays inside the 4096-byte buffer.
+- **CONFIRMED, target_artifact_static — certificate FALSE_ALARM:**
+  pointer equals matcher entry (23.0.0 `0x1940010`, 23.5.0 `0x1940ffc`,
+  23.6.0 `0x19424d0`); crash/blocklist-skip conclusions withdrawn; callback
+  runs in every mode.
 - **CONFIRMED, target_artifact_static — NFC EXTERNAL_INPUT_CONFIRMED:** NTAG215
   data reaches the copy wrappers, bounded by caps 0xd8/0x21c and state gates.
 - **CONFIRMED, target_artifact_static — I18N INVARIANTS_VALIDATED** for decode;
@@ -895,18 +893,14 @@ All findings are static analysis; no runtime behavior is claimed.
 - **CONFIRMED, target_artifact_static — DHCP NO_IMPACT:** the byte past the
   declared end reads zero from the zeroed buffer, the sender cannot control it,
   and for every value 0x00–0xFF the packet is rejected and the byte cleared; a
-  283-byte LDN trigger frame passes the BPF filter with silent rejection as the
+  283-byte lp2p trigger frame passes the BPF filter (corrected: lp2p, not ldn) with silent rejection as the
   only consequence. Adjacent Ethernet/IPv4/UDP handlers have no similar
   mismatch. Residual: auxiliary routine `0xa5520` reachability UNKNOWN. The
   DHCP line is closed benign.
-- **UNKNOWN, target_artifact_static — BrowserDll callback sweep:** the cert
-  blocklist callback +0x80 mismatch is confirmed in 23.0.0 and 23.5.0, but the
-  `SSL_CTX_set_verify` mode argument (w1) is unknown — if `SSL_VERIFY_NONE` the
-  callback is never invoked — and other NRO-internal callback registrations
-  were never enumerated directly in the binary, so SYSTEMATIC vs ISOLATED is
-  undecidable. This is the only genuinely open security-relevant line. Prior
-  reports used a −0x80 ELF/NRO address convention; Phase 5 re-derives the
-  callback under one explicit NRO-VA convention.
+- **Corrected 2026-12-27 — BrowserDll callback sweep:** cert callback +0x80
+  is FALSE_ALARM (ELF/NRO base mix-up, pointer equals entry) and the callback
+  is installed and the chain checked regardless of mode, including
+  `SSL_VERIFY_NONE`; mode only decides connection termination.
 - **CONFIRMED, target_artifact_static — Peer_WKC TABLE_LITERAL_RECOVERED:**
   host applets (systemWeb/openWeb) construct and register the tables, core_3
   is the shipping variant, Phase 3 "relocation slots" refuted as dynsym/rela

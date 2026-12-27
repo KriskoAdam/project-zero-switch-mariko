@@ -12,6 +12,8 @@
 
 The strongest current findings are implementation facts and research leads, not confirmed vulnerabilities:
 
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 1. **BrowserDll certificate registration differs materially by release.** Static evidence indicates the 23.5.0 systemWeb JSON worker supplies issuer and serial string pointers to a string-based registration API; the empty serial fallback used by the `serial:null` branch is rejected before insertion. In 23.0.0, the observed JSON call shape appears incompatible with the thunk’s pointer-plus-length/DER path. This strongly suggests different registration outcomes, but registration execution and TLS outcomes were not observed. The verifier callback address in both builds points into the apparent checker body; its runtime meaning is unresolved.
 2. **WebCore allocation-failure handling contains a confirmed conditional static defect in 23.5.0 core_3.** Fourteen reviewed functions can continue to use an allocation result after a notifier that may return. Page-controlled reachability, actual callback/termination state, practical memory pressure, and runtime outcome have not been established. This is not a demonstrated exploit or a 23.0.1 finding.
 3. **CRL APIs and trust-store setup are present, but enforcement is not demonstrated.** The explicit verification-flag mask observed in both versions does not set `CRL_CHECK` or `CRL_CHECK_ALL`; no examined call chain connects registered CRL bytes to an X509_CRL object/store. A static argument-flow anomaly remains unresolved.
@@ -145,6 +147,8 @@ No key material is included in this report. Scripts contained in the supplied ZI
 | Area | HOS 23.0.0 | HOS 23.5.0 | Established delta / caveat |
 |---|---|---|---|
 | Build metadata | revision 55481; NetFront 0.31.2 / 3.31.11 | revision 56238; NetFront 0.31.5 / 3.31.18 | Internal release pair matches; authenticity not established |
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 | CertBlocklist JSON registration | Pointer/length DER route appears mismatched with worker pointer arguments | String issuer/serial route; empty serial rejected | Static implementation differs; retail registration/TLS behavior NOT TESTED |
 | Verify callback address | `0x1940010` points inside apparent checker | `0x1940ffc` points inside apparent checker | Same anomaly class; runtime meaning unknown |
 | CRL verification flags | Explicit observed mask excludes bits 0x4/0x8 | Same | No demonstrated CRL enforcement; other state mutation unexcluded |

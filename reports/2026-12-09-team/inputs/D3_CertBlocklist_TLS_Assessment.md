@@ -12,6 +12,8 @@ This review independently confirms the argument transformation in the available 
 
 For the JSON records inspected in the 23.0.0 archive, `serial: null` takes a tag-1 path that passes a pointer to an empty string as argument two. It does not pass a null pointer to the recovered pair helper. The helper’s isolated “no serial means issuer-only” behavior therefore does not establish wildcard behavior for the JSON route.
 
+> **Superseded 2026-12-27 — see correction note at top; the following original paragraph is retained for history and no longer stands.**
+
 The verify callback pointer is also statically anomalous. In both WebKit builds, the pointer passed to `SSL_CTX_set_verify` targets an interior `bl X509_get_issuer_name` instruction, immediately after the instruction that loads `x0` from the candidate certificate. In the available 23.0.0 `oss_wkc`, the corresponding setter stores its callback argument unchanged. This supports a static callback-entry/ABI mismatch under the standard OpenSSL callback contract; it does **not** show that the callback runs or establish a TLS outcome. The matching 23.5.0 `oss_wkc` artifact and any target-compatible TLS trace were not available.
 
 **D3 conclusion:** static argument and callback paths are better resolved; the card’s requested “observed TLS behavior” has not been obtained. No registration result, callback invocation, certificate block/accept result, handshake failure, bypass, crash, or other runtime effect was observed. No vulnerability is confirmed.
