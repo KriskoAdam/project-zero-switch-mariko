@@ -5,7 +5,7 @@
 
 # PROJECT ZERO — Unified Research Summary
 
-**Last consolidated:** 2026-12-25
+**Last consolidated:** 2026-12-28
 **Target:** stock original Nintendo Switch V2 / Mariko, user-reported HOS 23.0.1  
 **Goal:** identify and independently validate a software-only route from stock firmware to unsigned native code/homebrew, without a modchip.
 
