@@ -1,5 +1,5 @@
 
-> **Corrections 2026-12-28 (alfredo36101, Phase 5 report review):** NFC debug read-all closed debug-only (nfp:dbg>IDebug cmd200>0xfbaf0>0x570c0>0x53850>0x54c18>0x594e0>0x557b0>0x58330>0x5fb00; user stops cmd25, sys cmd106). fsp-srv/csrng = FS.kip1/spl.kip1 in INI1/package2 title 0100000000000819, no own NCAs, also 23.0.0. Probes survived (1-11 on 23.5.0, 1-12 on 23.6.0 babyninja logs now text in website repo); do not say WC-01 survived without reachability evidence. I18N ALL_CODECS_COHERENT not proven ([x29,#0x68] stack arg, save/restore swapped, per-function table). Pasteboard guarded, all 9 null-check incl IsFormatAvailable 0xe174 core_3; core_0 files not identical (hashes differ).
+> **Corrections 2026-12-28 (alfredo36101, Phase 5 report review):** NFC debug read-all closed debug-only (nfp:dbg>IDebug cmd200>0xfbaf0>0x570c0>0x53850>0x54c18>0x594e0>0x557b0>0x58330>0x5fb00; user stops cmd25, sys cmd106). fsp-srv/csrng = FS.kip1/spl.kip1 in INI1/package2 title 0100000000000819, no own NCAs, also 23.0.0. Probes survived (1-11 on 23.5.0, 1-12 on console listed as 23.6.0 (firmware not in log) babyninja logs now text in website repo); do not say WC-01 survived without reachability evidence. I18N ALL_CODECS_COHERENT not proven ([x29,#0x68] stack arg, save/restore swapped, per-function table). Pasteboard guarded, all 9 null-check incl IsFormatAvailable 0xe174 core_3; core_0 files not identical (hashes differ).
 
 > **Correction 2026-12-27 (alfredo36101, verified):** Cert callback +0x80 is FALSE_ALARM: pointer equals function entry (23.0.0 0x1940010, 23.5.0 0x1940ffc, 23.6.0 0x19424d0, marker e7ffdefe before entry). Starts 0x193ff90/0x1940f7c came from a copy without the 0x80 NRO header. Crash/skipped-check conclusions built on the mismatch are withdrawn. Address convention: NRO VA = ELF VA + 0x80. Empty serial issuer-only; DHCP lp2p only; NFC 0x57160 destructor, roots 0x534e4/0x53584/0x531dc; OOM callback set; cert callback every mode; value 7=shareddata:/ prefix.
 
@@ -84,12 +84,12 @@ added here verbatim. Earlier WC-01 lab evidence (2026-12-11) is in
 
 Corrected coverage statement (2026-12-13): probes 01–10 survived on
 simpled's 23.6.0 and ciberd's 23.5.0; probe 11 so far only on ciberd's
-23.5.0; probe 12 has not run anywhere. An earlier same-evening summary claiming
+23.5.0; probe 12 had not run anywhere at that time (superseded: later babyninja log listed as 23.6.0 shows probes 1-12 finishing; probe 12 still has no recorded 23.5.0 run, shutdown untested, WC-01 reachability unknown). An earlier same-evening summary claiming
 all 12 survived on both firmwares was wrong and must not be used.
 
 ## What is missing / not tested
 
-- **NOT TESTED:** probe 12 detach-churn anywhere; probes 11/12 on 23.6.0; any
+- **NOT TESTED (updated 2026-12-28):** shutdown phase; probe 12 on 23.5.0; WC-01 reachability unknown. Probe 12 did run in babyninja log listed as 23.6.0. any
   probe result on 23.0.1 (ian_bs attempt blocked by the update prompt);
   localStorage persistence across applet close/reboot.
 - **Missing evidence files:** raw logs `Simpled.log`, `Elspeedrunistalog.log`,
